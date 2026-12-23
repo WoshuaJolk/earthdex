@@ -246,7 +246,7 @@ def main() -> int:
     ap.add_argument("--base-ref", default="origin/main")
     ap.add_argument("--pr-author", required=True)
     ap.add_argument("--author-association", default="NONE")
-    ap.add_argument("--repo", default="macrogrants/earthdex")
+    ap.add_argument("--repo", default="WoshuaJolk/earthdex")
     ap.add_argument("--max-open-prs", type=int, default=10)
     ap.add_argument("--cwd", default=os.environ.get("EARTHDEX_REPO_ROOT") or os.getcwd())
     args = ap.parse_args()

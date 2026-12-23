@@ -38,7 +38,7 @@ jobs:
 
           token = os.environ.get("GITHUB_TOKEN", "").strip()
           secret = os.environ.get("REVALIDATE_SECRET", "").strip()
-          repo = os.environ.get("REPO_FULL", "macrogrants/earthdex").strip()
+          repo = os.environ.get("REPO_FULL", "WoshuaJolk/earthdex").strip()
           before = os.environ.get("BEFORE_SHA", "").strip()
           after = os.environ.get("AFTER_SHA", "").strip()
           event_name = os.environ.get("EVENT_NAME", "").strip()
