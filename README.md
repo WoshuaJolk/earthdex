@@ -1,3 +1,5 @@
+<img src="assets/earthdex.svg" alt="Earthdex logo" width="80" height="80">
+
 # earthdex
 
 An open, PR-first ledger for findings about the Earth, such as impact craters, landslides, volcanic change, gas plumes, buried structures and archaeological sites. It uses the same format as [skydex](https://github.com/macrogrants/skydex), adapted for places on the ground.
