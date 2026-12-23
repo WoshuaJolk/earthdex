@@ -9,10 +9,21 @@
       "sha": "3ffcf2e"
     }
   },
-  "followups": {},
+  "followups": {
+    "site-test-public/second-look": {
+      "at": "2026-12-23T23:50:58Z",
+      "sha": "69ded5e"
+    },
+    "site-test-withheld/second-look": {
+      "at": "2026-12-23T23:51:11Z",
+      "sha": "189e995"
+    }
+  },
   "followupAssets": {},
   "prs": {
     "2": "/site-test-public",
-    "3": "/site-test-withheld"
+    "3": "/site-test-withheld",
+    "5": "/site-test-public#followup-second-look",
+    "6": "/site-test-withheld#followup-second-look"
   }
 }
