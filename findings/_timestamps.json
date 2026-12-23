@@ -1,6 +1,18 @@
 {
-  "findings": {},
+  "findings": {
+    "site-test-public": {
+      "at": "2026-12-23T23:49:55Z",
+      "sha": "b16eebb"
+    },
+    "site-test-withheld": {
+      "at": "2026-12-23T23:50:10Z",
+      "sha": "3ffcf2e"
+    }
+  },
   "followups": {},
   "followupAssets": {},
-  "prs": {}
+  "prs": {
+    "2": "/site-test-public",
+    "3": "/site-test-withheld"
+  }
 }
