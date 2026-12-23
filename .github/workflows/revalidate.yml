@@ -1,0 +1,192 @@
+name: revalidate
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "findings/**"
+      - "!findings/_timestamps.json"
+      - "report-earth-discovery.md"
+
+permissions:
+  contents: write
+
+jobs:
+  # Job 1: Sub-10s surgical revalidation directly from push diff (zero git checkout, zero pip install).
+  # Never cancelled by newer pushes so back-to-back pushes never drop each other's slugs.
+  revalidate-fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    outputs:
+      slugs_json: ${{ steps.reval.outputs.slugs_json }}
+      authors_json: ${{ steps.reval.outputs.authors_json }}
+    steps:
+      - name: Extract exact changed slugs & refresh the site
+        id: reval
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REVALIDATE_SECRET: ${{ secrets.EARTHDEX_REVALIDATE_SECRET }}
+          SITE_URL: ${{ vars.EARTHDEX_SITE_URL }}
+          REPO_FULL: ${{ github.repository }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+
+          token = os.environ.get("GITHUB_TOKEN", "").strip()
+          secret = os.environ.get("REVALIDATE_SECRET", "").strip()
+          repo = os.environ.get("REPO_FULL", "macrogrants/earthdex").strip()
+          before = os.environ.get("BEFORE_SHA", "").strip()
+          after = os.environ.get("AFTER_SHA", "").strip()
+          event_name = os.environ.get("EVENT_NAME", "").strip()
+
+          FOLLOWUP_RE = re.compile(r"^findings/followups/([^/_][^/]*)/")
+          FINDING_RE = re.compile(r"^findings/([^/_][^/]*)\.md$")
+          FINDING_SUB_RE = re.compile(r"^findings/(?:assets|code)/([^/_][^/]*)/")
+
+          def gh_get(path: str):
+              req = urllib.request.Request(
+                  f"https://api.github.com{path}",
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Accept": "application/vnd.github+json",
+                      "User-Agent": "earthdex-revalidate/1.0",
+                  },
+              )
+              with urllib.request.urlopen(req, timeout=15) as r:
+                  return json.loads(r.read().decode("utf-8", errors="replace"))
+
+          followup_parents: list[str] = []
+          finding_slugs: list[str] = []
+          authors: list[str] = []
+          seen_slugs: set[str] = set()
+          seen_authors: set[str] = set()
+          touched_submit = False
+
+          if event_name == "push" and after and token:
+              try:
+                  zero_sha = "0" * 40
+                  if before and before != zero_sha:
+                      data = gh_get(f"/repos/{repo}/compare/{before}...{after}")
+                      files = data.get("files") or []
+                      commits = data.get("commits") or []
+                  else:
+                      data = gh_get(f"/repos/{repo}/commits/{after}")
+                      files = data.get("files") or []
+                      commits = [data]
+
+                  for c in commits:
+                      login = str(((c.get("author") or {}).get("login")) or "").strip()
+                      if login and not login.endswith("[bot]") and login not in seen_authors:
+                          seen_authors.add(login)
+                          authors.append(login)
+
+                  for f in files:
+                      fn = str(f.get("filename") or "")
+                      if fn == "report-earth-discovery.md":
+                          touched_submit = True
+                          continue
+                      mfu = FOLLOWUP_RE.match(fn)
+                      if mfu and mfu.group(1) not in seen_slugs:
+                          seen_slugs.add(mfu.group(1))
+                          followup_parents.append(mfu.group(1))
+                          continue
+                      mf = FINDING_RE.match(fn) or FINDING_SUB_RE.match(fn)
+                      if mf and mf.group(1) not in seen_slugs:
+                          seen_slugs.add(mf.group(1))
+                          finding_slugs.append(mf.group(1))
+              except Exception as exc:
+                  print(f"Warn: could not inspect push diff ({exc}); falling back to auto-detect.")
+
+          ordered_slugs = followup_parents + finding_slugs
+          out_path = os.environ.get("GITHUB_OUTPUT")
+          if out_path:
+              with open(out_path, "a", encoding="utf-8") as fh:
+                  fh.write(f"slugs_json={json.dumps(ordered_slugs)}\n")
+                  fh.write(f"authors_json={json.dumps(authors)}\n")
+
+          site = os.environ.get("SITE_URL", "").strip().rstrip("/")
+          if not secret or not site:
+              print("EARTHDEX_SITE_URL or EARTHDEX_REVALIDATE_SECRET not set; skipping.")
+              raise SystemExit(0)
+
+          payload = {}
+          if ordered_slugs:
+              payload["slugs"] = ordered_slugs
+          if authors:
+              payload["authors"] = authors
+          if touched_submit:
+              payload["submit"] = True
+          if re.fullmatch(r"[0-9a-fA-F]{40}", after):
+              payload["sha"] = after
+
+          req = urllib.request.Request(
+              f"{site}/api/revalidate",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Authorization": f"Bearer {secret}",
+                  "Content-Type": "application/json",
+                  "User-Agent": "earthdex-revalidate/1.0",
+              },
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              print(f"Revalidated ({len(ordered_slugs)} slug(s)): HTTP {resp.status} {resp.read().decode('utf-8', errors='replace')}")
+          PY
+
+  # Job 2: Coalescing _timestamps.json update (shared lock with auto-merge).
+  timestamps:
+    needs: revalidate-fast
+    concurrency:
+      group: timestamps-main
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout full commit/tree history (blobless partial clone)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Update immutable git timestamps
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REVALIDATE_SECRET: ${{ secrets.EARTHDEX_REVALIDATE_SECRET }}
+          SITE_URL: ${{ vars.EARTHDEX_SITE_URL }}
+          SLUGS_JSON: ${{ needs.revalidate-fast.outputs.slugs_json }}
+          AUTHORS_JSON: ${{ needs.revalidate-fast.outputs.authors_json }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          pushed=false
+          for attempt in 1 2 3; do
+            git fetch origin main --quiet
+            git reset --hard origin/main --quiet
+            python3 scripts/generate_timestamps.py
+            if git diff --quiet -- findings/_timestamps.json; then
+              break
+            fi
+            git add findings/_timestamps.json
+            git commit -m "chore: update findings/_timestamps.json [skip ci]"
+            if git push origin main; then
+              pushed=true
+              break
+            fi
+            echo "Push race on attempt ${attempt}; retrying..."
+            sleep 2
+          done
+
+          if [ "$pushed" = "true" ] && [ -n "$REVALIDATE_SECRET" ] && [ -n "$SITE_URL" ]; then
+            HEAD_SHA="$(git rev-parse HEAD)"
+            PAYLOAD="$(HEAD_SHA="$HEAD_SHA" python3 -c 'import json, os; p = {"sha": os.environ["HEAD_SHA"]}; s = json.loads(os.environ.get("SLUGS_JSON") or "[]"); a = json.loads(os.environ.get("AUTHORS_JSON") or "[]"); p.update({"slugs": s} if s else {}); p.update({"authors": a} if a else {}); print(json.dumps(p))')"
+            curl -fsS -X POST "${SITE_URL%/}/api/revalidate" \
+              -H "Authorization: Bearer ${REVALIDATE_SECRET}" \
+              -H "Content-Type: application/json" \
+              -d "$PAYLOAD" || true
+            echo ""
+          fi

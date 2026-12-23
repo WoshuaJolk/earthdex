@@ -1,0 +1,82 @@
+name: check-finding
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Nightly full-repo hygiene audit (replaces per-push full scans so merges don't queue PRs)
+    - cron: "17 6 * * *"
+
+concurrency:
+  group: check-finding-${{ github.actor }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Load trusted checker scripts from base branch
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p /tmp/checker
+          for name in check_finding.py check_pr_policy.py location_guard.py categories.json; do
+            git show "origin/${GITHUB_BASE_REF}:scripts/${name}" > "/tmp/checker/${name}"
+          done
+
+      - name: Install dependencies
+        run: python3 -m pip install -q pyyaml certifi
+
+      - name: Enforce PR authorship ownership, deletion guard & rate limit
+        if: github.event_name == 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EARTHDEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONSAFEPATH: "1"
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          AUTHOR_ASSOC: ${{ github.event.pull_request.author_association }}
+          REPO_FULL: ${{ github.repository }}
+        run: |
+          python3 /tmp/checker/check_pr_policy.py \
+            --base-ref "origin/${GITHUB_BASE_REF}" \
+            --pr-author "${PR_AUTHOR}" \
+            --author-association "${AUTHOR_ASSOC}" \
+            --repo "${REPO_FULL}" \
+            --max-open-prs 10
+
+      - name: Run hygiene, location safety, viewer fields, duplicates & outside lookups
+        env:
+          SITE_URL: ${{ vars.EARTHDEX_SITE_URL }}
+          EARTHDEX_REPO_ROOT: ${{ github.workspace }}
+          PYTHONSAFEPATH: "1"
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            if [ -n "$SITE_URL" ]; then
+              printf 'Live preview: %s/pr/%s\n\n' "${SITE_URL%/}" "$PR_NUMBER" >> "$GITHUB_STEP_SUMMARY"
+            fi
+            changed=()
+            while IFS= read -r -d '' f; do
+              changed+=("$f")
+            done < <(git diff -z --name-only --diff-filter=ACMR "origin/${GITHUB_BASE_REF}...HEAD" -- 'findings/**' || true)
+            if [ "${#changed[@]}" -eq 0 ]; then
+              echo "No added/modified files under findings/."
+              exit 0
+            fi
+            PYTHONPATH=/tmp/checker python3 /tmp/checker/check_finding.py --summary "$GITHUB_STEP_SUMMARY" -- "${changed[@]}"
+          else
+            PYTHONPATH=scripts python3 scripts/check_finding.py --offline --summary "$GITHUB_STEP_SUMMARY"
+          fi

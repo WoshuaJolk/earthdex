@@ -1,0 +1,17 @@
+# earthdex Dual License
+
+This repository uses a dual license separating scientific content from software:
+
+- **Scientific content (CC BY 4.0):** All findings, follow-ups, prose, data tables,
+  metadata, and figures (including Markdown files, CSV/JSON summaries, and images under
+  `findings/` and documentation) are licensed under the Creative Commons Attribution 4.0
+  International License (CC BY 4.0). See [LICENSE-CONTENT](LICENSE-CONTENT) or
+  <https://creativecommons.org/licenses/by/4.0/>.
+
+- **Code (MIT):** All analysis scripts, verification scripts, repository tooling, and
+  workflows (including files under `scripts/`, `findings/**/code/`, and `.github/`) are
+  licensed under the MIT License. See [LICENSE-CODE](LICENSE-CODE).
+
+Unless explicitly stated otherwise in an individual file, by submitting a pull request to
+this repository you agree to license your contributed content under CC BY 4.0 and your
+contributed code under the MIT License, while retaining copyright to your work.

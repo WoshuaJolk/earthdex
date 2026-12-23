@@ -1,0 +1,116 @@
+name: auto-merge
+
+# Triggered strictly on `main` after `check-finding` succeeds on a PR.
+# Works for fork PRs without `pull_request_target`, never checks out PR code,
+# and verifies via GitHub API that the PR touches ONLY `findings/**` before merging.
+on:
+  workflow_run:
+    workflows: ["check-finding"]
+    types: [completed]
+  workflow_dispatch:
+  schedule:
+    # Safety-net sweep every hour so no passing PR can ever stay stranded on a GitHub API hiccup.
+    - cron: "23 * * * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  # Job 1: Fast parallel squash-merge + site refresh.
+  # Never blocks on full git history or _timestamps.json generation.
+  auto-merge:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'schedule' ||
+      (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success')
+    concurrency:
+      group: auto-merge-${{ github.event.workflow_run.head_sha || github.event_name }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      merged: ${{ steps.merge.outputs.merged }}
+      slugs_json: ${{ steps.merge.outputs.slugs_json }}
+      authors_json: ${{ steps.merge.outputs.authors_json }}
+    steps:
+      - name: Checkout trusted main scripts (sparse + shallow)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 100
+          filter: blob:none
+          sparse-checkout: scripts
+          sparse-checkout-cone-mode: false
+
+      - name: Auto-merge verified finding PR & refresh the site
+        id: merge
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REVALIDATE_SECRET: ${{ secrets.EARTHDEX_REVALIDATE_SECRET }}
+          SITE_URL: ${{ vars.EARTHDEX_SITE_URL }}
+          REPO_FULL: ${{ github.repository }}
+          WORKFLOW_RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          PYTHONSAFEPATH: "1"
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "schedule" ] || [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            python3 scripts/auto_merge_pr.py --sweep-open
+          else
+            python3 scripts/auto_merge_pr.py
+          fi
+
+  # Job 2: Serialized, coalescing _timestamps.json update so concurrent merges never race on git push.
+  timestamps:
+    needs: auto-merge
+    if: needs.auto-merge.outputs.merged == 'true'
+    concurrency:
+      group: timestamps-main
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Checkout full commit/tree history (blobless partial clone)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Update immutable git timestamps index & refresh the site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REVALIDATE_SECRET: ${{ secrets.EARTHDEX_REVALIDATE_SECRET }}
+          SITE_URL: ${{ vars.EARTHDEX_SITE_URL }}
+          SLUGS_JSON: ${{ needs.auto-merge.outputs.slugs_json }}
+          AUTHORS_JSON: ${{ needs.auto-merge.outputs.authors_json }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          pushed=false
+          for attempt in 1 2 3; do
+            git fetch origin main --quiet
+            git reset --hard origin/main --quiet
+            python3 scripts/generate_timestamps.py
+            if git diff --quiet -- findings/_timestamps.json; then
+              break
+            fi
+            git add findings/_timestamps.json
+            git commit -m "chore: update findings/_timestamps.json [skip ci]"
+            if git push origin main; then
+              pushed=true
+              break
+            fi
+            echo "Push race on attempt ${attempt}; retrying..."
+            sleep 2
+          done
+
+          if [ "$pushed" = "true" ] && [ -n "$REVALIDATE_SECRET" ] && [ -n "$SITE_URL" ]; then
+            HEAD_SHA="$(git rev-parse HEAD)"
+            PAYLOAD="$(HEAD_SHA="$HEAD_SHA" python3 -c 'import json, os; p = {"sha": os.environ["HEAD_SHA"]}; s = json.loads(os.environ.get("SLUGS_JSON") or "[]"); a = json.loads(os.environ.get("AUTHORS_JSON") or "[]"); p.update({"slugs": s} if s else {}); p.update({"authors": a} if a else {}); print(json.dumps(p))')"
+            curl -fsS -X POST "${SITE_URL%/}/api/revalidate" \
+              -H "Authorization: Bearer ${REVALIDATE_SECRET}" \
+              -H "Content-Type: application/json" \
+              -d "$PAYLOAD" || true
+            echo ""
+          fi

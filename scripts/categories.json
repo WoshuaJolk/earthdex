@@ -1,0 +1,17 @@
+{
+  "lidar": "Lidar",
+  "satellite-imagery": "Satellite imagery",
+  "multispectral": "Multispectral and hyperspectral",
+  "radar": "Radar and InSAR",
+  "thermal": "Thermal",
+  "aerial-photography": "Aerial and drone photography",
+  "elevation-models": "Elevation models",
+  "sonar": "Sonar and bathymetry",
+  "geophysics": "Ground-penetrating radar, magnetics and gravity",
+  "seismic": "Seismic",
+  "atmospheric-sensing": "Atmospheric and gas sensing",
+  "historical-maps": "Historical maps and photos",
+  "documents": "Texts and archives",
+  "sensor-records": "Station and sensor records",
+  "field-observation": "Field observation"
+}
