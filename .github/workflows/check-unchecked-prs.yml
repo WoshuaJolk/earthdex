@@ -1,0 +1,67 @@
+name: check-unchecked-prs
+
+# Scheduled & dispatchable checker for open PRs whose head commit has no check result yet
+# (e.g. brand-new <30-day GitHub accounts held in GitHub's `action_required` fork gate).
+#
+# Runs strictly on `main` (never `pull_request_target`), with minimal permissions
+# (`contents: read`, `statuses: write` only; zero secrets), isolated read-only worktrees,
+# and trusted base-branch scripts only.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      max_prs:
+        description: "Max unchecked PRs to evaluate in this run"
+        default: "60"
+        required: false
+
+concurrency:
+  group: check-unchecked-prs
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  statuses: write
+
+jobs:
+  check-unchecked:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout trusted main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python3 -m pip install -q pyyaml certifi
+
+      - name: Copy trusted scripts outside workspace
+        run: |
+          mkdir -p /tmp/trusted_scripts
+          for name in check_finding.py check_pr_policy.py check_unchecked_prs.py location_guard.py categories.json; do
+            cp "scripts/${name}" "/tmp/trusted_scripts/${name}"
+          done
+
+      - name: Check open PRs missing CI results
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_FULL: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          MAX_PRS: ${{ github.event.inputs.max_prs || '20' }}
+          MIN_AGE_SECONDS: ${{ github.event_name == 'workflow_dispatch' && '0' || '90' }}
+          PYTHONSAFEPATH: "1"
+        run: |
+          python3 /tmp/trusted_scripts/check_unchecked_prs.py \
+            --repo-dir "${GITHUB_WORKSPACE}" \
+            --trusted-scripts-dir /tmp/trusted_scripts \
+            --max-prs "${MAX_PRS}" \
+            --min-age-seconds "${MIN_AGE_SECONDS}"

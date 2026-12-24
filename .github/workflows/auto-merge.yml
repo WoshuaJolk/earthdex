@@ -1,11 +1,11 @@
 name: auto-merge
 
-# Triggered strictly on `main` after `check-finding` succeeds on a PR.
+# Triggered strictly on `main` after `check-finding` or `check-unchecked-prs` succeeds.
 # Works for fork PRs without `pull_request_target`, never checks out PR code,
 # and verifies via GitHub API that the PR touches ONLY `findings/**` before merging.
 on:
   workflow_run:
-    workflows: ["check-finding"]
+    workflows: ["check-finding", "check-unchecked-prs"]
     types: [completed]
   workflow_dispatch:
   schedule:
@@ -17,18 +17,19 @@ permissions:
   pull-requests: write
 
 jobs:
-  # Job 1: Fast parallel squash-merge + site refresh.
+  # Job 1: Fast serialized squash-merge + site refresh.
   # Never blocks on full git history or _timestamps.json generation.
   auto-merge:
     if: >
       github.event_name == 'workflow_dispatch' ||
       github.event_name == 'schedule' ||
-      (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success')
+      (github.event.workflow_run.name == 'check-finding' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success') ||
+      (github.event.workflow_run.name == 'check-unchecked-prs' && github.event.workflow_run.conclusion == 'success')
     concurrency:
-      group: auto-merge-${{ github.event.workflow_run.head_sha || github.event_name }}
+      group: auto-merge-main
       cancel-in-progress: false
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     outputs:
       merged: ${{ steps.merge.outputs.merged }}
       slugs_json: ${{ steps.merge.outputs.slugs_json }}
@@ -50,14 +51,10 @@ jobs:
           REVALIDATE_SECRET: ${{ secrets.EARTHDEX_REVALIDATE_SECRET }}
           SITE_URL: ${{ vars.EARTHDEX_SITE_URL }}
           REPO_FULL: ${{ github.repository }}
-          WORKFLOW_RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           PYTHONSAFEPATH: "1"
         run: |
-          if [ "${GITHUB_EVENT_NAME}" = "schedule" ] || [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
-            python3 scripts/auto_merge_pr.py --sweep-open
-          else
-            python3 scripts/auto_merge_pr.py
-          fi
+          # Always sweep every passing PR, so a queued run that GitHub replaces never strands one.
+          python3 scripts/auto_merge_pr.py --sweep-open
 
   # Job 2: Serialized, coalescing _timestamps.json update so concurrent merges never race on git push.
   timestamps:

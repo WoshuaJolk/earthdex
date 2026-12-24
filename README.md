@@ -43,7 +43,8 @@ For public locations, the second command sends the coordinates to Wikidata, Wiki
 ## Maintainer setup
 
 - Repository variable `EARTHDEX_SITE_URL` and secret `EARTHDEX_REVALIDATE_SECRET` turn on preview links and site refreshes. Both are optional.
-- The auto-merge workflow merges passing PRs that have public locations. PRs for withheld findings wait for you.
+- The auto-merge workflow merges passing PRs that have public locations, including from first-time contributors. PRs for withheld findings wait for you.
+- GitHub holds workflows from people who are new to GitHub. The `check-unchecked-prs` workflow checks those PRs from `main`, so they need no approval. Accounts under 7 days old can auto-merge 3 new findings a day.
 - Run the tests with `python3 -m unittest discover tests` (Python 3.11 or later).
 
 ## License
