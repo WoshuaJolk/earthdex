@@ -1,6 +1,13 @@
 {
-  "findings": {},
+  "findings": {
+    "helene-ashe-county-landslides-2024": {
+      "at": "2026-12-24T20:56:55Z",
+      "sha": "ef88846"
+    }
+  },
   "followups": {},
   "followupAssets": {},
-  "prs": {}
+  "prs": {
+    "7": "/helene-ashe-county-landslides-2024"
+  }
 }
