@@ -1,0 +1,87 @@
+{
+ "run_date": "2026-12-24",
+ "lidar_change": {
+  "slide-1": {
+   "loss_m3": 230,
+   "loss_m2": 466,
+   "deepest_m": -1.23,
+   "gain_m3": 177,
+   "gain_m2": 852,
+   "nearby_ground_change_p95_m": 0.11
+  },
+  "slide-2": {
+   "loss_m3": 266,
+   "loss_m2": 505,
+   "deepest_m": -1.32,
+   "gain_m3": 182,
+   "gain_m2": 852,
+   "nearby_ground_change_p95_m": 0.12
+  }
+ },
+ "ndvi": {
+  "slide-1": {
+   "2024-09-22": 0.55,
+   "2024-10-02": 0.27,
+   "2024-10-07": 0.23,
+   "2024-10-12": 0.21
+  },
+  "slide-2": {
+   "2024-09-22": 0.84,
+   "2024-10-07": 0.41,
+   "2024-10-12": 0.33
+  }
+ },
+ "radar_rain_mm_sep25_27_slide_1": 266,
+ "nearest_published_record": {
+  "USGS Hurricane Helene inventory": {
+   "slide-1": {
+    "records_in_box": 54,
+    "nearest_m": 3244
+   },
+   "slide-2": {
+    "records_in_box": 36,
+    "nearest_m": 1867
+   }
+  },
+  "NCGS statewide landslide inventory": {
+   "slide-1": {
+    "records_in_box": 16,
+    "nearest_m": 3685
+   },
+   "slide-2": {
+    "records_in_box": 25,
+    "nearest_m": 1997
+   }
+  },
+  "NCGS post-Helene inventory": {
+   "slide-1": {
+    "records_in_box": 8,
+    "nearest_m": 4541
+   },
+   "slide-2": {
+    "records_in_box": 15,
+    "nearest_m": 1997
+   }
+  },
+  "NCDOT Helene failure sites": {
+   "slide-1": {
+    "records_in_box": 8,
+    "nearest_m": 3754
+   },
+   "slide-2": {
+    "records_in_box": 8,
+    "nearest_m": 2889
+   }
+  },
+  "ETSU Helene landslides": {
+   "slide-1": {
+    "records_in_box": 53,
+    "nearest_m": 3244
+   },
+   "slide-2": {
+    "records_in_box": 36,
+    "nearest_m": 1867
+   }
+  }
+ }
+}
