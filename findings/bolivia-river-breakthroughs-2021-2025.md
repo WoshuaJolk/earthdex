@@ -1,6 +1,6 @@
 ---
 id: bolivia-river-breakthroughs-2021-2025
-name: Four river breakthroughs in the Bolivian Amazon, one of them predicted
+name: Predicted Ichilo River breakthrough at Puerto Villarroel, Bolivia
 batch_count: 4
 short_description: "Two Bolivian rivers broke through four of their own bends, one at a spot flagged years earlier"
 claim: >-
@@ -143,6 +143,8 @@ We traced each river through Sentinel-2 water maps from 2021 and 2026 and looked
 | Last measured strip width (±10 to 20 m) | 26 m | 110 m | 26 m | 51 m |
 
 None of the old bends is sealed. On five dates from August to December 2026, one end of each was blocked by 310 m or more of dry land. The other end was open water on two dates at Puerto Villarroel, three at Monterrey and four at Mamoré north. At Mamoré south a thin channel is visible, but our water map is too coarse to measure it.
+
+Pictures of the other sites: Monterrey [before](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/bolivia-river-breakthroughs-2021-2025/monterrey-before.webp), [after](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/bolivia-river-breakthroughs-2021-2025/monterrey-after.webp), [old bend](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/bolivia-river-breakthroughs-2021-2025/monterrey-old-mouths-2026.webp); Mamoré north [before](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/bolivia-river-breakthroughs-2021-2025/mamore-north-before.webp), [after](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/bolivia-river-breakthroughs-2021-2025/mamore-north-after.webp), [old bend](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/bolivia-river-breakthroughs-2021-2025/mamore-north-old-mouths-2026.webp); Mamoré south [before](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/bolivia-river-breakthroughs-2021-2025/mamore-south-before.webp), [after](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/bolivia-river-breakthroughs-2021-2025/mamore-south-after.webp), [old bend](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/bolivia-river-breakthroughs-2021-2025/mamore-south-old-mouths-2026.webp). Also the [old bend at Puerto Villarroel](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/bolivia-river-breakthroughs-2021-2025/puerto-villarroel-old-mouths-2026.webp).
 
 ## Discussion
 **The date of Mamoré south is uncertain.** Optical images show the strip whole on 21 November 2021 and open on 9 February 2022. Radar still shows two separate channels on 21 December, but it does not show the break clearly, so that limit is weaker. It may have opened in 2021, the census's last year.
