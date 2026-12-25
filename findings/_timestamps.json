@@ -1,5 +1,9 @@
 {
   "findings": {
+    "bolivia-river-breakthroughs-2021-2025": {
+      "at": "2026-12-25T02:17:49Z",
+      "sha": "f3b51bd"
+    },
     "helene-ashe-county-landslides-2024": {
       "at": "2026-12-24T20:56:55Z",
       "sha": "ef88846"
@@ -8,6 +12,7 @@
   "followups": {},
   "followupAssets": {},
   "prs": {
-    "7": "/helene-ashe-county-landslides-2024"
+    "7": "/helene-ashe-county-landslides-2024",
+    "8": "/bolivia-river-breakthroughs-2021-2025"
   }
 }
