@@ -1,6 +1,6 @@
 ---
 id: helene-ashe-county-landslides-2024
-name: Two unmapped Hurricane Helene landslides, Ashe County, North Carolina
+name: Unmapped Hurricane Helene landslide, Ashe County, North Carolina
 batch_count: 2
 short_description: "Two landslides from Hurricane Helene that public landslide maps do not show"
 claim: >-
@@ -134,6 +134,8 @@ We compared Sentinel-2 images from before and after the storm, then viewed unmat
 | Greenness (NDVI), 7 Oct 2024 | 0.23 | 0.41 |
 
 For scale, 95% of the nearby ground changed by about 0.1 m or less. On our lidar rule, fixed in advance, both sites passed the test for ground lost but not the stricter test for a pile below. The volumes above use looser limits (0.2 m lost, 0.1 m gained) set after viewing. State transportation photos from 10 October 2024 show both scars. The blind reviewer rated them 97% and 82% likely to be landslides. None of 19 non-landslide sites reached 70%, but only 6 of 14 published landslides did.
+
+Pictures of slide 2: [before](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/helene-ashe-county-landslides-2024/slide-2-before.webp), [after](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/helene-ashe-county-landslides-2024/slide-2-after.webp), [ground change](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/helene-ashe-county-landslides-2024/slide-2-ground-change.webp). Slide 1: [ground change](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/helene-ashe-county-landslides-2024/slide-1-ground-change.webp).
 
 ## Discussion
 No geologist has examined either site, so the landslide types are our reading of images and lidar. We have not contacted the state survey, which may hold unpublished records, and its lidar map already shows ground change at both places. What appears new is identifying them as landslides.
