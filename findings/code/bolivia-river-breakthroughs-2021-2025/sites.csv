@@ -1,0 +1,5 @@
+site,river,lat,lon,uncertainty_m,last_seen_closed,first_seen_open,route_shorter_km,strip_width_before_m
+puerto-villarroel,Ichilo,-16.8650,-64.7690,50,2025-02-27,2025-03-11,9.2,26
+monterrey,Ichilo,-17.0743,-64.5451,50,2025-11-12,2025-11-18,12.9,110
+mamore-north,Mamore,-15.4790,-64.7955,50,2025-06-03,2025-06-05,6.4,26
+mamore-south,Mamore,-15.6102,-64.7772,50,2021-12-21,2022-02-09,6.2,51
