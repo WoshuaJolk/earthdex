@@ -1,0 +1,67 @@
+census: 1132 cutoffs, years 1985-2021
+
+puerto-villarroel Ichilo -16.8650, -64.7690
+  channel A-B 10.6 km before, 1.4 km after: shortened by 9.2 km
+  neck 18 m of dry land on 20240718 (10 m pixels, so +/- 10-20 m)
+  neck 26 m of dry land on 20241031 (10 m pixels, so +/- 10-20 m)
+  Sentinel-1 20250227: water -18.1 dB, land -6.9 dB, arms joined: False
+  Sentinel-1 20250311: water -18.8 dB, land -7.0 dB, arms joined: True
+  nearest census cutoff: 2.1 km away, year 2016; nearest from 2017 on: 17.0 km
+
+monterrey Ichilo -17.0743, -64.5451
+  channel A-B 16.9 km before, 4.0 km after: shortened by 12.9 km
+  neck 107 m of dry land on 20240718 (10 m pixels, so +/- 10-20 m)
+  neck 130 m of dry land on 20251011 (10 m pixels, so +/- 10-20 m)
+  neck 110 m of dry land on 20251110 (10 m pixels, so +/- 10-20 m)
+  Sentinel-1 20251112: water -19.7 dB, land -6.6 dB, arms joined: False
+  Sentinel-1 20251118: water -20.4 dB, land -7.3 dB, arms joined: True
+  Sentinel-1 20251124: water -17.8 dB, land -6.4 dB, arms joined: True
+  nearest census cutoff: 3.2 km away, year 1992; nearest from 2017 on: 17.1 km
+
+mamore-north Mamore -15.4790, -64.7955
+  channel A-B 9.1 km before, 2.7 km after: shortened by 6.4 km
+  neck 124 m of dry land on 20240703 (10 m pixels, so +/- 10-20 m)
+  neck 138 m of dry land on 20241110 (10 m pixels, so +/- 10-20 m)
+  neck 26 m of dry land on 20250603 (10 m pixels, so +/- 10-20 m)
+  Sentinel-1 20250603: water -22.4 dB, land -7.5 dB, arms joined: False
+  Sentinel-1 20250615: water -20.0 dB, land -6.4 dB, arms joined: True
+  nearest census cutoff: 4.5 km away, year 2013; nearest from 2017 on: 27.2 km
+
+mamore-south Mamore -15.6102, -64.7772
+  channel A-B 10.4 km before, 4.1 km after: shortened by 6.2 km
+  neck 70 m of dry land on 20210724 (10 m pixels, so +/- 10-20 m)
+  neck 51 m of dry land on 20211121 (10 m pixels, so +/- 10-20 m)
+  Sentinel-1 20211221: water -20.9 dB, land -6.4 dB, arms joined: False
+  Sentinel-1 20220806: water -14.6 dB, land -6.3 dB, arms joined: True
+  nearest census cutoff: 3.0 km away, year 1989; nearest from 2017 on: 31.8 km
+
+Radar at the pixels that turned from land to water
+  mamore-north (Sentinel-2 20250603 land, 20250605 water, 58 pixels): 20250603 breach -10.8 dB, land -7.7 dB; 20250615 breach -19.0 dB, land -6.4 dB
+  mamore-south (Sentinel-2 20211121 land, 20220209 water, 156 pixels): 20211221 breach -8.7 dB, land -6.5 dB; 20220806 breach -8.2 dB, land -6.3 dB
+  puerto-villarroel (Sentinel-2 20241031 land, 20250315 water, 98 pixels): 20250227 breach -5.3 dB, land -6.0 dB; 20250311 breach -18.7 dB, land -6.0 dB
+  monterrey (Sentinel-2 20251110 land, 20251125 water, 99 pixels): 20251112 breach -7.3 dB, land -6.8 dB; 20251118 breach -20.6 dB, land -7.0 dB; 20251124 breach -21.1 dB, land -6.7 dB
+  mamore-south Landsat 8, separate water bodies in the 1.2 km window (2 = neck whole, 1 = open): [('20211121', 2), ('20220209', 1)]
+
+Old bends in 2026: metres of dry land between the old bend and the river, upstream arm / downstream arm (0 = open water, 10 m pixels)
+  puerto-villarroel: 20260812 310 / 0; 20260829 440 / 770; 20260928 440 / 410; 20261110 450 / 350; 20261220 390 / 0
+  monterrey: 20260812 0 / 770; 20260829 280 / 2030; 20260926 0 / 1510; 20261110 80 / 2140; 20261220 0 / 770
+  mamore-north: 20260812 720 / 0; 20260829 720 / 0; 20261008 840 / 0; 20261021 760 / 140; 20261110 700 / 0
+  mamore-south: 20260812 790 / 280; 20260822 730 / 160; 20260908 840 / 760; 20260928 820 / 740; 20261110 810 / 450
+
+Controls (from the saved hit tables of the full run)
+  census 654 2017 loop 1.7 km: found (new ground 0.98)
+  census 655 2018 loop 2.1 km: found (new ground 0.98)
+  census 722 2017 loop 4.7 km: missed 
+  census 1054 2018 loop 15.2 km: found (new ground 0.90)
+  census 69 2019 loop 5.5 km: found (new ground 0.89)
+  census 213 2019 loop 0.8 km: missed 
+  census 283 2019 loop 2.5 km: found (new ground 0.78)
+  census 323 2019 loop 6.4 km: missed 
+  census 803 2019 loop 7.0 km: found (new ground 0.94)
+  census 958 2019 loop 3.2 km: found (new ground 0.93)
+  census 171 2021 loop 10.0 km: found (new ground 0.89)
+  census 172 2021 loop 6.0 km: found (new ground 0.89)
+  census 467 2021 loop 4.3 km: found (new ground 0.44)
+  known cutoffs found 10 of 13 | automatic hits 14 | with rule 5 13
+  stable Guapore reach: hits 1, with rule 5 (>50% new ground) 0
+  search 2021-2026: hits 9, with rule 5 (>50% new ground) 8
