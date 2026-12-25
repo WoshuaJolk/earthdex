@@ -1,0 +1,37 @@
+
+Bend 1 (flagged), Mamorecillo, -16.6568, -64.7610: 63 m left on 2026-12-20, losing 40.7 m a year, 1.9 years left, loop 8.8 km
+  dry-season widths (m, +/- 10 to 20): 2017-08-29 467, 2018-09-03 455, 2019-08-29 374, 2020-10-02 340, 2021-07-04 310, 2022-09-17 272, 2023-08-03 250, 2024-07-18 206, 2025-09-13 190, 2026-09-28 77
+  Sentinel-1: 134 m in the mean of 5 passes up to 20261220
+
+Bend 2 (flagged), Mamorecillo, -16.0494, -64.7104: 84 m left on 2026-12-20, losing 41.5 m a year, 2.1 years left, loop 4.1 km
+  dry-season widths (m, +/- 10 to 20): 2017-07-05 0, 2020-07-19 341, 2021-07-24 283, 2022-09-17 300, 2023-09-17 287, 2024-07-03 206, 2025-07-23 163, 2026-08-12 89
+  Sentinel-1: 111 m in the mean of 3 passes up to 20261214
+
+Bend 3 (flagged), Mamore, -15.6407, -64.7615: 130 m left on 2026-12-20, losing 52.7 m a year, 2.5 years left, loop 7.7 km
+  dry-season widths (m, +/- 10 to 20): 2017-08-29 625, 2018-09-03 572, 2019-07-30 498, 2020-07-19 465, 2021-07-24 396, 2022-09-17 355, 2023-09-17 317, 2024-07-03 261, 2025-07-23 201, 2026-08-12 132
+  Sentinel-1: 145 m in the mean of 3 passes up to 20261214
+
+Bend 4 (flagged), Mamore, -15.7080, -64.7739: 110 m left on 2026-11-10, losing 43.0 m a year, 2.7 years left, loop 8.1 km
+  dry-season widths (m, +/- 10 to 20): 2017-07-05 656, 2018-07-25 579, 2019-07-30 517, 2020-07-19 445, 2021-07-24 342, 2022-09-17 280, 2023-09-17 227, 2024-07-03 197, 2025-07-23 172, 2026-08-12 115
+  Sentinel-1: 137 m in the mean of 3 passes up to 20261214
+
+Bend 5 (flagged), Mamore, -15.7953, -64.7745: 71 m left on 2026-12-20, losing 28.6 m a year, 2.8 years left, loop 6.1 km
+  dry-season widths (m, +/- 10 to 20): 2017-08-29 353, 2018-09-03 310, 2019-07-30 272, 2020-07-19 252, 2021-07-24 221, 2022-09-17 186, 2023-09-17 158, 2024-07-03 120, 2025-07-23 101, 2026-08-12 80
+  Sentinel-1: 94 m in the mean of 3 passes up to 20261214
+
+Bend 6 (flagged), Chipiriri, -16.5298, -65.2595: 112 m left on 2026-11-10, losing 36.4 m a year, 3.2 years left, loop 1.9 km
+  dry-season widths (m, +/- 10 to 20): 2017-08-29 0, 2018-09-03 0, 2019-10-08 0, 2020-08-23 0, 2021-07-04 283, 2022-09-17 266, 2023-08-03 274, 2024-09-11 194, 2025-09-13 136, 2026-09-28 115
+  Sentinel-1: 127 m in the mean of 5 passes up to 20261220
+
+Bend 7 (flagged), Mamore, -15.6545, -64.7683: 239 m left on 2026-11-10, losing 87.7 m a year, 2.8 years left, loop 3.6 km
+  dry-season widths (m, +/- 10 to 20): 2017-08-29 290, 2018-09-03 325, 2019-07-30 470, 2020-07-19 670, 2021-07-04 710, 2022-09-17 511, 2023-09-17 416, 2024-07-03 353, 2025-07-23 302, 2026-08-12 242
+  Sentinel-1: 267 m in the mean of 3 passes up to 20261214
+
+Bend 8 (watch list), Isiboro (Secure), -15.6480, -65.1364: 34 m left on 2026-11-10, losing 4.2 m a year, 7.3 years left, loop 4.2 km
+  dry-season widths (m, +/- 10 to 20): 2017-08-29 80, 2018-09-08 76, 2019-08-29 66, 2020-08-08 59, 2021-07-24 52, 2022-10-02 55, 2023-08-03 52, 2024-07-03 52, 2025-07-23 41, 2026-08-29 31
+  Sentinel-1: 51 m in the mean of 3 passes up to 20261214
+
+Look-back test: 46 strips on the 2021 maps. Flagged 7, opened by 2026: 3. Not flagged 39, opened: 4. One-sided Fisher p = 0.06
+If the 7 bends flagged now break at that rate (Jeffreys prior, treated as independent): 3.1 expected, at least one 94%, at least two 80%
+
+215 s
