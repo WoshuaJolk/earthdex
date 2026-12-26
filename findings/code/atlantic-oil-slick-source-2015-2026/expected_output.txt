@@ -1,0 +1,23 @@
+$ python3 reproduce.py --region
+Calm-weather radar pictures with a dark thread within 5 km
+  spot: 71 of 171 (42%), 61 days; only wind 2 to 6 m/s: 69 of 168
+  61 km east: 1 of 149 (1%), 1 days; only wind 2 to 6 m/s: 1 of 146
+  48 km south: 7 of 117 (6%), 7 days; only wind 2 to 6 m/s: 7 of 114
+  errors: 0 | differ from radar_scenes.csv: 0
+  first and last day: 2015-06-02 2026-12-08
+Seen more often, all satellites: 2016-24 26 of 106, 2025-26 42 of 61, p = 3e-08
+Seen more often, Sentinel-1A only: 2016-24 12 of 58, 2025-26 9 of 12, p = 0.0005
+UK Hydrographic Office wreck list, 36-45 N 12-22 W: 68 records
+  PRESTIGE (STERN SECTION), tanker, sunk 20021119, logged at 42 12.6 N,12 3 W, 457 km from the slick source
+  PRESTIGE (BOW SECTION), tanker, sunk 20021119, logged at 42 10.8 N,12 3.6 W, 455 km from the slick source
+  ANASTASIA J L, tanker, sunk 19701007, logged at 41 19 N,21 58 W, 449 km from the slick source
+  ALBACRUZ, tanker, sunk 19700114, logged at 40 0 N,17 0 W, 29 km from the slick source
+  one-degree squares with a tanker or oil-cargo wreck: 3 of 90
+GlobalOSD-SAR list, 2014-2020: 100329 slicks, nearest is 192 km away
+SkyTruth outlines: 33444 slicks, 807292 square kilometres touched. Most days with a small slick:
+  62 days at 42.18 N, 12.08 W
+  41 days at 40.23 N, 16.84 W
+  33 days at 37.85 N, 12.71 W
+  28 days at 37.84 N, 14.81 W
+  28 days at 37.76 N, 18.87 W
+  27 days at 36.93 N, 19.78 W
