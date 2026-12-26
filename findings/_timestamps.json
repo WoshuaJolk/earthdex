@@ -1,5 +1,9 @@
 {
   "findings": {
+    "atlantic-oil-slick-source-2015-2026": {
+      "at": "2026-12-26T18:04:56Z",
+      "sha": "c63c0cf"
+    },
     "bolivia-river-breakthrough-forecast-2031": {
       "at": "2026-12-25T17:47:14Z",
       "sha": "4aa0e12"
@@ -25,6 +29,7 @@
     "9": "/bolivia-river-breakthroughs-2021-2025",
     "10": "/bolivia-river-breakthrough-forecast-2031",
     "11": "/north-greenland-ice-dammed-lake-flood-2023",
-    "12": "/north-greenland-ice-dammed-lake-flood-2023"
+    "12": "/north-greenland-ice-dammed-lake-flood-2023",
+    "13": "/atlantic-oil-slick-source-2015-2026"
   }
 }
