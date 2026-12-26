@@ -1,7 +1,7 @@
 ---
 id: mongolia-coal-pit-heat-2024-2026
 name: Lasting heat at two open pits, eastern Mongolia
-batch_count: 2
+batch_count: null
 short_description: "Two open pits in eastern Mongolia, probably coal mines, have shown heat in satellite images for months"
 claim: >-
   Two open pits in eastern Mongolia, probably coal mines, show strong heat that lasts for months. One (46.387° N, 114.000° E)
