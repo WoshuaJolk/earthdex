@@ -28,6 +28,7 @@ location_reason: >-
   mooring positions are required for independent verification.
 
 discoverer: "Ryan Orbuch (@orbuch)"
+contact: "https://x.com/orbuch"
 discovered_date: "2026-12-22"
 
 viewer: figure
@@ -116,7 +117,7 @@ reproduce:
 credit:
   observed_by: "B. S. Miller, M. Milnes & S. Whiteside (Australian Antarctic Data Centre / IWC-SORP AAS 4102) and Geoscience Australia / IMS Cape Leeuwin (AU/IM H01W1–3)"
   measured_by: "Ryan Orbuch (@orbuch)"
-  found_by: "Ryan Orbuch (@orbuch)"
+  found_by: "Ryan Orbuch (@orbuch, https://x.com/orbuch)"
 
 data:
   source: "AADC / IWC-SORP AAS 4102 Southern Kerguelen Plateau hydrophone recordings (2014–2024) and Cape Leeuwin triad AU/IM H01W1–3 (2015–2026)"
@@ -171,3 +172,5 @@ We screened 76,601 hours (80,172 WAV files, 2014–2024) from the Australian Ant
 
 ## Discussion
 The caller is **not proven** — nobody has visually observed, tagged, or biopsied an animal while this 37-second pattern was recorded. Several important caveats remain: (1) the pitch match applies only to the averaged pre-sweep tone, which is not visible before every individual sweep, and the tone and loud downsweep have not been proven to come from the same animal; (2) strong background blue whale song in 2017 means 2021 carries most of the pitch evidence, and two years do not establish a multi-year trend; (3) other baleen whales (fin, sei) and the unidentified Australian "spot call" (Ward et al., 2017 — though at 120–200 s intervals and ~24.1/22.8 Hz projected for 2017/2021) cannot be conclusively excluded without direct attribution; and (4) shared cadence across 3,794 km does not prove migration, a single population, or any number of animals. Kerguelen recorder clocks are verified only at day scale, and Cape Leeuwin raw audio is not redistributed. Settling the source requires a synchronized visual sighting, acoustic tag, or localized multi-hydrophone track recorded during an active 37-second bout.
+
+**Contact:** [@orbuch on X](https://x.com/orbuch)
