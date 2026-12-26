@@ -9,6 +9,10 @@ claim: >-
   are 3.2 km and 1.9 km away.
 claim_type: change detection
 kind: landslide
+topic: geology
+unesco:
+  - Landslides
+  - Cyclones
 categories:
   - satellite-imagery
   - lidar

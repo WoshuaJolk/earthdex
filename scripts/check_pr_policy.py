@@ -11,7 +11,7 @@ Enforces:
   4. Tiered per-user open PR rate limit for new findings (non-maintainers):
      follow-ups and updates to existing findings are exempt; established contributors
      (>= 5 merged PRs) get a higher open-PR cap (50 vs 10).
-  5. Only maintainers may change a finding from `location: withheld` to `public`.
+  5. Only maintainers may change an existing finding to `location: public`.
 """
 from __future__ import annotations
 
@@ -346,7 +346,7 @@ def main() -> int:
             _, before = git_out(["show", f"{args.base_ref}:findings/{slug}.md"], args.cwd)
             now = finding_location(page.read_text(encoding="utf-8", errors="replace"))
             if finding_location(before) != "public" and now == "public":
-                errors.append(f"Only maintainers may change `{slug}` from `location: withheld` to `public`.")
+                errors.append(f"Only maintainers may change `{slug}` to `location: public`.")
 
     for parent_slug, f_slug in sorted(touched_existing_followups):
         fexists, fowners = base_followup_owners(args.base_ref, parent_slug, f_slug, args.cwd)

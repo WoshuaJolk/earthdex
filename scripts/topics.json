@@ -1,0 +1,34 @@
+{
+  "geology": {
+    "label": "Geology",
+    "description": "Landslides, craters, volcanoes, faults, and the sea floor."
+  },
+  "hydrology": {
+    "label": "Hydrology",
+    "description": "Rivers, lakes, floods, glaciers, and oceans."
+  },
+  "atmosphere": {
+    "label": "Atmosphere",
+    "description": "Weather, dust, natural gases, and climate."
+  },
+  "biology": {
+    "label": "Biology",
+    "description": "Species, ecosystems, and fossils."
+  },
+  "environment": {
+    "label": "Environment",
+    "description": "Change caused by people, such as pollution, leaks, mining, and deforestation."
+  },
+  "archaeology": {
+    "label": "Archaeology",
+    "description": "Settlements, tombs, earthworks, and rock art."
+  },
+  "linguistics": {
+    "label": "Linguistics",
+    "description": "Scripts, decipherments, inscriptions, and the history of words and languages."
+  },
+  "history": {
+    "label": "History",
+    "description": "Wrecks, lost places, past events, and corrected records."
+  }
+}

@@ -10,6 +10,11 @@ claim: >-
   likely, not proven, and we found no record of anyone having seen the wreck. We found no published report of the slicks.
 claim_type: new discovery
 kind: oil-slick-source
+topic: environment
+unesco:
+  - Oil pollution
+  - Marine pollution
+  - Atlantic Ocean
 categories:
   - radar
   - documents

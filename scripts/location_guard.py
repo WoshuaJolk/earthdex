@@ -82,9 +82,9 @@ def scan_file(path: pathlib.Path, shown_as: str) -> list[str]:
         # The name itself is the leak, so do not print it.
         return [f"a `{ext or 'extensionless'}` file has a precise location in its name"]
     if ext in GEO_FILE_EXTS:
-        return [f"`{shown_as}`: `{ext}` files carry coordinates and cannot be attached to a withheld finding"]
+        return [f"`{shown_as}`: `{ext}` files carry coordinates and cannot be attached to a finding without a public location"]
     if ext == ".svg":
-        return [f"`{shown_as}`: use WebP, PNG or JPEG for withheld findings (SVG can carry hidden map data)"]
+        return [f"`{shown_as}`: use WebP, PNG or JPEG for findings without a public location (SVG can carry hidden map data)"]
     raw = path.read_bytes()
     if ext in SAFE_IMAGE_EXTS:
         if any(mark in raw for mark in IMAGE_METADATA_MARKS):

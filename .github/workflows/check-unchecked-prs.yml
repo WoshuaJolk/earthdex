@@ -47,7 +47,7 @@ jobs:
       - name: Copy trusted scripts outside workspace
         run: |
           mkdir -p /tmp/trusted_scripts
-          for name in check_finding.py check_pr_policy.py check_unchecked_prs.py location_guard.py categories.json; do
+          for name in check_finding.py check_pr_policy.py check_unchecked_prs.py location_guard.py categories.json topics.json unesco_terms.json; do
             cp "scripts/${name}" "/tmp/trusted_scripts/${name}"
           done
 

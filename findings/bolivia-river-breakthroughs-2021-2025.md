@@ -9,6 +9,10 @@ claim: >-
   still get in.
 claim_type: change detection
 kind: river-cutoff
+topic: hydrology
+unesco:
+  - Rivers
+  - Geomorphology
 categories:
   - satellite-imagery
   - radar

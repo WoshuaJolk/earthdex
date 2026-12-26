@@ -31,7 +31,7 @@ class CheckerTests(unittest.TestCase):
     def write(self, slug, body="", **fields):
         path = self.findings / f"{slug}.md"
         meta = dict(id=slug, kind="impact-crater", discoverer="@demo", claim="Test", short_description="Test",
-                    categories=["lidar"], location="public", coords=dict(lat_deg=LAT, lon_deg=LON))
+                    categories=["lidar"], topic="geology", unesco=["Geology"], location="public", coords=dict(lat_deg=LAT, lon_deg=LON))
         meta.update(fields)
         path.write_text("---\n" + yaml.safe_dump(meta) + "---\n" + body)
         return path
@@ -176,6 +176,42 @@ class CheckerTests(unittest.TestCase):
         self.write("crater", categories=["lidar", "radar"], status="expert-reviewed", vouched_by="A. Demo, geologist",
                    observed_dates=["2025-06-01"])
         self.assertPasses()
+
+    def test_topic_and_unesco_terms(self):
+        for fields, text in [
+            (dict(topic=None), "`topic` must be"), (dict(topic="satellite"), "`topic` must be"),
+            (dict(topic=["geology"]), "`topic` must be"),
+            (dict(unesco=None), "`unesco` must list"), (dict(unesco=[]), "`unesco` must list"),
+            (dict(unesco=["Geology"] * 6), "`unesco` must list"), (dict(unesco=["Geology", "Geology"]), "twice"),
+            (dict(unesco=["landslides"]), "Use `Landslides`"), (dict(unesco=["Paleography"]), "Use `Palaeography`"),
+            (dict(unesco=["Impact craters"]), "closest one"),
+        ]:
+            self.write("crater", **fields)
+            self.assertFails(text)
+
+    def test_thesaurus_is_complete(self):
+        self.assertGreater(len(checker.UNESCO_TERMS), 4000)
+        for row in checker.UNESCO_TERMS.values():
+            self.assertTrue(all(str(b) in checker.UNESCO_TERMS for b in row[1]), row)
+
+    def test_location_none(self):
+        base = dict(kind="word-origin", topic="linguistics", unesco=["Etymology"], location="none", coords=None)
+        self.write("word", **base)
+        self.assertPasses()
+        for fields, text in [
+            (dict(topic="geology"), "only for these topics"),
+            (dict(coords=dict(lat_deg=LAT, lon_deg=LON)), "`coords` must be empty"),
+            (dict(viewer="earth-map", viewer_data=dict(earth_map=dict(points=[]))), "a map cannot be used"),
+            (dict(kind="tomb"), "requires `location: withheld`"),
+            (dict(claim="The text comes from a tomb"), "location_reason"),
+            (dict(short_description=f"Found at {LAT}, {LON}"), "looks like"),
+        ]:
+            self.write("word", **{**base, **fields})
+            self.assertFails(text)
+        self.write("word", **{**base, "claim": "The text comes from a tomb", "location_reason": "On display since 1890"})
+        with patch.object(checker, "http_get_text") as get:
+            self.assertEqual(self.check(online=True)[0], 0)
+        get.assert_not_called()
 
     def test_plot_rows(self):
         for points, expected in [([[1, 2], [2, 3, 0.4]], 0), (["nonsense"], 1), ([[1, float("nan")]], 1)]:

@@ -33,7 +33,7 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           mkdir -p /tmp/checker
-          for name in check_finding.py check_pr_policy.py location_guard.py categories.json; do
+          for name in check_finding.py check_pr_policy.py location_guard.py categories.json topics.json unesco_terms.json; do
             git show "origin/${GITHUB_BASE_REF}:scripts/${name}" > "/tmp/checker/${name}"
           done
 

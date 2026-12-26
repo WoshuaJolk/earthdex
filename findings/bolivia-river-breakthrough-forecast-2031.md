@@ -9,6 +9,11 @@ claim: >-
   Isiboro just below the Sécure, is thinner but shrinking slowly, so it is on a watch list.
 claim_type: forecast
 kind: river-cutoff
+topic: hydrology
+unesco:
+  - Rivers
+  - Geomorphology
+  - Forecasting
 categories:
   - satellite-imagery
   - radar

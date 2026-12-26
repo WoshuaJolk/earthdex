@@ -9,6 +9,11 @@ claim: >-
   emptied in 1988–89 and spent the next 34 years refilling. We found no published report of either flood.
 claim_type: change detection
 kind: glacial-lake-outburst-flood
+topic: hydrology
+unesco:
+  - Floods
+  - Glaciers
+  - Lakes
 categories:
   - satellite-imagery
   - lidar

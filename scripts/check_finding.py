@@ -4,9 +4,11 @@ earthdex finding checker: file hygiene, location safety, viewer fields, duplicat
 
 Hard-fail checks (exit 1):
   1. Hygiene: rejects bulk binaries (>500 KB, GeoTIFF, LAS, NetCDF, etc.), leaked credentials and local paths.
-  2. Parse and structure: valid YAML frontmatter with `id`, `claim`, `kind`, `categories` and `location`.
+  2. Parse and structure: valid YAML frontmatter with `id`, `claim`, `kind`, `topic`, `unesco`,
+     `categories` and `location`.
   3. Location safety: `location: public` needs coordinates. `location: withheld` must have none anywhere,
-     and is required for kinds of find that get looted, poached or damaged.
+     and is required for kinds of find that get looted, poached or damaged. `location: none` is only for
+     language and history finds that are not about a place, and is scanned in the same way.
 
 Advisory checks (CLEAR / MATCH_FOUND / UNAVAILABLE / SKIPPED, and a remote outage never fails CI):
   4. Duplicates: shared identifiers, or public coordinates within 1 km of an existing entry.
@@ -48,9 +50,20 @@ import location_guard as guard
 
 REPO_ROOT = pathlib.Path(os.environ.get("EARTHDEX_REPO_ROOT") or pathlib.Path(__file__).resolve().parent.parent).resolve()
 FINDINGS_DIR = REPO_ROOT / "findings"
-CATEGORIES: dict[str, str] = json.loads(
-    pathlib.Path(__file__).resolve().with_name("categories.json").read_text(encoding="utf-8")
-)
+
+
+def load_list(name: str) -> dict[str, Any]:
+    return json.loads(pathlib.Path(__file__).resolve().with_name(name).read_text(encoding="utf-8"))
+
+
+CATEGORIES: dict[str, str] = load_list("categories.json")
+TOPICS: dict[str, dict[str, str]] = load_list("topics.json")
+UNESCO_TERMS: dict[str, list[Any]] = load_list("unesco_terms.json")["terms"]
+UNESCO_NAMES: set[str] = {row[0] for row in UNESCO_TERMS.values()}
+UNESCO_HINTS: dict[str, str] = {
+    **{alt.casefold(): row[0] for row in UNESCO_TERMS.values() for alt in (row[2] if len(row) > 2 else [])},
+    **{name.casefold(): name for name in UNESCO_NAMES},
+}
 
 FORBIDDEN_EXTS = {
     ".tif", ".tiff", ".jp2", ".img", ".ecw", ".sid", ".vrt", ".las", ".laz", ".e57", ".ply",
@@ -93,8 +106,15 @@ FOLLOWUP_MD_RE = re.compile(r"^findings/followups/([^/_][^/]*)/([^/_][^/]*)\.md$
 UA = {"User-Agent": "finding-checker/1.0"}
 FINDING_FILE_RE = re.compile(r"^findings/(?:(?:assets|code|followups)/)?([^/_][^/]*?)(?:\.md$|/)")
 COMMITMENT_RE = re.compile(r"^[0-9a-f]{64}$")
-VALID_LOCATIONS = {"public", "withheld"}
-VALID_STATUSES = {"candidate", "multi-source", "expert-reviewed", "ground-confirmed", "withdrawn"}
+VALID_LOCATIONS = {"public", "withheld", "none"}
+PLACELESS_TOPICS = {"linguistics", "history"}
+LOCATION_ROWS = {
+    "public": ("PUBLIC", "exact location is published"),
+    "withheld": ("WITHHELD", "only a broad region is published"),
+    "none": ("NOT APPLICABLE", "the find is not about a place"),
+}
+VOUCHED_STATUSES = {"expert-reviewed", "ground-confirmed", "source-confirmed"}
+VALID_STATUSES = {"candidate", "multi-source", *VOUCHED_STATUSES, "withdrawn"}
 NEARBY_M = 1000.0
 
 # Real data only. Viewers never draw filler.
@@ -198,17 +218,36 @@ def _add_id_tokens(out: set[str], raw: Any, key_hint: str = "") -> None:
     out.add(s)
 
 
+def location_value(meta: dict[str, Any] | None) -> str:
+    return str((meta or {}).get("location") or "").strip().lower()
+
+
 def is_withheld(meta: dict[str, Any] | None) -> bool:
-    """Anything not clearly marked public is treated as withheld."""
-    return str((meta or {}).get("location") or "").strip().lower() != "public"
+    """Anything not clearly marked public is treated as withheld, including `none`."""
+    return location_value(meta) != "public"
+
+
+def check_not_sensitive(meta: dict[str, Any], location: str) -> list[str]:
+    """Kinds of find that get looted, poached or damaged must be withheld."""
+    kind = str(meta.get("kind") or "").replace("_", " ")
+    if guard.SENSITIVE_RE.search(kind):
+        return [f"`kind: {meta.get('kind')}` requires `location: withheld`. Remove every coordinate before pushing"]
+    described = " ".join(str(meta.get(k) or "") for k in ("name", "short_description", "claim")).replace("_", " ")
+    hit = guard.SENSITIVE_RE.search(described)
+    if hit and not str(meta.get("location_reason") or "").strip():
+        why = "publishing this exact location is safe" if location == "public" else "there is no place to protect"
+        return [
+            f"the description mentions `{hit.group(0)}`. Use `location: withheld`, or add `location_reason` saying why {why}"
+        ]
+    return []
 
 
 def check_location(meta: dict[str, Any]) -> list[str]:
     """Check the `location:` rules for one finding, apart from the file scan."""
     errs: list[str] = []
-    location = str(meta.get("location") or "").strip().lower()
+    location = location_value(meta)
     if location not in VALID_LOCATIONS:
-        return ["`location` must be `public` or `withheld` (use `withheld` when unsure)"]
+        return ["`location` must be `public`, `withheld` or `none` (use `withheld` when unsure)"]
     coords = meta.get("coords")
     if coords is not None and not isinstance(coords, dict):
         return ["`coords` must be a mapping"]
@@ -232,17 +271,16 @@ def check_location(meta: dict[str, Any]) -> list[str]:
             errs.append("`location_commitment` must be the 64-character hash from `scripts/commit_location.py`")
         return errs
 
-    kind = str(meta.get("kind") or "").replace("_", " ")
-    if guard.SENSITIVE_RE.search(kind):
-        errs.append(f"`kind: {meta.get('kind')}` requires `location: withheld`. Remove every coordinate before pushing")
-    else:
-        described = " ".join(str(meta.get(k) or "") for k in ("name", "short_description", "claim")).replace("_", " ")
-        hit = guard.SENSITIVE_RE.search(described)
-        if hit and not str(meta.get("location_reason") or "").strip():
-            errs.append(
-                f"the description mentions `{hit.group(0)}`. Use `location: withheld`, or add `location_reason` "
-                "saying why publishing this exact location is safe"
-            )
+    errs += check_not_sensitive(meta, location)
+    vdata = meta.get("viewer_data") if isinstance(meta.get("viewer_data"), dict) else {}
+    if location == "none":
+        if meta.get("topic") not in PLACELESS_TOPICS:
+            errs.append(f"`location: none` is only for these topics: {', '.join(sorted(PLACELESS_TOPICS))}")
+        if any(v is not None for v in coords.values()):
+            errs.append("`coords` must be empty when `location: none`")
+        if vdata.get("earth_map") or str(meta.get("viewer") or "") == "earth-map":
+            errs.append("a map cannot be used when `location: none`")
+        return errs
     for key, limit in (("lat_deg", 90), ("lon_deg", 180)):
         value = coords.get(key)
         if value is not None and (not finite_number(value) or abs(float(value)) > limit):
@@ -252,9 +290,32 @@ def check_location(meta: dict[str, Any]) -> list[str]:
     unc = coords.get("uncertainty_m")
     if unc is not None and (not finite_number(unc) or float(unc) < 0):
         errs.append("coords.uncertainty_m must be a number of metres, 0 or more")
-    vdata = meta.get("viewer_data") if isinstance(meta.get("viewer_data"), dict) else {}
     if coords.get("lat_deg") is None and not vdata.get("earth_map") and not meta.get("batch_count"):
         errs.append("`location: public` needs `coords`, `viewer_data.earth_map`, or a `batch_count` with a catalog")
+    return errs
+
+
+def check_topic(meta: dict[str, Any]) -> list[str]:
+    topic = meta.get("topic")
+    if isinstance(topic, str) and topic in TOPICS:
+        return []
+    return [f"`topic` must be one of: {', '.join(TOPICS)}"]
+
+
+def check_unesco(meta: dict[str, Any]) -> list[str]:
+    terms = meta.get("unesco")
+    if not isinstance(terms, list) or not 1 <= len(terms) <= 5:
+        return ["`unesco` must list 1 to 5 UNESCO Thesaurus terms from `scripts/unesco_terms.json`"]
+    errs: list[str] = []
+    for n, term in enumerate(terms, 1):
+        if isinstance(term, str) and term in UNESCO_NAMES:
+            continue
+        hint = UNESCO_HINTS.get(str(term).strip().casefold())
+        # The term itself is not repeated, in case it names a place that must stay private.
+        errs.append(f"`unesco` item {n} is not a thesaurus term. " + (f"Use `{hint}`" if hint else
+                    "Search https://vocabularies.unesco.org/thesaurus for the closest one"))
+    if len(set(map(str, terms))) != len(terms):
+        errs.append("`unesco` lists the same term twice")
     return errs
 
 
@@ -270,7 +331,7 @@ def check_status(meta: dict[str, Any]) -> list[str]:
     status = str(meta.get("status") or "candidate").strip().lower()
     if status not in VALID_STATUSES:
         return [f"`status` must be one of: {', '.join(sorted(VALID_STATUSES))}"]
-    if status in {"expert-reviewed", "ground-confirmed"} and not str(meta.get("vouched_by") or "").strip():
+    if status in VOUCHED_STATUSES and not str(meta.get("vouched_by") or "").strip():
         return [f"`status: {status}` needs `vouched_by` (name, role and date)"]
     return []
 
@@ -750,7 +811,7 @@ def main() -> int:
             hard_errors.append(f"`{rel}`: `short_description` is {len(sdesc)} chars (keep <= 120 chars)")
 
         location_problems = check_location(meta)
-        for problem in (*location_problems, *check_categories(meta), *check_status(meta), *check_observed_dates(meta)):
+        for problem in (*location_problems, *check_topic(meta), *check_unesco(meta), *check_categories(meta), *check_status(meta), *check_observed_dates(meta)):
             hard_errors.append(f"`{rel}`: {problem}")
         withheld = is_withheld(meta)
 
@@ -901,8 +962,7 @@ def main() -> int:
         dupes = check_internal_dupes(meta, others)
 
         rows: list[tuple[str, str, str]] = [
-            ("Location", "WITHHELD" if withheld else "PUBLIC",
-             "only a broad region is published" if withheld else "exact location is published"),
+            ("Location", *LOCATION_ROWS.get(location_value(meta), LOCATION_ROWS["withheld"])),
             ("Duplicates in earthdex", "MATCH_FOUND" if dupes else "CLEAR", "; ".join(dupes) if dupes else f"0 matches across {len(others)} existing finding(s)"),
         ]
         if viewer_check is not None:
@@ -928,7 +988,7 @@ def main() -> int:
         if args.offline:
             rows.append(("Outside lookups", "SKIPPED", "offline mode"))
         elif withheld:
-            rows.append(("Outside lookups", "SKIPPED", "location withheld, so nothing was sent to outside services"))
+            rows.append(("Outside lookups", "SKIPPED", "no public location, so nothing was sent to outside services"))
         elif location_problems:
             rows.append(("Outside lookups", "SKIPPED", "fix the location problems first"))
         elif lat is None or lon is None:

@@ -18,7 +18,7 @@ Guardrails before squash-merging:
        tip recommending `batch_count:` if the candidates come from the same search (with a
        50 / 24h new-finding circuit breaker to catch runaway loops).
      - Newer contributors (< 5 previously merged PRs): 10 new-finding merges / 24h.
-  5. Withheld-location findings wait for a maintainer, who checks the images and wording
+  5. Findings without a public location wait for a maintainer, who checks the images and wording
      for landmarks that the automatic scan cannot recognise.
   6. Squash-merges with atomic `sha` lock (with brief retry on HTTP 409 base-branch races),
      posts a PR comment with the live link (so GitHub emails
@@ -495,14 +495,14 @@ def process_pr(
 
     withheld = [s for s in extract_affected_slugs(files) if not location_is_public(repo, s, head_sha, token)]
     if withheld:
-        note(f"Auto-merge held for maintainer review on PR #{pr_number}: location is withheld.")
+        note(f"Auto-merge held for maintainer review on PR #{pr_number}: location is not public.")
         post_pr_comment(
             repo,
             pr_number,
             token,
             f"All automated checks passed.{preview_line}\n\n"
-            "Auto-merge is held for a maintainer, who will check that the images and wording do not give away "
-            "a withheld location.",
+            "Auto-merge is held for a maintainer because the location is not public. They will check that the images "
+            "and wording do not give away a place that needs protecting.",
             dedup_marker="Auto-merge is held",
         )
         return False, [], [], ""

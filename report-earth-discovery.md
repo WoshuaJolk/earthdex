@@ -1,6 +1,6 @@
 ---
 name: report-earth-discovery
-description: Checklist for getting a finding about the Earth ready to share or add to Earthdex. Covers any kind of feature or signal, including craters, landslides, volcanic change, gas plumes, buried structures, archaeological sites, fossils and wrecks. Use this whenever someone wants to add, submit, announce or write up a discovery or candidate, or asks "is this real?" or "is this new?" about something found in lidar, satellite, radar, sonar, map or field data.
+description: Checklist for getting a finding about the Earth ready to share or add to Earthdex. Covers any kind of feature or signal, including craters, landslides, volcanic change, gas plumes, buried structures, archaeological sites, fossils and wrecks, and finds about language and history, such as decipherments, word origins, lost texts and corrected records. Use this whenever someone wants to add, submit, announce or write up a discovery or candidate, or asks "is this real?" or "is this new?" about something found in lidar, satellite, radar, sonar, map, field, text or archive data.
 ---
 
 # Reporting a finding to Earthdex
@@ -14,6 +14,8 @@ Decide this before you create a branch, commit a file or upload an image. A pull
 **Use `location: withheld` for** archaeology, burials, rock art, sacred sites, fossils, caves, wrecks, meteorites and rare species, and for anything else that could be looted, poached or damaged. Use it when unsure.
 
 **Use `location: public` for** craters, landslides, volcanic change, gas plumes and similar features. Nobody can check these without the coordinates.
+
+**Use `location: none` only for** `linguistics` and `history` finds that are not about a place, such as a word origin, a decipherment of a published text or a corrected date. If the claim depends on an object or site that nobody has recorded before, use `withheld`, even if the claim is about its text. If the text came from a tomb or similar, say in `location_reason` why there is nothing to protect, for example because the object is in a named museum.
 
 If the location is withheld:
 
@@ -50,6 +52,9 @@ If a coordinate is pushed by mistake, contact a maintainer. A later commit does 
 | Wrecks | Hydrographic office, national wreck register | Maritime heritage authority |
 | Caves | National caving organisation | Caving organisation or land manager |
 | Rare species | GBIF, IUCN Red List | Conservation agency |
+| Scripts, inscriptions and manuscripts | Published editions and corpora for that script, the holding library's catalogue, Trismegistos for ancient texts | The holding institution, or a specialist in that script |
+| Word origins and language links | Etymological dictionaries, Glottolog, published comparative studies | A specialist in that language family, and the community that speaks it |
+| Historical records | Library and archive catalogues, scholarly editions, recent papers | The archive that holds the source |
 
 If a find shows an immediate danger to people, contact the responsible authority before you write anything up.
 
@@ -67,7 +72,17 @@ If a find shows an immediate danger to people, contact the responsible authority
 - **Radar:** layover, shadow, atmospheric delay, soil moisture and phase unwrapping errors.
 - **Multispectral and gas data:** bright or dark surfaces that mimic the signal, thin cloud, and calibration stripes.
 - **Sonar:** survey-line artifacts, fish, gas and side-lobe echoes.
+- **Texts and archives:** copying errors, forgeries, bad provenance, machine transcription mistakes, dates in another calendar, and later sources that all copy one earlier source.
+- **Language comparison:** chance resemblance, loanwords, and words picked because they fit.
 - **Shape alone is weak evidence.** Nature makes circles, lines and rectangles. So do farmers.
+
+**Test language and history finds**
+
+- **Test a decipherment on text you did not use to build it.** Fix the sign values first, then report how much of the new text they explain.
+- **Try the same method on something false:** shuffled text, an unrelated language or a random word list. Report how often that also "works".
+- **Go back to the original** or a good photo of it, not a transcription or translation.
+- **Count sources as independent only if neither copied the other.**
+- **Do not rely on an AI translation alone.** Have someone who reads the language check it, and say who.
 
 **Test it**
 
@@ -85,6 +100,7 @@ If a find shows an immediate danger to people, contact the responsible authority
   - `multi-source`: seen in independent data
   - `expert-reviewed`: a named specialist has looked at it, listed in `vouched_by`
   - `ground-confirmed`: checked on site with permission by a qualified person, listed in `vouched_by`
+  - `source-confirmed`: checked against the original document or object by a qualified person, listed in `vouched_by`
 - **Readers cannot check a withheld location.** Treat the entry as unverified until an expert who received the location vouches for it.
 - **Separate what you measured from what you infer.** "A 40 m rectangular bank, 0.5 m high" is measured. "A Roman fort" is inferred.
 - **Give uncertainties**, and only the precision the data supports.
@@ -106,13 +122,16 @@ If a find shows an immediate danger to people, contact the responsible authority
 
 ## Writing the entry
 
+- `topic` is what the claim is about, from `scripts/topics.json`. Change caused by people is `environment`. A site is `archaeology`, what a text says or means is `linguistics`, and other finds about the human past are `history`.
+- `unesco` lists 1 to 5 terms from the UNESCO Thesaurus, spelled as in `scripts/unesco_terms.json`. Choose the most specific ones that fit. Broader terms are added for you.
+- `categories` is how you found it: 1 to 3 methods from `scripts/categories.json`, main one first.
 - `short_description` is a plain-English line of up to 120 characters.
 - `claim` is 1 or 2 sentences for a specialist: what was found, the key number, and whether it is a candidate.
 - The body has the five short sections in the template, about 250 to 500 words in total. Put long tables and logs in `findings/code/<id>/`.
 
 ### Viewers
 
-| `viewer:` | Required fields | Allowed if withheld |
+| `viewer:` | Required fields | Allowed if not public |
 |---|---|---|
 | `data-plot` (or `graph`) | `viewer_data.plot.series[*]` with a `label` and `points` as `[x, y]` or `[x, y, yerr]` | Yes |
 | `before-after` | `images.before` and `images.after` | Yes |
@@ -131,9 +150,9 @@ python3 -c 'from PIL import Image; Image.open("raw.png").convert("RGB").resize((
 1. Turn on the pre-commit check: `git config core.hooksPath .githooks`.
 2. Copy `findings/_template.md` to `findings/<your-id>.md`. The `id` must match the filename.
 3. Run `python3 scripts/check_finding.py --offline findings/<your-id>.md` **before your first commit**.
-4. Get the finder's go-ahead, then open a pull request. Passing PRs with public locations merge automatically. Withheld ones wait for a maintainer.
+4. Get the finder's go-ahead, then open a pull request. Passing PRs with public locations merge automatically. All others wait for a maintainer.
 
-You can edit your own entry at any time from the same GitHub account. Only a maintainer can change an entry from `withheld` to `public`.
+You can edit your own entry at any time from the same GitHub account. Only a maintainer can change an entry to `public`.
 
 ## Follow-ups
 
