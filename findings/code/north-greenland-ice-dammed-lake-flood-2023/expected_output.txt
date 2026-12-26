@@ -5,6 +5,10 @@ WV02_20240706  shift +3.48 m, scatter on bedrock 1.84 m
 laser minus map on land +0.61 m, scatter 0.49 m
 lake level 2023-09-11 337.2 m; leftover pool 2023-11-14 167.1 m; drop 170 m
 2023-11-12: 461 laser points inside the old lake, median +0.3 m from the bare 2024 ground, 59 m below the old surface
+separate lake to the east 2023-06-12: 69.9 m, 267 m below the full lake
+separate lake to the east 2023-09-11: 70.0 m, 267 m below the full lake
+separate lake to the east 2023-12-11: 69.8 m, 267 m below the full lake
+separate lake to the east 2024-03-11: 70.0 m, 267 m below the full lake
 lake area 59.3 km2, 27 km north to south, mean water lost 85 m
 volume released 5.02 km3; map order changes it 5.00 to 5.03; 1 m height errors 4.96 to 5.08
 leftover water 2024-09-11: level 183 m, 154 m below the old surface, about 9 km2

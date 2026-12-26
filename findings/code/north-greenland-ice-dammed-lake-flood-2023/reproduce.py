@@ -35,14 +35,27 @@ def strip(name):
     return z
 
 
-def laser(date, track):
+def points(date, track):
     q = dict(date=date, trackId=track, minx=-48.1, miny=81.45, maxx=-46.4, maxy=81.75, client="portal", outputFormat="json")
     j = requests.get(ATL06, params=q, timeout=120).json()
     p = np.array([v for s in j["series"] for v in s["lat_lon_elev"]], float)
     x, y = Transformer.from_crs(4326, 3413, always_xy=True).transform(p[:, 1], p[:, 0])
+    return x, y, p[:, 2]
+
+
+def laser(date, track):
+    x, y, h = points(date, track)
     c, r = ((x - BOX[0]) // R).astype(int), ((BOX[3] - y) // R).astype(int)
     ok = (c >= 0) & (c < W) & (r >= 0) & (r < H)
-    return r[ok], c[ok], p[ok, 2]
+    return r[ok], c[ok], h[ok]
+
+
+def lower_lake(date, track):
+    """Level of the separate lake to the east: the most common height on its surface."""
+    x, y, h = points(date, track)
+    h = h[(x > -36000) & (x < -24000) & (y > -920000) & (y < -900000) & (h > 40) & (h < 140)]
+    n, e = np.histogram(h, np.arange(40, 141))
+    return float(np.median(h[abs(h - e[n.argmax()] - .5) < 1.5]))
 
 
 def basin(m):
@@ -97,6 +110,10 @@ low = round(float(np.median(h[core[r, c] & (raw[r, c] < 172) & (h < 200)])), 1)
 print(f"lake level 2023-09-11 {top} m; leftover pool 2023-11-14 {low} m; drop {top - low:.0f} m")
 r, c, h = P["2023-11-12", 834]; s = core[r, c]
 print(f"2023-11-12: {s.sum()} laser points inside the old lake, median {np.median(h[s] - raw[r, c][s] - off):+.1f} m from the bare 2024 ground, {np.median(top - h[s]):.0f} m below the old surface")
+
+for date in ("2023-06-12", "2023-09-11", "2023-12-11", "2024-03-11"):
+    low_lake = lower_lake(date, 1276)
+    print(f"separate lake to the east {date}: {low_lake:.1f} m, {top - low_lake:.0f} m below the full lake")
 
 edge, bed, vol = lake(raw + off, top, low)
 rows = np.where(edge)[0]
