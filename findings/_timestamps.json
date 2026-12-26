@@ -12,9 +12,17 @@
       "at": "2026-12-25T02:17:49Z",
       "sha": "f3b51bd"
     },
+    "cape-roget-sea-ice-breakup-2026": {
+      "at": "2026-12-26T21:59:54Z",
+      "sha": "bf38925"
+    },
     "helene-ashe-county-landslides-2024": {
       "at": "2026-12-24T20:56:55Z",
       "sha": "ef88846"
+    },
+    "mongolia-coal-pit-heat-2024-2026": {
+      "at": "2026-12-26T21:59:59Z",
+      "sha": "9eeb5e9"
     },
     "north-greenland-ice-dammed-lake-flood-2023": {
       "at": "2026-12-26T00:06:21Z",
@@ -35,6 +43,8 @@
     "11": "/north-greenland-ice-dammed-lake-flood-2023",
     "12": "/north-greenland-ice-dammed-lake-flood-2023",
     "13": "/atlantic-oil-slick-source-2015-2026",
-    "14": "/southern-ocean-37s-acoustic-signal-2017-2026"
+    "14": "/southern-ocean-37s-acoustic-signal-2017-2026",
+    "15": "/mongolia-coal-pit-heat-2024-2026",
+    "16": "/cape-roget-sea-ice-breakup-2026"
   }
 }
