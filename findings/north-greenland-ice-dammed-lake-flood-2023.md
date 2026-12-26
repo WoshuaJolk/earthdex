@@ -118,11 +118,17 @@ ICESat-2 laser passes gave the lake level before and after. Four ArcticDEM maps 
 
 **The green water still inside the edge in 2024** is what sits in the deepest part of the same lake: water that never got out, plus new meltwater. It covers about 9 of the original 59 km², about 154 m below the old surface. The color is probably fine rock dust.
 
-**The large lake to the east is separate.** Its level stayed within about half a meter, so it serves as a control.
+**The large lake to the east is separate** and about 270 m lower. Laser readings from June 2023 to March 2024, the closest on September 11 and December 11, agree within half a meter.
 
 More pictures: [laser profile](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/north-greenland-ice-dammed-lake-flood-2023/laser-profile.webp), [lake level since 1985](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/north-greenland-ice-dammed-lake-flood-2023/lake-level-1985-2026.webp).
 
 ## Discussion
 In the [world flood database](https://zenodo.org/records/23370149), only Russell Fiord, Alaska, in 1986 (5.4 km³) is larger since 1960. Older floods in Iceland, Argentina and Canada are listed at similar or larger sizes, so this is not a record.
 
-We do not know the exact day, the peak flow or the route. The water most likely ran under the glacier toward Victoria Fjord, but we have no image of that. The lake is refilling. At the old pace it would be full again in the 2050s.
+We do not know the exact day, the peak flow or the route. The glacier that dams the lake ends in the lower lake to the east. The water most likely ran under the ice into that lake, then down its outlet river to Victoria Fjord, but we have no image of that.
+
+![Illustration of how a lake behind a glacier usually drains, in four steps](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/north-greenland-ice-dammed-lake-flood-2023/how-it-drains.webp?raw=true)
+
+*Illustration, not to scale: how lakes behind glaciers usually drain. It is not evidence about this lake, and nobody observed this one draining.*
+
+The lake is refilling. At the old pace it would be full again in the 2050s.
