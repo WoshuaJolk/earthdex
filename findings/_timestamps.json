@@ -11,6 +11,10 @@
     "helene-ashe-county-landslides-2024": {
       "at": "2026-12-24T20:56:55Z",
       "sha": "ef88846"
+    },
+    "north-greenland-ice-dammed-lake-flood-2023": {
+      "at": "2026-12-26T00:06:21Z",
+      "sha": "c5f8c07"
     }
   },
   "followups": {},
@@ -19,6 +23,7 @@
     "7": "/helene-ashe-county-landslides-2024",
     "8": "/bolivia-river-breakthroughs-2021-2025",
     "9": "/bolivia-river-breakthroughs-2021-2025",
-    "10": "/bolivia-river-breakthrough-forecast-2031"
+    "10": "/bolivia-river-breakthrough-forecast-2031",
+    "11": "/north-greenland-ice-dammed-lake-flood-2023"
   }
 }
