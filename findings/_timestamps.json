@@ -19,6 +19,10 @@
     "north-greenland-ice-dammed-lake-flood-2023": {
       "at": "2026-12-26T00:06:21Z",
       "sha": "c5f8c07"
+    },
+    "southern-ocean-37s-acoustic-signal-2017-2026": {
+      "at": "2026-12-26T19:48:23Z",
+      "sha": "0f22475"
     }
   },
   "followups": {},
@@ -30,6 +34,7 @@
     "10": "/bolivia-river-breakthrough-forecast-2031",
     "11": "/north-greenland-ice-dammed-lake-flood-2023",
     "12": "/north-greenland-ice-dammed-lake-flood-2023",
-    "13": "/atlantic-oil-slick-source-2015-2026"
+    "13": "/atlantic-oil-slick-source-2015-2026",
+    "14": "/southern-ocean-37s-acoustic-signal-2017-2026"
   }
 }
