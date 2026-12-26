@@ -1,0 +1,4 @@
+Great-circle separation (Southern Kerguelen Plateau to Cape Leeuwin): 3794.0 km
+Detected dates with uninterrupted runs: Kerguelen=18, Cape Leeuwin=46 (43 in 2022-2026)
+Kerguelen 2017: 1158 sweeps across 13 dates | 13/13 positive | mean +3.18 dB
+Kerguelen 2021: 1438 sweeps across 10 dates | 8/10 positive | mean +2.78 dB
