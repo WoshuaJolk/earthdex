@@ -1,0 +1,4 @@
+model,pair_p,overall_p
+Sign counts only,0.24,0.016
+Sign counts plus region,0.22,0.006
+Sign counts plus region and period,0.28,0.33
