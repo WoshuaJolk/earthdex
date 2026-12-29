@@ -1,0 +1,6 @@
+test,mainshocks,auroc,ci95_half_width,ci95_low,ci95_high,q_bh_fdr
+"Foreshock rate ratio (primary, R=150 km)",48,0.5972,0.0925,0.5064,0.6914,0.032703
+Foreshock rate ratio (shallow <=70 km),39,0.607,0.0998,0.508,0.7076,0.035769
+Foreshock rate ratio (interior >=300 km),26,0.5899,0.1376,0.4508,0.726,0.184352
+"Epicentral migration (primary, R=150 km)",33,0.5863,0.1159,0.4682,0.7,0.106972
+"Gutenberg-Richter b-value drop (primary, N>=10)",11,0.4091,0.2025,0.2107,0.6157,0.80038
