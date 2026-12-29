@@ -1,0 +1,5 @@
+quakes,change,standard_error,test
+17323,1.6,0.6,First test (Global CMT magnitude 5+)
+5276,0.4,1.1,Global CMT below magnitude 5
+33925,0.3,0.5,USGS without likely aftershocks
+87599,0.8,0.4,USGS likely aftershocks
