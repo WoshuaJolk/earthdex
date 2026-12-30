@@ -1,0 +1,127 @@
+{
+  "crs": "EPSG:3413",
+  "native_grids": {
+    "10UCB": {
+      "epsg": 32610,
+      "10": [
+        10.0,
+        0.0,
+        300000.0,
+        0.0,
+        -10.0,
+        5700000.0
+      ],
+      "20": [
+        20.0,
+        0.0,
+        300000.0,
+        0.0,
+        -20.0,
+        5700000.0
+      ]
+    },
+    "9UYS": {
+      "epsg": 32609,
+      "10": [
+        10.0,
+        0.0,
+        699960.0,
+        0.0,
+        -10.0,
+        5700000.0
+      ],
+      "20": [
+        20.0,
+        0.0,
+        699960.0,
+        0.0,
+        -20.0,
+        5700000.0
+      ]
+    }
+  },
+  "sites": {
+    "KnightInlet": {
+      "lat": 50.82416,
+      "lon": -125.62449,
+      "dem_url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N50_00_W126_00_DEM/Copernicus_DSM_COG_10_N50_00_W126_00_DEM.tif",
+      "dem_epsg": 4326,
+      "dem_affine": [
+        0.00041666666666666664,
+        0.0,
+        -126.00020833333333,
+        0.0,
+        -0.0002777777777777778,
+        51.00013888888889
+      ],
+      "dem_resampling": "bilinear",
+      "sector_shape": [
+        3801,
+        3801
+      ],
+      "sector_affine": [
+        10.0,
+        0.0,
+        -4363420.0,
+        0.0,
+        -10.0,
+        -686730.0
+      ],
+      "window": [
+        1095,
+        3097,
+        160,
+        160
+      ],
+      "registered": [
+        10.0,
+        0.0,
+        -4352470.0,
+        0.0,
+        -10.0,
+        -717700.0
+      ],
+      "masks": {
+        "seed": "eNpjYBgFo2AUEAsYG7CIPcAUY35wAFPsAwNxYg+IVHcAiwMPjMYRLQEbFjE+IsUGMMnaYIjJ7/iPnpQP/Jf//wNN3f9/9v/RkhT7fyBoICzGDBT6ge4YeyxiQM0YqZbx/x9Mn8h/oGa4MFEgxshAZNYrwCLWgUVMBosYD9FeaWBgwRB7gFUME6QNq/xpgEUsgSomKwxyn4Nj22G0hB4FuIHAoHMRAOJzL2g=",
+        "scar": "eNrt0TEKgDAMheGIg8fIRYReLcdyzJEcO4jPrCaF7uV9408DCRUhIqJFbSZylqYXLEWHoqd3eBv83w4Em7c9Us/LtEGLYS9L46mX6M3fJCJaxAco3CFp",
+        "detector": "eNrt0TEKgDAMheGIg8fIRYReLcdyzJE6OojPrCaF7uV9408DCRUhIqJFbSZylqYXLEWHoqd3eBv83w4Em7c90p2XaYMWw16WxlMv0c7fJCJaxAf1TSFh",
+        "ring": "eNrtk70NwkAMhR2lSJkNuII1QFeyDh0VumzAOpSRWORGCF2QQsz9FXlnFojk1+WT4/diO0QqlUq1ezUD0ali7WiePCDrPDPPyPqAeEFmIluR2U+EyNw7MjThxEaIx0ke4mU2QbzVMb8wYL9YfyEHAc1sUjXEm3JXiOez+yAYQcDC3DZgKdjWlUbQrzygb34J8+XmZpGZ7YzflqonnEGygPl10aTDObdxdBb30YQ9tvXevuz7er/3P3dwZnkvB7HKENDWKw/ZHuI0qL0JC6KjsEjXMYojl6+GcV3171epVLvTD+3+k48="
+      }
+    }
+  },
+  "plate_dates": {
+    "KnightInlet:2025-08-20": "knight-2025-08-20",
+    "KnightInlet:2026-05-07": "knight-2026-05-07",
+    "KnightInlet:2026-08-20": "knight-2026-08-20",
+    "KnightInlet:2026-01-20": "knight-2026-01-20",
+    "KnightInlet:2026-02-19": "knight-2026-02-19"
+  },
+  "pair_defs": [
+    {
+      "name": "Knight_Aug25_Aug26",
+      "site": "KnightInlet",
+      "first": "2025-08-20",
+      "last": "2026-08-20"
+    },
+    {
+      "name": "Knight_Onset",
+      "site": "KnightInlet",
+      "first": "2026-01-20",
+      "last": "2026-02-19"
+    },
+    {
+      "name": "Onset_10UCB",
+      "site": "KnightInlet",
+      "first": "2026-01-20",
+      "last": "2026-02-19",
+      "tile": "10UCB"
+    },
+    {
+      "name": "Onset_9UYS",
+      "site": "KnightInlet",
+      "first": "2026-01-20",
+      "last": "2026-02-19",
+      "tile": "9UYS"
+    }
+  ]
+}

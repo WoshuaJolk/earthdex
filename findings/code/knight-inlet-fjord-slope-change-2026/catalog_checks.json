@@ -1,0 +1,183 @@
+{
+  "checked": "2026-12-30",
+  "attribution": "BC Geographic Warehouse / GeoBC and BC Geographical Names Office, © Province of British Columbia 2026. Contains information licensed under the Open Government Licence – British Columbia. https://www2.gov.bc.ca/gov/content/data/open-data/open-government-licence-bc",
+  "names": {
+    "url": "https://apps.gov.bc.ca/pub/bcgnws/names/official/inside?bbox=-125.705%2C50.771%2C-125.54%2C50.878&outputFormat=json&itemsPerPage=100",
+    "crs": "EPSG:3005",
+    "places": {
+      "Bald Peak": {
+        "xy": [
+          1028419.5861024655,
+          644625.9634743984
+        ],
+        "km": 2.19947,
+        "bearing": 115.7869
+      },
+      "Herries Point": {
+        "xy": [
+          1024511.5722021022,
+          643831.9952742052
+        ],
+        "km": 2.5953,
+        "bearing": 228.2141
+      },
+      "Kwalate Point": {
+        "xy": [
+          1024978.9996021772,
+          640339.4418733745
+        ],
+        "km": 5.42865,
+        "bearing": 195.8846
+      },
+      "Tsukola Point": {
+        "xy": [
+          1024838.3939021488,
+          648906.0434754149
+        ],
+        "km": 3.69387,
+        "bearing": 334.6557
+      }
+    },
+    "method": "Transform official name points to WGS84 before calculating geodesic distance and initial bearing from the site. Kwalate Point is a place name, distinct from the historical source slope."
+  },
+  "wfs": {
+    "crs": "EPSG:3005",
+    "half_width_m": 1000,
+    "layers": {
+      "PROT_CURRENT_FIRE_POLYS_SP": {
+        "hits": 0,
+        "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=pub%3AWHSE_LAND_AND_NATURAL_RESOURCE.PROT_CURRENT_FIRE_POLYS_SP&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&resultType=hits"
+      },
+      "PROT_HISTORICAL_FIRE_POLYS_SP": {
+        "hits": 0,
+        "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=pub%3AWHSE_LAND_AND_NATURAL_RESOURCE.PROT_HISTORICAL_FIRE_POLYS_SP&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&resultType=hits"
+      },
+      "FOM_CUTBLOCK_SP": {
+        "hits": 0,
+        "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=pub%3AWHSE_FOREST_TENURE.FOM_CUTBLOCK_SP&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&resultType=hits"
+      },
+      "FOM_ROAD_SECTION_SP": {
+        "hits": 0,
+        "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=pub%3AWHSE_FOREST_TENURE.FOM_ROAD_SECTION_SP&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&resultType=hits"
+      },
+      "FTEN_CUT_BLOCK_POLY_SVW": {
+        "hits": 0,
+        "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=pub%3AWHSE_FOREST_TENURE.FTEN_CUT_BLOCK_POLY_SVW&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&resultType=hits"
+      },
+      "FTEN_HARVEST_AUTH_POLY_SVW": {
+        "hits": 2,
+        "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=pub%3AWHSE_FOREST_TENURE.FTEN_HARVEST_AUTH_POLY_SVW&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&resultType=hits"
+      },
+      "FTEN_ROAD_SECTION_LINES_SVW": {
+        "hits": 0,
+        "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=pub%3AWHSE_FOREST_TENURE.FTEN_ROAD_SECTION_LINES_SVW&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&resultType=hits"
+      },
+      "FTEN_ROAD_SEGMENT_LINES_SVW": {
+        "hits": 0,
+        "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=pub%3AWHSE_FOREST_TENURE.FTEN_ROAD_SEGMENT_LINES_SVW&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&resultType=hits"
+      },
+      "FTEN_RUP_SECTION_LINES_SP": {
+        "hits": 0,
+        "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=pub%3AWHSE_FOREST_TENURE.FTEN_RUP_SECTION_LINES_SP&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&resultType=hits"
+      },
+      "FTEN_SPEC_ACCESS_RD_LINES_SVW": {
+        "hits": 0,
+        "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=pub%3AWHSE_FOREST_TENURE.FTEN_SPEC_ACCESS_RD_LINES_SVW&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&resultType=hits"
+      },
+      "VEG_CONSOLIDATED_CUT_BLOCKS_SP": {
+        "hits": 0,
+        "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=pub%3AWHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&resultType=hits"
+      },
+      "RSLT_ACTIVITY_TREATMENT_SVW": {
+        "hits": 78,
+        "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=pub%3AWHSE_FOREST_VEGETATION.RSLT_ACTIVITY_TREATMENT_SVW&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&resultType=hits"
+      },
+      "RSLT_OPENING_SVW": {
+        "hits": 0,
+        "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=pub%3AWHSE_FOREST_VEGETATION.RSLT_OPENING_SVW&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&resultType=hits"
+      }
+    },
+    "park": {
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub%3AWHSE_TANTALIS.TA_CONSERVANCY_AREAS_SVW&outputFormat=application%2Fjson&srsName=EPSG%3A3005&bbox=1026434%2C645572%2C1026437%2C645575%2CEPSG%3A3005",
+      "name": "HUNWADI/AHNUHATI - BALD CONSERVANCY",
+      "established": "2006-07-13",
+      "cells": 261,
+      "full_footprint": true,
+      "statute": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96344_01",
+      "context": "Section 9(10) bars park use permits for commercial logging in a conservancy. No comprehensive record of helicopter activity was available."
+    },
+    "cutblocks": {
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub%3AWHSE_FOREST_VEGETATION.VEG_CONSOLIDATED_CUT_BLOCKS_SP&bbox=1016435.8%2C635573.1%2C1036435.8%2C655573.1%2CEPSG%3A3005&srsName=EPSG%3A3005&outputFormat=application%2Fjson",
+      "half_width_m": 10000,
+      "count": 89,
+      "nearest_id": 375001,
+      "partial_harvest": "2007–2008",
+      "point_km": 4.252,
+      "scar_edge_km": 4.131
+    },
+    "permits": {
+      "url": "https://openmaps.gov.bc.ca/geo/pub/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=pub%3AWHSE_FOREST_TENURE.FTEN_HARVEST_AUTH_POLY_SVW&bbox=1025435.8%2C644573.1%2C1027435.8%2C646573.1%2CEPSG%3A3005&srsName=EPSG%3A3005&outputFormat=application%2Fjson",
+      "reason": "Envelope intersections only. Distances use the actual multipart geometries.",
+      "records": {
+        "840": {
+          "tenure": "TFL45",
+          "expired": "2024-11-29",
+          "point_km": 11.11
+        },
+        "824": {
+          "tenure": "TFL45",
+          "expired": "2011-04-30",
+          "point_km": 4.25
+        }
+      }
+    },
+    "activity": "In the dated geometry review, 23 treatments were within 1 km of the point (22 SU and 1 LB). Survey, monitoring and mapping descriptions identified no harvest. The hit count uses envelopes."
+  },
+  "dated_records": {
+    "osm": {
+      "credit": "© OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright",
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "radius_m": 500,
+      "built": 0,
+      "coastline_ways": 1,
+      "keys": "highway building railway man_made power aeroway industrial construction forestry logging tracktype barrier route landuse",
+      "scope": "Nodes, ways and relations. Coverage is incomplete."
+    },
+    "comcat": {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=50.82416&longitude=-125.62449&maxradiuskm=30&starttime=2024-07-01&endtime=2026-12-31",
+      "radius_km": 30,
+      "landslides": 0,
+      "events": [
+        "us6000th5m, M4.3 earthquake, 2026-07-31"
+      ],
+      "scope": "All types, July 1, 2024 to December 31, 2026 00:00 UTC, as available on the check date. Small aseismic changes may be absent."
+    },
+    "earthdex": {
+      "repository": "https://github.com/WoshuaJolk/earthdex",
+      "revision": "31d368ab70bef113d8cdc398c429ccfda5b240d0",
+      "existing": 56,
+      "km": 1,
+      "matches": 0,
+      "scope": "Shared identifiers or public coordinates within the radius. Withheld locations cannot be compared spatially."
+    },
+    "bcgs": {
+      "publications": "https://www2.gov.bc.ca/gov/content/industry/mineral-exploration-mining/british-columbia-geological-survey/publications",
+      "catalog": "https://catalogue.data.gov.bc.ca/api/3/action/package_search?q=landslides&rows=30",
+      "finding": "No matching 2026 report identified. CentralCoast terrain stability polygon 5565_133896 lacks mandatory attributes and gives no event date. No comprehensive provincial event list located."
+    },
+    "context": [
+      "Historical Knight Inlet events, Bornhold et al. (2007), https://api.crossref.org/works/10.3137/ao.450205 (metadata only, publisher access blocked)",
+      "Van Zeyl et al. (2015), https://nhess.copernicus.org/articles/15/1425/2015/"
+    ],
+    "other_searches": {
+      "terms": "Knight Inlet, landslide, avalanche, rockslide. News also included rockfall and slide. Regional press and government releases checked.",
+      "eos": "https://eos.org/wp-json/wp/v2/posts?search=Knight+Inlet&_fields=link%2Ctitle&per_page=50",
+      "archives": [
+        "https://export.arxiv.org/api/query",
+        "https://zenodo.org/api/records"
+      ],
+      "news": "https://news.google.com/rss/search?q=%22Knight+Inlet%22+%28landslide+OR+rockslide+OR+rockfall+OR+slide+OR+avalanche%29+after%3A2026-01-01+before%3A2026-12-31&hl=en-CA&gl=CA&ceid=CA%3Aen",
+      "result": "No matching event in the checked results. Limited direct access at CBC and CHEK. Local knowledge and paywalled archives may fill gaps."
+    }
+  }
+}
