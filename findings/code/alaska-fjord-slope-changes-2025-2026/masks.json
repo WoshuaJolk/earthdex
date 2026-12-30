@@ -1,0 +1,188 @@
+{
+  "crs": "EPSG:3413",
+  "shape": [
+    160,
+    160
+  ],
+  "encoding": "row-major packbits, big bit order, zlib, base64",
+  "affine": "a,b,c,d,e,f map (column,row) corners to (x,y) meters",
+  "sites": {
+    "Lafayette": {
+      "lat": 61.03892,
+      "lon": -147.78814,
+      "sector_shape": [
+        3801,
+        4274
+      ],
+      "sector_bounds": [
+        -3128722.312216247,
+        688475.707458957,
+        -3085987.0773055027,
+        726487.136949021
+      ],
+      "sector_affine": [
+        9.998885098442733,
+        0.0,
+        -3128722.312216247,
+        0.0,
+        -10.000376082626687,
+        726487.136949021
+      ],
+      "window": [
+        424,
+        1668,
+        160,
+        160
+      ],
+      "registered": [
+        9.998885098442733,
+        0.0,
+        -3124482.784934507,
+        0.0,
+        -10.000376082626687,
+        709806.5096431997
+      ],
+      "reference": [
+        10.0,
+        0.0,
+        -3124473.1,
+        0.0,
+        -10.0,
+        709801.1
+      ],
+      "dem_url": "https://pgc-opendata-dems.s3.us-west-2.amazonaws.com/arcticdem/mosaics/v4.1/2m/48_09/48_09_1_2_2m_v4.1_dem.tif",
+      "dem_affine": [
+        2,
+        0,
+        -3150100,
+        0,
+        -2,
+        750100
+      ],
+      "masks": {
+        "seed": "eNrt0jEOQDAUxvFXBiYcQDgJcRPcwBEczREcwWatSUWTWsX3hk5C8v7jL31N2jwi6Xdl8gUfK/Y0puYT6yMr9Wqjp93KmdUpgcKtnZ6WOgcWWbfArN3BlF3ByKApjbOk3QzWMdafGu3A+wYD76AKj1GNx6hgvjchPysYixgLZLElSZJ8uwDW5CN3",
+        "detector": "eNrt0qENgDAQheEriDpYgJRJIGwCbMAIjMYIjIDDFkUJTQ7Pq0Ai3i+/3F3SpCKMMcb+XYXU1UD50S9vK1XBbNQNduMJZuIOJgHNeNwVryvYkLDx9mgX3psCvEMaHJMWx8TNaIV8M5cwm7CMv5Qxxr72AEffIfc=",
+        "scar": "eNrt0qENgDAQheEriDpYgJRJIGwCbMAIjMYIjIDDFkUJTQ7Pq0Ai3i+/3F3SpCKMMcb+XYXU1UD50S9vK1XBbNQNduMJZuIOJgHNeNwVryvYkLDx9mgX3psCvEMaHJMWx8TNaIV8M5cwm7CMv5Qxxr72AEffIfc=",
+        "ring": "eNrtlDsSwjAMRPMp3JELMOOjmJvZN8NHyQwXgC5F8CKZilWKlBTaLm9kea1PhsHlcrn+RVeLbsmg+ZUrswVYmUXgySwBG7MM7MwANEKjMLAVZeWXBeCByvbulQ3G/VISGdTvSAaznFvIoOYPjewV9UP2BsN63EimNR8zvZeZ+jsbN1AR+rtOMs6njN7Ra0I16IxrJTET11RyBa69sMg9krOReylxC/dc/EaYGaqpmVlbs5m1tNmZjG87u0czHtDMLsx2nMXgZnfLXvHtpjFYLYvFsnCw0pP/1Vwul9UHf2h+AQ=="
+      }
+    },
+    "Northwestern": {
+      "lat": 59.80619,
+      "lon": -150.06443,
+      "sector_shape": [
+        4674,
+        4781
+      ],
+      "sector_bounds": [
+        -3252477.611247283,
+        834278.361555051,
+        -3204669.50000323,
+        881019.8191809931
+      ],
+      "sector_affine": [
+        9.99960494542002,
+        0.0,
+        -3252477.611247283,
+        0.0,
+        -10.000311858353056,
+        881019.8191809931
+      ],
+      "window": [
+        2103,
+        1067,
+        160,
+        160
+      ],
+      "registered": [
+        9.99960494542002,
+        0.0,
+        -3231448.4420470647,
+        0.0,
+        -10.000311858353056,
+        870349.4864281304
+      ],
+      "reference": [
+        10.0,
+        0.0,
+        -3231439.4,
+        0.0,
+        -10.0,
+        870342.0
+      ],
+      "dem_url": "https://pgc-opendata-dems.s3.us-west-2.amazonaws.com/arcticdem/mosaics/v4.1/2m/49_08/49_08_2_2_2m_v4.1_dem.tif",
+      "dem_affine": [
+        2,
+        0,
+        -3250100,
+        0,
+        -2,
+        900100
+      ],
+      "masks": {
+        "seed": "eNrt1MFOg0AQBuCloOVgLMeamMJjeGgiD+KhJ8/e7IHE5S08+DC8Qp+gfQSNB9vEOIIt7Q7zA9vATeawbb8sdHd2ZpWqi9jS+g30D1qSo1V2+rH/eDbnHexLSXs0KDrYg2HlixNf2tKXa3mS5GfSrsDOpq35iOpM8/TcAZt2PAvvdCCamcUugvKLC0xB02DPjkZ14VnWygLsydNWVef3WdSR9czjfkcNFht2jFFZ3kbMQO/cYhMxBxlMQLKWwmJg7TnwKl0KWiYAB3OWVdbSXI9xo1Vqx9WyCpGNgYXM0r/xnk3b99CPNJfbuBgm39LCN2aXxfDyyuy6GGgrzKF31le5hWvasMbOzy4kyqdM2OM1llXthor3cVO0FvNSSkX2VyR76EOau/uUJ7fbSLvI6ks0aL315sASYFtgC5s7stG6XT09R5dFDzHEEP8ifgEBg0PU",
+        "detector": "eNrtkrEJgEAQBF8eMTQ2shRL0+/CwGK+BSt4S1BMFMQ1dy94EIx2wuHYvYNzTgghxAf8kOcqw7WG64yO26gwXH0ZFRO7fmSHg1SBldISFnLAkOni2zXgPIdEcwGBxmbwxhs7f+587cmtrox6ZiGE+IMHs+EmBw==",
+        "scar": "eNrt0qENgEAMheESBBKNYhRG49gCwTC3yd0IJBgE4eHpE01IUO+Xn2graqaUUupDbYpZR2wkNpEdN1lBrL/Iis3bvHrD6ajB7qYVVGdAClp+2wA/z1CyP2Uh51nMDmKVWNYzK6XUHz3b4SHP",
+        "ring": "eNrtVDEOgkAQ3AvFNSb8wPMn9zHjmfgQv0LiQ8TKlsSGgjAeFBhmMLGwvCknCzM7zGJWUFBQ8BOqs3K+Ua5ulQudcrFXDoPKYlQJQCUAMZiARiUSG3ToIxkMd3SBDEagrQdV8GQQ2R1xDnkz4iqgY85nCSONelqMvIQpAOLiFBTtkdqDcHMk6wzcHN2aq7AMf+yNy/Caq9bfY+Z4tW9z9L55hOYc9H02cfw5Tiax2NEkAktme1AN8vqR65KfS1yr0O+eXL96CDeuqR/jZZAyw/fSPlzlPAC0v7Q54rFxCc3Gxej1+tfGkW8cr2vKz6+goOC/eANnN4Tr"
+      }
+    }
+  },
+  "native_grids": {
+    "6VVN": {
+      "epsg": 32606,
+      "10": [
+        10,
+        0,
+        399960,
+        0,
+        -10,
+        6800040
+      ],
+      "20": [
+        20,
+        0,
+        399960,
+        0,
+        -20,
+        6800040
+      ]
+    },
+    "5VPG": {
+      "epsg": 32605,
+      "10": [
+        10,
+        0,
+        600000,
+        0,
+        -10,
+        6700020
+      ],
+      "20": [
+        20,
+        0,
+        600000,
+        0,
+        -20,
+        6700020
+      ]
+    },
+    "6VUM": {
+      "epsg": 32606,
+      "10": [
+        10,
+        0,
+        300000,
+        0,
+        -10,
+        6700020
+      ],
+      "20": [
+        20,
+        0,
+        300000,
+        0,
+        -20,
+        6700020
+      ]
+    }
+  }
+}

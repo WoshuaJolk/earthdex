@@ -1,0 +1,1162 @@
+{
+  "cuts": {
+    "min_slope_deg": 25.0,
+    "min_area_m2": 15000.0,
+    "z_thresh": 4.2
+  },
+  "sectors": [
+    {
+      "sector_id": "harriman_barry_arm",
+      "eligible_clear_km2": 104.52,
+      "n_candidates_raw": 2,
+      "pre_dates": [
+        "2023-07-20",
+        "2023-08-17",
+        "2024-07-19",
+        "2024-08-13"
+      ],
+      "post_dates": [
+        "2025-07-27",
+        "2025-08-03",
+        "2025-09-17",
+        "2026-07-29",
+        "2026-09-02"
+      ]
+    },
+    {
+      "sector_id": "college_fjord",
+      "eligible_clear_km2": 142.18,
+      "n_candidates_raw": 1,
+      "pre_dates": [
+        "2023-07-23",
+        "2023-08-17",
+        "2024-07-19",
+        "2024-08-13"
+      ],
+      "post_dates": [
+        "2025-07-27",
+        "2025-08-11",
+        "2025-09-17",
+        "2026-07-29",
+        "2026-09-02",
+        "2026-09-22"
+      ]
+    },
+    {
+      "sector_id": "blackstone_cochrane",
+      "eligible_clear_km2": 127.43,
+      "n_candidates_raw": 14,
+      "pre_dates": [
+        "2023-07-23",
+        "2023-08-17",
+        "2024-07-19"
+      ],
+      "post_dates": [
+        "2025-08-03",
+        "2025-08-11",
+        "2025-09-17",
+        "2026-08-26",
+        "2026-09-02"
+      ]
+    },
+    {
+      "sector_id": "nellie_juan_kings",
+      "eligible_clear_km2": 235.44,
+      "n_candidates_raw": 4,
+      "pre_dates": [
+        "2023-07-20",
+        "2023-08-17",
+        "2024-07-19",
+        "2024-08-13"
+      ],
+      "post_dates": [
+        "2025-08-03",
+        "2025-08-11",
+        "2025-09-17",
+        "2026-07-29",
+        "2026-08-26",
+        "2026-09-02"
+      ]
+    },
+    {
+      "sector_id": "unakwik_meares",
+      "eligible_clear_km2": 158.03,
+      "n_candidates_raw": 3,
+      "pre_dates": [
+        "2023-07-20",
+        "2023-08-17",
+        "2024-07-19",
+        "2024-08-13"
+      ],
+      "post_dates": [
+        "2025-07-27",
+        "2025-08-03",
+        "2025-09-17",
+        "2026-07-29",
+        "2026-08-23",
+        "2026-09-02"
+      ]
+    },
+    {
+      "sector_id": "icy_chenega_sw_pws",
+      "eligible_clear_km2": 213.34,
+      "n_candidates_raw": 3,
+      "pre_dates": [
+        "2023-07-20",
+        "2023-08-17",
+        "2024-07-19",
+        "2024-08-13"
+      ],
+      "post_dates": [
+        "2025-07-27",
+        "2025-08-11",
+        "2025-09-17",
+        "2026-08-23",
+        "2026-08-26",
+        "2026-09-02"
+      ]
+    },
+    {
+      "sector_id": "kenai_mccarty",
+      "eligible_clear_km2": 88.89,
+      "n_candidates_raw": 7,
+      "pre_dates": [
+        "2023-08-17",
+        "2023-09-11",
+        "2024-08-14",
+        "2024-09-13"
+      ],
+      "post_dates": [
+        "2025-07-27",
+        "2025-08-04",
+        "2025-08-11",
+        "2026-08-14",
+        "2026-08-26",
+        "2026-09-23"
+      ]
+    },
+    {
+      "sector_id": "tracy_arm",
+      "eligible_clear_km2": 95.42,
+      "n_candidates_raw": 6,
+      "pre_dates": [
+        "2023-07-29",
+        "2023-08-21"
+      ],
+      "post_dates": [
+        "2025-08-27",
+        "2025-08-29",
+        "2025-09-01",
+        "2026-08-12",
+        "2026-08-14"
+      ]
+    },
+    {
+      "sector_id": "endicott_arm",
+      "eligible_clear_km2": 224.41,
+      "n_candidates_raw": 1,
+      "pre_dates": [
+        "2023-08-21",
+        "2023-08-28",
+        "2024-08-02",
+        "2024-08-07"
+      ],
+      "post_dates": [
+        "2025-08-27",
+        "2025-08-29",
+        "2025-09-01",
+        "2026-08-12",
+        "2026-08-14",
+        "2026-08-15"
+      ]
+    },
+    {
+      "sector_id": "columbia_bay",
+      "eligible_clear_km2": 154.21,
+      "n_candidates_raw": 8,
+      "pre_dates": [
+        "2023-07-20",
+        "2023-08-17",
+        "2024-07-19",
+        "2024-08-13"
+      ],
+      "post_dates": [
+        "2025-07-27",
+        "2025-08-03",
+        "2025-08-11",
+        "2026-07-29",
+        "2026-09-02",
+        "2026-09-22"
+      ]
+    },
+    {
+      "sector_id": "kenai_aialik_nw",
+      "eligible_clear_km2": 155.37,
+      "n_candidates_raw": 12,
+      "pre_dates": [
+        "2023-08-17"
+      ],
+      "post_dates": [
+        "2025-08-11",
+        "2026-08-14",
+        "2026-08-26"
+      ]
+    }
+  ],
+  "deduplicated": 59,
+  "adjudication": {
+    "known": 5,
+    "candidates": 2,
+    "illumination": 19,
+    "browning": 12,
+    "scree": 6,
+    "seasonal_snow": 6,
+    "unrendered": 9
+  },
+  "known_segments": [
+    {
+      "event": "Surprise Inlet",
+      "cells": 1247,
+      "confirming_dates": [
+        "2025-07-27",
+        "2025-08-03",
+        "2025-09-17",
+        "2026-07-29",
+        "2026-09-02"
+      ]
+    },
+    {
+      "event": "Tracy Arm",
+      "cells": 923,
+      "confirming_dates": [
+        "2025-08-27",
+        "2025-08-29",
+        "2025-09-01",
+        "2026-08-12",
+        "2026-08-14"
+      ]
+    },
+    {
+      "event": "Tracy Arm",
+      "cells": 501,
+      "confirming_dates": [
+        "2025-08-27",
+        "2025-08-29",
+        "2025-09-01",
+        "2026-08-12",
+        "2026-08-14"
+      ]
+    },
+    {
+      "event": "Tracy Arm",
+      "cells": 321,
+      "confirming_dates": [
+        "2025-08-27",
+        "2025-08-29",
+        "2025-09-01",
+        "2026-08-12",
+        "2026-08-14"
+      ]
+    },
+    {
+      "event": "Tracy Arm",
+      "cells": 173,
+      "confirming_dates": [
+        "2025-08-27",
+        "2025-08-29",
+        "2025-09-01",
+        "2026-08-12",
+        "2026-08-14"
+      ]
+    }
+  ],
+  "calibration": [
+    {
+      "sector_id": "blackstone_cochrane",
+      "untouched_objects_count": 14,
+      "n_controls": 20,
+      "control_false_triggers": 0,
+      "controls": [
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 1300,
+          "gx": 2800,
+          "lat": 60.84286,
+          "lon": -148.58476,
+          "eligible_steep_px": 4521,
+          "median_slope_deg": 33.1,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 1900,
+          "gx": 2500,
+          "lat": 60.82974,
+          "lon": -148.46871,
+          "eligible_steep_px": 1132,
+          "median_slope_deg": 33.4,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 1900,
+          "gx": 1500,
+          "lat": 60.74546,
+          "lon": -148.42748,
+          "eligible_steep_px": 3251,
+          "median_slope_deg": 32.6,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 2200,
+          "gx": 200,
+          "lat": 60.64192,
+          "lon": -148.32279,
+          "eligible_steep_px": 2328,
+          "median_slope_deg": 29.1,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 2400,
+          "gx": 2200,
+          "lat": 60.81451,
+          "lon": -148.37003,
+          "eligible_steep_px": 4724,
+          "median_slope_deg": 33.2,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 2500,
+          "gx": 400,
+          "lat": 60.66476,
+          "lon": -148.2794,
+          "eligible_steep_px": 2402,
+          "median_slope_deg": 33.5,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 2500,
+          "gx": 2700,
+          "lat": 60.85868,
+          "lon": -148.37329,
+          "eligible_steep_px": 3298,
+          "median_slope_deg": 35.6,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 1500,
+          "gx": 1300,
+          "lat": 60.72055,
+          "lon": -148.48807,
+          "eligible_steep_px": 948,
+          "median_slope_deg": 30.8,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 1300,
+          "gx": 300,
+          "lat": 60.63228,
+          "lon": -148.48124,
+          "eligible_steep_px": 4281,
+          "median_slope_deg": 34.5,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 2400,
+          "gx": 2900,
+          "lat": 60.87354,
+          "lon": -148.39881,
+          "eligible_steep_px": 4492,
+          "median_slope_deg": 31.0,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 1400,
+          "gx": 2900,
+          "lat": 60.85332,
+          "lon": -148.57166,
+          "eligible_steep_px": 1233,
+          "median_slope_deg": 31.6,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 1900,
+          "gx": 400,
+          "lat": 60.65278,
+          "lon": -148.38242,
+          "eligible_steep_px": 1065,
+          "median_slope_deg": 29.9,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 1900,
+          "gx": 1300,
+          "lat": 60.72861,
+          "lon": -148.41927,
+          "eligible_steep_px": 6383,
+          "median_slope_deg": 33.2,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 2500,
+          "gx": 2800,
+          "lat": 60.86711,
+          "lon": -148.3774,
+          "eligible_steep_px": 3548,
+          "median_slope_deg": 32.6,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 2600,
+          "gx": 900,
+          "lat": 60.7089,
+          "lon": -148.28249,
+          "eligible_steep_px": 4652,
+          "median_slope_deg": 32.2,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 2500,
+          "gx": 100,
+          "lat": 60.63947,
+          "lon": -148.26724,
+          "eligible_steep_px": 2243,
+          "median_slope_deg": 29.6,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 2600,
+          "gx": 0,
+          "lat": 60.63303,
+          "lon": -148.24604,
+          "eligible_steep_px": 828,
+          "median_slope_deg": 29.0,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 2200,
+          "gx": 400,
+          "lat": 60.65878,
+          "lon": -148.33092,
+          "eligible_steep_px": 2879,
+          "median_slope_deg": 31.0,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 1300,
+          "gx": 2000,
+          "lat": 60.77546,
+          "lon": -148.55147,
+          "eligible_steep_px": 1612,
+          "median_slope_deg": 40.5,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "blackstone_cochrane",
+          "gy": 1900,
+          "gx": 1700,
+          "lat": 60.76232,
+          "lon": -148.43571,
+          "eligible_steep_px": 1975,
+          "median_slope_deg": 30.7,
+          "false_trigger": false
+        }
+      ],
+      "n_injections": 10,
+      "injections_recovered": 8,
+      "injections": [
+        {
+          "inj_id": "blackstone_cochrane_INJ_01",
+          "ay": 1443,
+          "ax": 2726,
+          "lat": 60.83436,
+          "lon": -148.56347,
+          "area_km2": 0.0247,
+          "n_px": 247,
+          "amp_scale": 0.868,
+          "slope_deg": 31.4,
+          "recovered": false
+        },
+        {
+          "inj_id": "blackstone_cochrane_INJ_02",
+          "ay": 1656,
+          "ax": 2786,
+          "lat": 60.84374,
+          "lon": -148.52919,
+          "area_km2": 0.0298,
+          "n_px": 298,
+          "amp_scale": 1.094,
+          "slope_deg": 38.5,
+          "recovered": true,
+          "offset_m": 35.1,
+          "rec_area_km2": 0.0298,
+          "rec_score_2nd": 12.98
+        },
+        {
+          "inj_id": "blackstone_cochrane_INJ_03",
+          "ay": 531,
+          "ax": 2173,
+          "lat": 60.76916,
+          "lon": -148.69756,
+          "area_km2": 0.028,
+          "n_px": 280,
+          "amp_scale": 0.911,
+          "slope_deg": 32.4,
+          "recovered": true,
+          "offset_m": 5.6,
+          "rec_area_km2": 0.0265,
+          "rec_score_2nd": 9.9
+        },
+        {
+          "inj_id": "blackstone_cochrane_INJ_04",
+          "ay": 583,
+          "ax": 1675,
+          "lat": 60.7283,
+          "lon": -148.66776,
+          "area_km2": 0.0335,
+          "n_px": 335,
+          "amp_scale": 1.097,
+          "slope_deg": 37.3,
+          "recovered": true,
+          "offset_m": 12.5,
+          "rec_area_km2": 0.0279,
+          "rec_score_2nd": 12.45
+        },
+        {
+          "inj_id": "blackstone_cochrane_INJ_05",
+          "ay": 1304,
+          "ax": 787,
+          "lat": 60.66821,
+          "lon": -148.50705,
+          "area_km2": 0.0264,
+          "n_px": 264,
+          "amp_scale": 1.072,
+          "slope_deg": 41.7,
+          "recovered": true,
+          "offset_m": 21.8,
+          "rec_area_km2": 0.0248,
+          "rec_score_2nd": 11.94
+        },
+        {
+          "inj_id": "blackstone_cochrane_INJ_06",
+          "ay": 2784,
+          "ax": 2585,
+          "lat": 60.8495,
+          "lon": -148.326,
+          "area_km2": 0.0345,
+          "n_px": 345,
+          "amp_scale": 0.972,
+          "slope_deg": 32.9,
+          "recovered": true,
+          "offset_m": 11.2,
+          "rec_area_km2": 0.0345,
+          "rec_score_2nd": 12.04
+        },
+        {
+          "inj_id": "blackstone_cochrane_INJ_07",
+          "ay": 871,
+          "ax": 1105,
+          "lat": 60.6862,
+          "lon": -148.59454,
+          "area_km2": 0.0284,
+          "n_px": 284,
+          "amp_scale": 0.96,
+          "slope_deg": 41.1,
+          "recovered": true,
+          "offset_m": 26.5,
+          "rec_area_km2": 0.0261,
+          "rec_score_2nd": 10.73
+        },
+        {
+          "inj_id": "blackstone_cochrane_INJ_08",
+          "ay": 1562,
+          "ax": 962,
+          "lat": 60.68816,
+          "lon": -148.46996,
+          "area_km2": 0.0341,
+          "n_px": 341,
+          "amp_scale": 0.9,
+          "slope_deg": 35.9,
+          "recovered": false
+        },
+        {
+          "inj_id": "blackstone_cochrane_INJ_09",
+          "ay": 2045,
+          "ax": 3170,
+          "lat": 60.88398,
+          "lon": -148.4779,
+          "area_km2": 0.0375,
+          "n_px": 375,
+          "amp_scale": 1.014,
+          "slope_deg": 38.2,
+          "recovered": true,
+          "offset_m": 12.6,
+          "rec_area_km2": 0.0367,
+          "rec_score_2nd": 11.49
+        },
+        {
+          "inj_id": "blackstone_cochrane_INJ_10",
+          "ay": 1048,
+          "ax": 2050,
+          "lat": 60.76937,
+          "lon": -148.60341,
+          "area_km2": 0.0387,
+          "n_px": 387,
+          "amp_scale": 0.905,
+          "slope_deg": 35.3,
+          "recovered": true,
+          "offset_m": 12.0,
+          "rec_area_km2": 0.0379,
+          "rec_score_2nd": 9.95
+        }
+      ],
+      "untouched_centers_xy": [
+        [
+          481.0,
+          1325.03
+        ],
+        [
+          1590.55,
+          535.41
+        ],
+        [
+          337.32,
+          1481.03
+        ],
+        [
+          110.09,
+          1676.06
+        ],
+        [
+          2936.57,
+          2048.45
+        ],
+        [
+          504.14,
+          1390.79
+        ],
+        [
+          307.26,
+          2800.42
+        ],
+        [
+          436.1,
+          1284.99
+        ],
+        [
+          1177.2,
+          1020.55
+        ],
+        [
+          238.79,
+          1895.7
+        ]
+      ],
+      "survey_centers_xy": [
+        [
+          481.0,
+          1325.03
+        ],
+        [
+          1590.55,
+          535.41
+        ],
+        [
+          337.32,
+          1481.03
+        ],
+        [
+          110.09,
+          1676.06
+        ],
+        [
+          2936.57,
+          2048.45
+        ],
+        [
+          504.14,
+          1390.79
+        ],
+        [
+          307.26,
+          2800.42
+        ],
+        [
+          436.1,
+          1284.99
+        ],
+        [
+          1177.2,
+          1020.55
+        ],
+        [
+          238.79,
+          1895.7
+        ],
+        [
+          2663.88,
+          2136.28
+        ],
+        [
+          2575.21,
+          1659.83
+        ],
+        [
+          278.72,
+          1833.3
+        ],
+        [
+          2693.77,
+          1209.81
+        ]
+      ]
+    },
+    {
+      "sector_id": "unakwik_meares",
+      "untouched_objects_count": 3,
+      "n_controls": 20,
+      "control_false_triggers": 0,
+      "controls": [
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 1200,
+          "gx": 2200,
+          "lat": 61.11191,
+          "lon": -147.61067,
+          "eligible_steep_px": 3437,
+          "median_slope_deg": 31.5,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 1800,
+          "gx": 1400,
+          "lat": 61.05546,
+          "lon": -147.47461,
+          "eligible_steep_px": 4695,
+          "median_slope_deg": 33.2,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 1800,
+          "gx": 1000,
+          "lat": 61.02158,
+          "lon": -147.45917,
+          "eligible_steep_px": 1697,
+          "median_slope_deg": 29.9,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 0,
+          "gx": 3400,
+          "lat": 61.19053,
+          "lon": -147.86842,
+          "eligible_steep_px": 1827,
+          "median_slope_deg": 31.8,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 500,
+          "gx": 1500,
+          "lat": 61.03934,
+          "lon": -147.70553,
+          "eligible_steep_px": 1832,
+          "median_slope_deg": 30.7,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 400,
+          "gx": 2100,
+          "lat": 61.08821,
+          "lon": -147.74666,
+          "eligible_steep_px": 1147,
+          "median_slope_deg": 31.6,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 700,
+          "gx": 1500,
+          "lat": 61.04315,
+          "lon": -147.67063,
+          "eligible_steep_px": 5949,
+          "median_slope_deg": 36.5,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 400,
+          "gx": 2600,
+          "lat": 61.13052,
+          "lon": -147.76646,
+          "eligible_steep_px": 1684,
+          "median_slope_deg": 31.2,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 1400,
+          "gx": 2000,
+          "lat": 61.09875,
+          "lon": -147.56786,
+          "eligible_steep_px": 3034,
+          "median_slope_deg": 32.8,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 1700,
+          "gx": 1900,
+          "lat": 61.09594,
+          "lon": -147.51147,
+          "eligible_steep_px": 3243,
+          "median_slope_deg": 34.1,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 2200,
+          "gx": 1700,
+          "lat": 61.08835,
+          "lon": -147.41624,
+          "eligible_steep_px": 1316,
+          "median_slope_deg": 43.7,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 2000,
+          "gx": 1700,
+          "lat": 61.08462,
+          "lon": -147.45124,
+          "eligible_steep_px": 4528,
+          "median_slope_deg": 40.0,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 1700,
+          "gx": 900,
+          "lat": 61.01123,
+          "lon": -147.47276,
+          "eligible_steep_px": 2131,
+          "median_slope_deg": 28.4,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 0,
+          "gx": 400,
+          "lat": 60.93673,
+          "lon": -147.74934,
+          "eligible_steep_px": 1492,
+          "median_slope_deg": 33.4,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 2000,
+          "gx": 2400,
+          "lat": 61.14393,
+          "lon": -147.47834,
+          "eligible_steep_px": 1973,
+          "median_slope_deg": 30.0,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 200,
+          "gx": 500,
+          "lat": 60.94901,
+          "lon": -147.71849,
+          "eligible_steep_px": 5251,
+          "median_slope_deg": 33.2,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 2000,
+          "gx": 900,
+          "lat": 61.01684,
+          "lon": -147.42041,
+          "eligible_steep_px": 2252,
+          "median_slope_deg": 35.4,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 2100,
+          "gx": 2400,
+          "lat": 61.14581,
+          "lon": -147.4608,
+          "eligible_steep_px": 1991,
+          "median_slope_deg": 32.1,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 2700,
+          "gx": 700,
+          "lat": 61.01289,
+          "lon": -147.29055,
+          "eligible_steep_px": 4539,
+          "median_slope_deg": 31.2,
+          "false_trigger": false
+        },
+        {
+          "sector_id": "unakwik_meares",
+          "gy": 600,
+          "gx": 2900,
+          "lat": 61.15975,
+          "lon": -147.74332,
+          "eligible_steep_px": 1724,
+          "median_slope_deg": 31.3,
+          "false_trigger": false
+        }
+      ],
+      "n_injections": 10,
+      "injections_recovered": 10,
+      "injections": [
+        {
+          "inj_id": "unakwik_meares_INJ_01",
+          "ay": 2084,
+          "ax": 1098,
+          "lat": 61.03007,
+          "lon": -147.42009,
+          "area_km2": 0.0333,
+          "n_px": 333,
+          "amp_scale": 1.032,
+          "slope_deg": 35.6,
+          "recovered": true,
+          "offset_m": 25.2,
+          "rec_area_km2": 0.0333,
+          "rec_score_2nd": 15.05
+        },
+        {
+          "inj_id": "unakwik_meares_INJ_02",
+          "ay": 874,
+          "ax": 1377,
+          "lat": 61.03092,
+          "lon": -147.64214,
+          "area_km2": 0.038,
+          "n_px": 380,
+          "amp_scale": 0.887,
+          "slope_deg": 33.7,
+          "recovered": true,
+          "offset_m": 28.2,
+          "rec_area_km2": 0.0378,
+          "rec_score_2nd": 10.81
+        },
+        {
+          "inj_id": "unakwik_meares_INJ_03",
+          "ay": 298,
+          "ax": 130,
+          "lat": 60.91445,
+          "lon": -147.69362,
+          "area_km2": 0.0219,
+          "n_px": 219,
+          "amp_scale": 1.145,
+          "slope_deg": 32.9,
+          "recovered": true,
+          "offset_m": 30.2,
+          "rec_area_km2": 0.0218,
+          "rec_score_2nd": 15.38
+        },
+        {
+          "inj_id": "unakwik_meares_INJ_04",
+          "ay": 1808,
+          "ax": 609,
+          "lat": 60.98349,
+          "lon": -147.44944,
+          "area_km2": 0.0359,
+          "n_px": 359,
+          "amp_scale": 0.845,
+          "slope_deg": 32.4,
+          "recovered": true,
+          "offset_m": 6.7,
+          "rec_area_km2": 0.0359,
+          "rec_score_2nd": 10.73
+        },
+        {
+          "inj_id": "unakwik_meares_INJ_05",
+          "ay": 444,
+          "ax": 1188,
+          "lat": 61.00674,
+          "lon": -147.70971,
+          "area_km2": 0.0451,
+          "n_px": 451,
+          "amp_scale": 0.971,
+          "slope_deg": 39.6,
+          "recovered": true,
+          "offset_m": 10.1,
+          "rec_area_km2": 0.0451,
+          "rec_score_2nd": 13.95
+        },
+        {
+          "inj_id": "unakwik_meares_INJ_06",
+          "ay": 2762,
+          "ax": 897,
+          "lat": 61.02562,
+          "lon": -147.29398,
+          "area_km2": 0.0399,
+          "n_px": 399,
+          "amp_scale": 1.137,
+          "slope_deg": 41.3,
+          "recovered": true,
+          "offset_m": 16.3,
+          "rec_area_km2": 0.0374,
+          "rec_score_2nd": 14.74
+        },
+        {
+          "inj_id": "unakwik_meares_INJ_07",
+          "ay": 103,
+          "ax": 644,
+          "lat": 60.9542,
+          "lon": -147.74769,
+          "area_km2": 0.031,
+          "n_px": 310,
+          "amp_scale": 0.929,
+          "slope_deg": 33.4,
+          "recovered": true,
+          "offset_m": 38.5,
+          "rec_area_km2": 0.0285,
+          "rec_score_2nd": 11.97
+        },
+        {
+          "inj_id": "unakwik_meares_INJ_08",
+          "ay": 2096,
+          "ax": 1778,
+          "lat": 61.0879,
+          "lon": -147.4442,
+          "area_km2": 0.0437,
+          "n_px": 437,
+          "amp_scale": 1.021,
+          "slope_deg": 43.6,
+          "recovered": true,
+          "offset_m": 30.2,
+          "rec_area_km2": 0.0431,
+          "rec_score_2nd": 14.74
+        },
+        {
+          "inj_id": "unakwik_meares_INJ_09",
+          "ay": 1834,
+          "ax": 1910,
+          "lat": 61.09418,
+          "lon": -147.49516,
+          "area_km2": 0.0352,
+          "n_px": 352,
+          "amp_scale": 0.965,
+          "slope_deg": 33.7,
+          "recovered": true,
+          "offset_m": 15.7,
+          "rec_area_km2": 0.0338,
+          "rec_score_2nd": 14.13
+        },
+        {
+          "inj_id": "unakwik_meares_INJ_10",
+          "ay": 1139,
+          "ax": 1791,
+          "lat": 61.07099,
+          "lon": -147.61206,
+          "area_km2": 0.0364,
+          "n_px": 364,
+          "amp_scale": 0.962,
+          "slope_deg": 31.6,
+          "recovered": true,
+          "offset_m": 21.0,
+          "rec_area_km2": 0.0361,
+          "rec_score_2nd": 14.21
+        }
+      ],
+      "untouched_centers_xy": [
+        [
+          85.45,
+          282.83
+        ],
+        [
+          170.02,
+          2178.22
+        ],
+        [
+          81.57,
+          212.15
+        ]
+      ],
+      "survey_centers_xy": [
+        [
+          85.45,
+          282.83
+        ],
+        [
+          170.02,
+          2178.22
+        ],
+        [
+          81.57,
+          212.15
+        ]
+      ]
+    }
+  ],
+  "development_cells": [
+    990
+  ],
+  "calibration_method": "Sample 1 km squares with at least 800 eligible cells. Inject Surprise Inlet spectra into post dates at low-score anchors (second score below 2 and at least 72% eligible in a 21 by 21 neighborhood). Keep existing masks. Count a center within 200 m. The process-dependent random seed was not retained. Use the saved anchors and control origins to identify trials.",
+  "screen": [
+    "Original summer scene pool. Tile cloud below 25%, sun elevation at least 28 degrees. July 15 to September 20 in 2023 and 2024, up to two dates per year. July 15 to September 25 in 2025 and 2026, up to three per year. The separate calibration pool used below 20% tile cloud, sun elevation at least 30 degrees, ending September 15 in 2023 or September 20 thereafter.",
+    "Original search. Drainage to a mapped water or low-apron sink, classified water within 4 km, shoreline veto, relative elevation 15–1800 m, slope at least 25 degrees. Exclude persistent snow and its one-cell margin. Require one clear baseline and two clear later views. Exclude baseline visible or NBR spreads above 0.14 or 0.30.",
+    "Compare normalized reflectance with the baseline median. Require visible and SWIR1 rises of at least 0.025 and 0.020, NBR loss at least 0.10 and BSI rise at least 0.06, or NDVI loss at least 0.15 and SWIR1 rise at least 0.015. Veto joint visible and SWIR1 drops greater than 0.02 and NDVI rises of 0.08 or more.",
+    "Use positive changes in units of 1.4826 times MAD with floors for visible, SWIR1, SWIR2, NBR, BSI, NDVI and texture of 0.015, 0.018, 0.018, 0.045, 0.035, 0.045 and 0.008. Score the larger of 0.35 visible + 0.25 SWIR1 + 0.20 SWIR2 + 0.20 BSI and 0.40 NBR loss + 0.30 NDVI loss + 0.30 BSI. Add 0.25 times absolute texture change capped at five units before weighting.",
+    "Second score at least 4.2, direction cosine at least 0.65 and last score at least 2.52. Group seeds by 2 by 2 opening and two cross dilations, then intersect with seeds. Require 150 cells. Reject aspect above 12 with fill below 0.15. Require two dates with at least 65% valid coverage and median score at least 3.15. Rank by projected area times median second score and merge centers less than 500 m apart.",
+    "Later verification. Keep the nearest four-connected seed component of at least 30 cells. Use a cross-dilation ring between iterations 4 and 14, excluding seeds. Keep the original date list fixed for both grids. Require at least 70% finite red and NIR, less than 20% masked snow and 10% cloud with at least 50 clear ring cells. Separate the June 10 partial view. August 4, 2025 is a selected summer comparison at Northwestern, not a full historical baseline.",
+    "Exploratory only. Erode or dilate once with four neighbors to illustrate boundary sensitivity. Compare fixed August pixels and bracket dates after selection. No population error rate or independent validation follows from these comparisons."
+  ],
+  "stac": {
+    "search": "https://earth-search.aws.element84.com/v1/search",
+    "collections": "sentinel-2-l2a",
+    "limit": 100,
+    "bbox_half_width_deg": 0.0002,
+    "brackets_utc_inclusive": {
+      "Lafayette": [
+        "2025-08-11",
+        "2025-09-17"
+      ],
+      "Northwestern": [
+        "2026-06-05",
+        "2026-06-25"
+      ]
+    },
+    "selection": "No tile cloud limit within the brackets. Include overlapping granules for classification checks. Outside brackets use selected verification dates listed in the manifest. Prefer 5VPG at Northwestern and the lower tile cloud percentage for repeat processing on the same day. Resolve each id at stac_url or append the asset filename to cog_root.",
+    "assets": {
+      "B02": "B02.tif",
+      "B03": "B03.tif",
+      "B04": "B04.tif",
+      "B08": "B08.tif",
+      "B11": "B11.tif",
+      "B12": "B12.tif",
+      "SCL": "SCL.tif"
+    },
+    "radiometry": "Positive DN times 0.0001, zero missing. earthsearch:boa_offset_applied is true. Ignore the conflicting band offset of -0.1."
+  },
+  "control_check": "Trial counts come from all individual recorded outcomes. Calibration retained only the first ten unchanged centers per sector. Compare those with the full survey center list and separately check the sampled squares against all survey centers. The two scene pools have different selection limits."
+}

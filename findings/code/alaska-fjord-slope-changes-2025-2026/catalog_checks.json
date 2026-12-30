@@ -1,0 +1,309 @@
+{
+  "review_date": "2026-12-30",
+  "sites": [
+    "Lafayette",
+    "Northwestern"
+  ],
+  "distances": "Kilometers from the representative point. Polygon distances use the nearest edge in local azimuthal equidistant coordinates. Point distances use WGS84. Pairs follow site order. Rounded inventory comparisons are recorded measurements.",
+  "sources": [
+    {
+      "source": "Higman et al. 2023",
+      "doi": "10.5066/P9XGMHHP",
+      "coverage": "Western Prince William Sound, mapped before February 2023",
+      "edge_km": [
+        5.244,
+        124.7
+      ],
+      "Lafayette_second_edge_km": 5.286,
+      "Lafayette_nearest_polygon_centroid_km": 5.319
+    },
+    {
+      "source": "Kennedy et al. 2024",
+      "doi": "10.5066/P14MQPGO",
+      "coverage": "Central Chugach, July 1984–August 2024",
+      "edge_km": [
+        18.846,
+        145.95
+      ]
+    },
+    {
+      "source": "Schaefer et al. 2024",
+      "doi": "10.3133/ofr20231099",
+      "coverage": "43 table positions",
+      "point_km": [
+        15.605,
+        62.306
+      ]
+    },
+    {
+      "source": "Belair et al. 2026",
+      "doi": "10.5066/P13FCEHC",
+      "coverage": "Central and eastern Prince William Sound, mapped before May 2025",
+      "outside_study_area_km": [
+        22.32,
+        168.13
+      ],
+      "edge_km": [
+        24.79,
+        208.54
+      ]
+    },
+    {
+      "source": "USGS national v3",
+      "doi": "10.5066/P14AJF8I",
+      "coverage": "February 2025",
+      "polygon_ids_within_5_3_km": [
+        [
+          "ply231",
+          "ply232"
+        ],
+        []
+      ]
+    },
+    {
+      "source": "DGGS DDS 23",
+      "doi": "10.14509/31697",
+      "coverage": "September 2, 2025",
+      "Northwestern_deposit_edge_km": 2.667,
+      "Northwestern_point_km": 3.28
+    },
+    {
+      "source": "NPS",
+      "url": "https://www.nps.gov/im/swan/kefj.htm",
+      "coverage": "Park monitoring and repeat photography, no complete incident register",
+      "boundary_query": "https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer/2/query?geometry=-150.06443%2C59.80619&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&where=1%3D1&outFields=%2A&returnGeometry=false&f=json",
+      "unit": "KEFJ"
+    },
+    {
+      "source": "NHD",
+      "url": "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer",
+      "ice_layer": 12,
+      "ice_id": 18868821,
+      "coastal_layer": 9,
+      "coastal_ids": [
+        9156557,
+        9129801
+      ],
+      "point_to_mapped_feature_m": [
+        127.8,
+        184.1
+      ]
+    }
+  ],
+  "query_counts": [
+    {
+      "site": "Lafayette",
+      "layer": "US_Landslide_v3poly",
+      "radius_m": 500,
+      "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/US_Landslide_poly_v2/FeatureServer/12/query?geometry=-147.78814%2C61.03892&geometryType=esriGeometryPoint&inSR=4326&distance=500&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&where=1%3D1&f=json",
+      "count": 0
+    },
+    {
+      "site": "Lafayette",
+      "layer": "US_Landslide_v3poly",
+      "radius_m": 5300,
+      "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/US_Landslide_poly_v2/FeatureServer/12/query?geometry=-147.78814%2C61.03892&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&where=1%3D1&f=json",
+      "count": 2
+    },
+    {
+      "site": "Northwestern",
+      "layer": "US_Landslide_v3poly",
+      "radius_m": 500,
+      "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/US_Landslide_poly_v2/FeatureServer/12/query?geometry=-150.06443%2C59.80619&geometryType=esriGeometryPoint&inSR=4326&distance=500&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&where=1%3D1&f=json",
+      "count": 0
+    },
+    {
+      "site": "Northwestern",
+      "layer": "US_Landslide_v3poly",
+      "radius_m": 5300,
+      "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/US_Landslide_poly_v2/FeatureServer/12/query?geometry=-150.06443%2C59.80619&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&where=1%3D1&f=json",
+      "count": 0
+    },
+    {
+      "site": "Lafayette",
+      "layer": "US_Landslide_v3point",
+      "radius_m": 500,
+      "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/US_Landslide_point_v2/FeatureServer/11/query?geometry=-147.78814%2C61.03892&geometryType=esriGeometryPoint&inSR=4326&distance=500&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&where=1%3D1&f=json",
+      "count": 0
+    },
+    {
+      "site": "Lafayette",
+      "layer": "US_Landslide_v3point",
+      "radius_m": 5300,
+      "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/US_Landslide_point_v2/FeatureServer/11/query?geometry=-147.78814%2C61.03892&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&where=1%3D1&f=json",
+      "count": 0
+    },
+    {
+      "site": "Northwestern",
+      "layer": "US_Landslide_v3point",
+      "radius_m": 500,
+      "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/US_Landslide_point_v2/FeatureServer/11/query?geometry=-150.06443%2C59.80619&geometryType=esriGeometryPoint&inSR=4326&distance=500&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&where=1%3D1&f=json",
+      "count": 0
+    },
+    {
+      "site": "Northwestern",
+      "layer": "US_Landslide_v3point",
+      "radius_m": 5300,
+      "url": "https://services.arcgis.com/v01gqwM5QqNysAAi/arcgis/rest/services/US_Landslide_point_v2/FeatureServer/11/query?geometry=-150.06443%2C59.80619&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&where=1%3D1&f=json",
+      "count": 0
+    },
+    {
+      "site": "Lafayette",
+      "layer": "DDS23-0",
+      "radius_m": 5300,
+      "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/Alaska_Landslide_Inventory_Web_Layer/FeatureServer/0/query?where=1%3D1&geometry=-147.78814%2C61.03892&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+      "count": 0
+    },
+    {
+      "site": "Lafayette",
+      "layer": "DDS23-1",
+      "radius_m": 5300,
+      "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/Alaska_Landslide_Inventory_Web_Layer/FeatureServer/1/query?where=1%3D1&geometry=-147.78814%2C61.03892&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+      "count": 0
+    },
+    {
+      "site": "Lafayette",
+      "layer": "DDS23-2",
+      "radius_m": 5300,
+      "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/Alaska_Landslide_Inventory_Web_Layer/FeatureServer/2/query?where=1%3D1&geometry=-147.78814%2C61.03892&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+      "count": 0
+    },
+    {
+      "site": "Lafayette",
+      "layer": "DDS23-3",
+      "radius_m": 5300,
+      "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/Alaska_Landslide_Inventory_Web_Layer/FeatureServer/3/query?where=1%3D1&geometry=-147.78814%2C61.03892&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+      "count": 0
+    },
+    {
+      "site": "Lafayette",
+      "layer": "DDS23-4",
+      "radius_m": 5300,
+      "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/Alaska_Landslide_Inventory_Web_Layer/FeatureServer/4/query?where=1%3D1&geometry=-147.78814%2C61.03892&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+      "count": 2
+    },
+    {
+      "site": "Northwestern",
+      "layer": "DDS23-0",
+      "radius_m": 5300,
+      "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/Alaska_Landslide_Inventory_Web_Layer/FeatureServer/0/query?where=1%3D1&geometry=-150.06443%2C59.80619&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+      "count": 2
+    },
+    {
+      "site": "Northwestern",
+      "layer": "DDS23-1",
+      "radius_m": 5300,
+      "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/Alaska_Landslide_Inventory_Web_Layer/FeatureServer/1/query?where=1%3D1&geometry=-150.06443%2C59.80619&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+      "count": 0
+    },
+    {
+      "site": "Northwestern",
+      "layer": "DDS23-2",
+      "radius_m": 5300,
+      "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/Alaska_Landslide_Inventory_Web_Layer/FeatureServer/2/query?where=1%3D1&geometry=-150.06443%2C59.80619&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+      "count": 0
+    },
+    {
+      "site": "Northwestern",
+      "layer": "DDS23-3",
+      "radius_m": 5300,
+      "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/Alaska_Landslide_Inventory_Web_Layer/FeatureServer/3/query?where=1%3D1&geometry=-150.06443%2C59.80619&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+      "count": 0
+    },
+    {
+      "site": "Northwestern",
+      "layer": "DDS23-4",
+      "radius_m": 5300,
+      "url": "https://services1.arcgis.com/7HDiw78fcUiM2BWn/arcgis/rest/services/Alaska_Landslide_Inventory_Web_Layer/FeatureServer/4/query?where=1%3D1&geometry=-150.06443%2C59.80619&geometryType=esriGeometryPoint&inSR=4326&distance=5300&units=esriSRUnit_Meter&spatialRel=esriSpatialRelIntersects&returnCountOnly=true&f=json",
+      "count": 3
+    }
+  ],
+  "comcat": [
+    {
+      "site": "Lafayette",
+      "query": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=61.03892&longitude=-147.78814&maxradiuskm=30&starttime=2025-08-11&endtime=2025-09-17T23%3A59%3A59.999&orderby=time-asc",
+      "events": [
+        {
+          "id": "ak025a8vgban",
+          "type": "earthquake",
+          "utc_ms": 1754887100197
+        },
+        {
+          "id": "ak025a91d4wb",
+          "type": "ice quake",
+          "utc_ms": 1754922672336
+        },
+        {
+          "id": "ak025ao0sp93",
+          "type": "ice quake",
+          "utc_ms": 1755722106796
+        },
+        {
+          "id": "ak025bcuulg8",
+          "type": "earthquake",
+          "utc_ms": 1757023317682
+        },
+        {
+          "id": "ak025be5jl2u",
+          "type": "earthquake",
+          "utc_ms": 1757033080222
+        },
+        {
+          "id": "ak025beiodgb",
+          "type": "earthquake",
+          "utc_ms": 1757112624274
+        },
+        {
+          "id": "aka2025rrfboi",
+          "type": "earthquake",
+          "utc_ms": 1757170125407
+        },
+        {
+          "id": "ak025bhier9a",
+          "type": "earthquake",
+          "utc_ms": 1757216722865
+        },
+        {
+          "id": "aka2025rzbiwm",
+          "type": "earthquake",
+          "utc_ms": 1757537665070
+        },
+        {
+          "id": "aka2025rzuzvo",
+          "type": "ice quake",
+          "utc_ms": 1757573022879
+        },
+        {
+          "id": "ak025brm7hty",
+          "type": "earthquake",
+          "utc_ms": 1757775001111
+        },
+        {
+          "id": "ak025bt6jgzv",
+          "type": "earthquake",
+          "utc_ms": 1757841069875
+        },
+        {
+          "id": "ak025byd5ktd",
+          "type": "earthquake",
+          "utc_ms": 1758149709459
+        }
+      ]
+    },
+    {
+      "site": "Northwestern",
+      "query": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=59.80619&longitude=-150.06443&maxradiuskm=30&starttime=2026-06-05&endtime=2026-06-25T23%3A59%3A59.999&orderby=time-asc",
+      "events": [
+        {
+          "id": "aka2026mkknvk",
+          "type": "earthquake",
+          "utc_ms": 1782307288829
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "OpenAlex returned HTTP 429. A broader DataCite and Zenodo search timed out. No matching event in the reviewed Consensus, Crossref, arXiv and targeted web results. Local and unindexed work may be missing.",
+    "The static DEM supplies terrain context. Optical evidence alone does not identify a mechanism."
+  ]
+}
