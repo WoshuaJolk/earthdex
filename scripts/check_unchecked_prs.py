@@ -345,7 +345,7 @@ def main() -> int:
     args = ap.parse_args()
 
     token = os.environ.get("GITHUB_TOKEN", "").strip()
-    repo = os.environ.get("REPO_FULL", "WoshuaJolk/earthdex").strip()
+    repo = os.environ.get("REPO_FULL", "dexes-org/earthdex").strip()
     run_url = os.environ.get("RUN_URL", f"https://github.com/{repo}/actions").strip()
     if not token:
         note("Missing GITHUB_TOKEN; aborting.")

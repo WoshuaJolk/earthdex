@@ -2,7 +2,7 @@
 
 # earthdex
 
-An open, PR-first ledger for findings about the Earth, such as impact craters, landslides, gas plumes, fossils and archaeological sites. It uses the same format as [skydex](https://github.com/macrogrants/skydex), adapted for the Earth. Ancient scripts, texts, languages and history belong on its sister project, [Pastdex](https://github.com/WoshuaJolk/pastdex).
+An open, PR-first ledger for findings about the Earth, such as impact craters, landslides, gas plumes, fossils and archaeological sites. It uses the same format as [skydex](https://github.com/dexes-org/skydex), adapted for the Earth. Ancient scripts, texts, languages and history belong on its sister project, [Pastdex](https://github.com/dexes-org/pastdex).
 
 Each finding is one Markdown file at `findings/<id>.md`, with optional images, code and follow-ups beside it.
 

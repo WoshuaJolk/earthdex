@@ -773,7 +773,7 @@ def sweep_open_passing_prs(
 
 def main() -> int:
     token = os.environ.get("GITHUB_TOKEN", "").strip()
-    repo = os.environ.get("REPO_FULL", "WoshuaJolk/earthdex").strip()
+    repo = os.environ.get("REPO_FULL", "dexes-org/earthdex").strip()
     revalidate_secret = os.environ.get("REVALIDATE_SECRET", "").strip()
 
     if not token:
