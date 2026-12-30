@@ -112,7 +112,7 @@ Lakes dammed by glaciers can empty suddenly under the ice. The 2024 flood from G
 ## Methods
 ICESat-2 laser passes gave the lake level before and after. Four ArcticDEM maps from summer 2024 gave the shape of the emptied valley. The pink edge in the pictures is the 337 m shoreline traced on those maps, not a hand drawing. Older levels come from Landsat shorelines and agree with laser and map levels within 5 m.
 
-![The lake before and after, with the measured September 2023 edge in pink](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/north-greenland-ice-dammed-lake-flood-2023/lake-pair.webp?raw=true)
+![The lake before and after, with the measured September 2023 edge in pink](https://github.com/dexes-org/earthdex/blob/main/findings/assets/north-greenland-ice-dammed-lake-flood-2023/lake-pair.webp?raw=true)
 
 ## Results
 - **Date:** still full in a Sentinel-2 image on September 22, 2023. Laser heights on November 12 show bare ground.
@@ -124,14 +124,14 @@ ICESat-2 laser passes gave the lake level before and after. Four ArcticDEM maps 
 
 **The large lake to the east is separate** and about 270 m lower. Laser readings from June 2023 to March 2024, the closest on September 11 and December 11, agree within half a meter.
 
-More pictures: [laser profile](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/north-greenland-ice-dammed-lake-flood-2023/laser-profile.webp), [lake level since 1985](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/north-greenland-ice-dammed-lake-flood-2023/lake-level-1985-2026.webp).
+More pictures: [laser profile](https://github.com/dexes-org/earthdex/blob/main/findings/assets/north-greenland-ice-dammed-lake-flood-2023/laser-profile.webp), [lake level since 1985](https://github.com/dexes-org/earthdex/blob/main/findings/assets/north-greenland-ice-dammed-lake-flood-2023/lake-level-1985-2026.webp).
 
 ## Discussion
 In the [world flood database](https://zenodo.org/records/23370149), only Russell Fiord, Alaska, in 1986 (5.4 km³) is larger since 1960. Older floods in Iceland, Argentina and Canada are listed at similar or larger sizes, so this is not a record.
 
 We do not know the exact day, the peak flow or the route. The glacier that dams the lake ends in the lower lake to the east. The water most likely ran under the ice into that lake, then down its outlet river to Victoria Fjord, but we have no image of that.
 
-![Illustration of how a lake behind a glacier usually drains, in four steps](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/north-greenland-ice-dammed-lake-flood-2023/how-it-drains.webp?raw=true)
+![Illustration of how a lake behind a glacier usually drains, in four steps](https://github.com/dexes-org/earthdex/blob/main/findings/assets/north-greenland-ice-dammed-lake-flood-2023/how-it-drains.webp?raw=true)
 
 *Illustration, not to scale: how lakes behind glaciers usually drain. It is not evidence about this lake, and nobody observed this one draining.*
 

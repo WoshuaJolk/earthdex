@@ -154,7 +154,7 @@ People farm this plain, and the ground has been cracking for years. A crack [spl
 ## Methods
 We measured the sinking in three ways. Height maps from 2000 and from 2011 to 2013 show how far the ground had dropped by then. ICESat-2 laser heights measured the same spot again and again from 2018 to 2026. Sentinel-1 radar shows the speed across the whole plain from 2023 to 2026, seen from the east and from the west. We ran the same checks on other flat ground nearby, which stayed level on average, and tested the radar method on a made-up sinking bowl.
 
-![Height change on flat ground, from 2000 to 2011-2013](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/mabar-plain-sinking-2026/height-change.webp?raw=true)
+![Height change on flat ground, from 2000 to 2011-2013](https://github.com/dexes-org/earthdex/blob/main/findings/assets/mabar-plain-sinking-2026/height-change.webp?raw=true)
 
 ## Results
 - **Speed:** the laser spot is sinking by 33 cm a year. Radar at the same points gives 30 to 35. The radar map shows lower numbers, up to about 30, because the satellite looks down at a slant.

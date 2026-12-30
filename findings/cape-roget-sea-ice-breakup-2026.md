@@ -118,11 +118,11 @@ We outlined the stain in a Sentinel-2 image from November 21, 2026 and measured 
 - **December 7:** loose floes had drifted back over the spot.
 - **Other years:** in 19 of 22 seasons the stained ice was still in place after December 5. In 2010 it was gone by November 24. In 2018 it had cracked loose by December 3 and was gone by December 8.
 
-![Four images from November 22 to 29, 2026](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/cape-roget-sea-ice-breakup-2026/breakup-dates.webp?raw=true)
+![Four images from November 22 to 29, 2026](https://github.com/dexes-org/earthdex/blob/main/findings/assets/cape-roget-sea-ice-breakup-2026/breakup-dates.webp?raw=true)
 
-![The early breakups in 2010 and 2018](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/cape-roget-sea-ice-breakup-2026/2010-and-2018.webp?raw=true)
+![The early breakups in 2010 and 2018](https://github.com/dexes-org/earthdex/blob/main/findings/assets/cape-roget-sea-ice-breakup-2026/2010-and-2018.webp?raw=true)
 
-![One image from each of the 22 seasons](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/cape-roget-sea-ice-breakup-2026/all-22-seasons.webp?raw=true)
+![One image from each of the 22 seasons](https://github.com/dexes-org/earthdex/blob/main/findings/assets/cape-roget-sea-ice-breakup-2026/all-22-seasons.webp?raw=true)
 
 ## Discussion
 **The colony stands in a slightly different place each year.** The count of 19 follows the stain, not one fixed point. In three of those 19 seasons (2001, 2008 and 2024) the stained ice was still attached, but more than half of the spot used in 2026 was already open water.

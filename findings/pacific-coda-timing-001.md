@@ -106,7 +106,7 @@ known_check:
   - Hersh et al., Pacific collection, https://doi.org/10.1073/pnas.2201692119
   - Leitão et al., data availability, https://elifesciences.org/reviewed-preprints/96362v3
   - Earthdex, Dominica vowel study, https://earthdex.org/coda-vowel-switching-001
-  - Earthdex catalogue, https://github.com/WoshuaJolk/earthdex/tree/4690b4a3f2456180ab95073044175881e6e702fa/findings
+  - Earthdex catalogue, https://github.com/dexes-org/earthdex/tree/4690b4a3f2456180ab95073044175881e6e702fa/findings
   result: Rivers reports 13,520 links by date and interval fingerprint. Our Pacific comparison uses coda numbers
     instead of intervals for linkage. The same count need not mean the same records. The Earthdex analysis
     of Dominica recordings addresses a different question. We make no priority claim.

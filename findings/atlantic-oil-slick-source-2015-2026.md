@@ -115,7 +115,7 @@ A slick from a passing ship can turn up anywhere. Slicks that keep starting at o
 ## Methods
 We took the Sentinel-1 radar pictures of the spot in light wind (2 to 6 m/s), when oil shows best, plus three from other conditions, and searched each with one fixed rule for dark threads. We ran the same rule on two empty places, 61 km east and 48 km south. The 5 km search circle was set after seeing the first pictures.
 
-![The spot, and empty sea 61 km east in the same four radar pictures](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/atlantic-oil-slick-source-2015-2026/spot-vs-empty-sea.webp?raw=true)
+![The spot, and empty sea 61 km east in the same four radar pictures](https://github.com/dexes-org/earthdex/blob/main/findings/assets/atlantic-oil-slick-source-2015-2026/spot-vs-empty-sea.webp?raw=true)
 
 ## Results
 - **Here:** a dark thread in 71 of 171 pictures (42%), on 61 days.
@@ -123,14 +123,14 @@ We took the Sentinel-1 radar pictures of the spot in light wind (2 to 6 m/s), wh
 - **Known example:** we ranked every square kilometer of a wide stretch of the Atlantic by days with a small slick. The wreck of the tanker Prestige came first. This spot came second.
 - **Seen more often:** with Sentinel-1A alone, threads show in 12 of 58 calm pictures from 2016 to 2024, and 9 of 12 since. The later sample is small, and this does not show that more oil is escaping.
 
-![Slick outlines at the known Prestige wreck, at this spot, and at the next place in the ranking](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/atlantic-oil-slick-source-2015-2026/known-wreck-comparison.webp?raw=true)
+![Slick outlines at the known Prestige wreck, at this spot, and at the next place in the ranking](https://github.com/dexes-org/earthdex/blob/main/findings/assets/atlantic-oil-slick-source-2015-2026/known-wreck-comparison.webp?raw=true)
 
-All 71 pictures: [2015 to 2025](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/atlantic-oil-slick-source-2015-2026/all-pictures-1.webp), [2025 and 2026](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/atlantic-oil-slick-source-2015-2026/all-pictures-2.webp).
+All 71 pictures: [2015 to 2025](https://github.com/dexes-org/earthdex/blob/main/findings/assets/atlantic-oil-slick-source-2015-2026/all-pictures-1.webp), [2025 and 2026](https://github.com/dexes-org/earthdex/blob/main/findings/assets/atlantic-oil-slick-source-2015-2026/all-pictures-2.webp).
 
 ## Discussion
 **The likely source** is the Albacruz. The UK wreck list gives only 40° N, 17° W, and this spot rounds to exactly that. A [British court case](https://charterpartycases.com/case/529-the-albazero-1977-ac-774) says the ship was lost with 15,000 tons of crude oil. Only 3 of the 90 one-degree squares we searched hold a recorded tanker or oil-cargo wreck, so a chance match is about 1 in 30.
 
-![Recorded wrecks around the spot](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/atlantic-oil-slick-source-2015-2026/recorded-wrecks.webp?raw=true)
+![Recorded wrecks around the spot](https://github.com/dexes-org/earthdex/blob/main/findings/assets/atlantic-oil-slick-source-2015-2026/recorded-wrecks.webp?raw=true)
 
 **What is not proven:** radar shows a smooth film, not its chemistry. We found no record of anyone having seen the wreck. A natural seep, an unlisted wreck or the cargo ship Aghios Nicolaos (1940, wood and zinc) could also be the source. We also tested whether the slicks trail with wind and current; the result was too weak to count.
 

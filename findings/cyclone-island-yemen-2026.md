@@ -145,7 +145,7 @@ Wadi al-Jiza, on the coast of Al Mahrah in eastern Yemen, is dry most of the tim
 ## Methods
 We measured the sand in Sentinel-2 pictures from October 2018 to December 2026, with some extra Landsat dates in the first year. Area and distance are counted from the shoreline before the storm. The tide changes how much sand shows, so the graph uses only pictures taken at a similar tide. The tide comes from the gauge at Salalah in Oman, about 200 km away, so it is only a guide. A separate check, done by Claude with its own rules and without seeing these results, measured the island again. It moved our joining date a month later, and the rest broadly agreed.
 
-![The same place from 2018 to 2026](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/cyclone-island-yemen-2026/island-years.webp?raw=true)
+![The same place from 2018 to 2026](https://github.com/dexes-org/earthdex/blob/main/findings/assets/cyclone-island-yemen-2026/island-years.webp?raw=true)
 
 ## Results
 - **Before:** open sea on 9 and 11 October 2018. We also looked at 208 clear Landsat pictures from 1986 to 2018 and saw no island or bar. Some years have only a few pictures, so a small or short-lived one could have been missed.

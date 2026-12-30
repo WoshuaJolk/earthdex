@@ -113,11 +113,11 @@ We took up to two clear Sentinel-2 images a month for 2026, and up to one a quar
 - **Comparison:** the same test found no heat at 14 other mines, or on open steppe 5 km north of each pit.
 - **Second satellite:** Landsat measures temperature directly. On December 7, 2026 the hottest patch of Pit A was 20 °C, and the ground around it about −13 °C. The difference was 10 °C in January.
 
-![Pit A on six dates in 2026](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/mongolia-coal-pit-heat-2024-2026/pit-a-six-dates.webp?raw=true)
+![Pit A on six dates in 2026](https://github.com/dexes-org/earthdex/blob/main/findings/assets/mongolia-coal-pit-heat-2024-2026/pit-a-six-dates.webp?raw=true)
 
-![Pit B on six dates, 2024 to 2026](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/mongolia-coal-pit-heat-2024-2026/pit-b-six-dates.webp?raw=true)
+![Pit B on six dates, 2024 to 2026](https://github.com/dexes-org/earthdex/blob/main/findings/assets/mongolia-coal-pit-heat-2024-2026/pit-b-six-dates.webp?raw=true)
 
-![Hot area in every image checked](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/mongolia-coal-pit-heat-2024-2026/timeline.webp?raw=true)
+![Hot area in every image checked](https://github.com/dexes-org/earthdex/blob/main/findings/assets/mongolia-coal-pit-heat-2024-2026/timeline.webp?raw=true)
 
 ## Discussion
 Blasting or a grass fire would show up once or twice, not for months in the same pit. Both sites are open pits with dark layers and waste heaps, in a province with coal mines, but we identified them as coal from images only.

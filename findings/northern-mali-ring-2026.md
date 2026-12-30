@@ -131,7 +131,7 @@ We came across this ring while looking through public elevation data for unliste
 ## Methods
 We measured the ring on the Copernicus 30 m elevation model. We then scored every point in the nine one-degree tiles around it for a ridge higher than the ground both inside and outside, in at least 11 of 12 directions. We already knew the ring was there, so the scan shows how unusual it is, not that a blind search found it.
 
-![Ground height across the ring](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/northern-mali-ring-2026/heights.webp?raw=true)
+![Ground height across the ring](https://github.com/dexes-org/earthdex/blob/main/findings/assets/northern-mali-ring-2026/heights.webp?raw=true)
 
 ## Results
 - **Shape:** the ridge is 3.0 km across and closed in every direction. It stands about 16 m above the floor inside and 11 m above the ground outside.

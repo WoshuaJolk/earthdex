@@ -135,7 +135,7 @@ Waw an Namus is a young volcano surrounded by black ash, in one of the emptiest 
 ## Methods
 We spotted the domes by eye in Copernicus satellite height maps. We then measured them again in two other height maps (SRTM and ALOS) and with ICESat-2 laser heights. A program searched North Africa and Arabia for similar groups, and we tested it on made-up domes hidden in the data. The attached code covers the heights, widths, levels and slopes. It doesn't cover the stream, laser, shape or similar-group checks.
 
-![The domes with only the small bumps and dips left](https://github.com/WoshuaJolk/earthdex/blob/main/findings/assets/libya-smooth-domes-2026/fine-relief.webp?raw=true)
+![The domes with only the small bumps and dips left](https://github.com/dexes-org/earthdex/blob/main/findings/assets/libya-smooth-domes-2026/fine-relief.webp?raw=true)
 
 ## Results
 - **Northern dome:** nearly round, 50 to 52 m high, and 8.0 by 8.6 km wide at half its height.
