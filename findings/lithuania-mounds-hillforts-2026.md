@@ -5,7 +5,7 @@ batch_count: 11
 short_description: "A lidar search of 99% of Lithuania left 11 places that may be unrecorded burial mounds or hillforts"
 claim: >-
   A computer search of 65,246 one-kilometre lidar tiles, which cover about 99% of the land of Lithuania, left 11 places that may be unrecorded burial mounds or hillforts.
-  They are candidates by shape only. We expect one or two of them to be real, and the chance that at least one is both real and unknown to experts is about 40%.
+  They are candidates by shape only. We expect two or three of them to be real.
 claim_type: new discovery
 kind: earthwork
 topic: archaeology
@@ -60,7 +60,7 @@ summary_rows:
     value: "about 1,550"
   - label: "Candidates left"
     value: "11"
-    dim: "our odds that each is real: 5% to 35%"
+    dim: "our odds that each is real: 5% to 60%, updated 2026-12-31"
   - label: "Blind test, barrows"
     value: "27 of 43"
     dim: "known sites scored high, 6% of random forest spots"
@@ -114,3 +114,6 @@ The programs marked 507,155 hill shapes and 13.5 million small mounds, so the ra
 
 ## Discussion
 A high score is not proof. More than 86,000 unregistered groups of mounds also got one, and almost all of them are surely not barrows. In a blind test on pictures the AI could not tell real barrows from look-alikes such as charcoal-burning sites, dunes and stone heaps. Nobody has checked the 11 places on the ground, and this search does not show that nothing else is left to find. A visit by a qualified person, with permission, would settle each place. Please do not search for, visit or dig at them.
+
+## Corrections
+- 2026-12-31: A better method scored the five possible barrow sites of this entry again. Three now look better (50% to 60% instead of 10% to 35%), two look worse (5% instead of 10%). The six possible hillforts were not scored again. We now expect two or three of the 11 places to be real, not one or two. The new search is in the entry lithuania-burial-mounds-2026.
