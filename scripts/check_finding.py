@@ -253,7 +253,7 @@ def check_comparison(meta: dict[str, Any], data: Any) -> tuple[list[str], str]:
     if path.is_symlink() or not path.is_file():
         return [f"the chart's file `{file}` is missing"], ""
     if compare is None:
-        return [], "numbers not checked (compare.py is not available)"
+        return ["the chart cannot be checked, because `scripts/compare.py` is missing"], ""
     try:
         want = compare.rebuild(made, path)
     except (SystemExit, Exception) as exc:  # noqa: BLE001 - anything wrong in the file is the author's to fix

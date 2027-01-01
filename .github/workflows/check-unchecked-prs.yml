@@ -47,10 +47,7 @@ jobs:
       - name: Copy trusted scripts outside workspace
         run: |
           mkdir -p /tmp/trusted_scripts
-          for name in check_finding.py check_pr_policy.py check_unchecked_prs.py chart.py location_guard.py; do
-            cp "scripts/${name}" "/tmp/trusted_scripts/${name}"
-          done
-          cp scripts/*.json /tmp/trusted_scripts/
+          cp -r scripts/. /tmp/trusted_scripts/
 
       - name: Check open PRs missing CI results
         env:

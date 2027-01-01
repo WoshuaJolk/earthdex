@@ -1,0 +1,8 @@
+{
+  "name": "earthdex",
+  "repo": "dexes-org/earthdex",
+  "maintainers": [
+    "woshuajolk"
+  ],
+  "rules": "location_policy"
+}

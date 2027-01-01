@@ -414,7 +414,7 @@ A picture can be up to 150 KB, `figure_large` and `large` up to 500 KB, and any 
 4. If the location is withheld, confirm with the finder that the report to the authority has been sent, and that `reported_to` says who and when.
 5. Get the finder's go-ahead, then open a pull request. Passing PRs merge automatically, including withheld ones, so nobody will catch a location you missed.
 
-You can edit your own entry at any time from the same GitHub account. Only a maintainer can change an entry to `public`.
+You can edit your own entry at any time from the same GitHub account. Edit as often as you like. Every version stays public, and readers can compare them at `https://earthdex.org/<id>/history`, so never put anything in an entry that must be taken back later. Old versions of a withheld entry are closed. Only a maintainer can change an entry to `public`. Maintainers can put a `notice` at the top of an entry that has a serious problem. You can edit everything else, but not the notice. To answer one, post a follow-up.
 
 ## Follow-ups
 
