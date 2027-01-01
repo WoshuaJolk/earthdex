@@ -15,11 +15,75 @@ sys.path.insert(0, str(SCRIPTS))
 
 import chart  # noqa: E402
 import check_finding as checker  # noqa: E402
+import compare  # noqa: E402
 import commit_location  # noqa: E402
 import location_guard as guard  # noqa: E402
 
 # Made-up values that point at nothing in particular.
 LAT, LON = 12.34567, 98.76543
+
+
+class ComparisonCommandTests(unittest.TestCase):
+    ENTRY = "---\nid: a\nviewer: table\nviewer_data:\n  table:\n    columns: [A, B]\nname: B\n---\nBody\n"
+    CSV = "test,found,chance,lo,hi\nReal,18,1,15,21\nReversed,-4,,-6,-2\n"
+    ARGS = ("--rows", "test", "--value", "found=Found", "--value", "chance=Chance", "--label", "Matches", "--range", "lo", "hi")
+
+    def run_compare(self, table: str, *args: str, entry: str | None = None):
+        with tempfile.TemporaryDirectory() as d:
+            e, c = Path(d) / "e.md", Path(d) / "d.csv"
+            e.write_text(entry or self.ENTRY)
+            c.write_text(table)
+            with redirect_stdout(io.StringIO()):
+                compare.main([str(e), str(c), *args])
+                once = e.read_text()
+                compare.main([str(e), str(c), *args])
+            self.assertEqual(once, e.read_text())
+            return yaml.safe_load(once.split("---\n")[1]), Path(d)
+
+    def test_writes_the_chart_and_keeps_the_table(self):
+        meta, _ = self.run_compare(self.CSV, *self.ARGS, "--mark", "1", "--line", "0=None")
+        made = meta["viewer_data"]["comparison"]
+        self.assertEqual(meta["viewer"], "comparison")
+        self.assertEqual(meta["viewer_data"]["table"], {"columns": ["A", "B"]})
+        self.assertEqual(made["rows"], ["Real", "Reversed"])
+        self.assertEqual(made["series"][0], {"label": "Found", "values": [18, -4], "low": [15, -6], "high": [21, -2]})
+        self.assertEqual(made["series"][1]["values"], [1, None])
+        self.assertEqual(made["line"], {"at": 0, "label": "None"})
+
+    def test_checker_rebuilds_it(self):
+        with tempfile.TemporaryDirectory() as d:
+            file = "findings/code/a/d.csv"
+            (Path(d) / file).parent.mkdir(parents=True)
+            (Path(d) / file).write_text(self.CSV)
+            meta, _ = self.run_compare(self.CSV, *self.ARGS)
+            data = meta["viewer_data"]["comparison"]
+            data["made_from"]["file"] = meta["reproduce"]["files"][0]["path"] = file
+            with patch.object(checker, "REPO_ROOT", Path(d)):
+                self.assertEqual(checker.check_comparison(meta, data), ([], f"every number matches `{file}`"))
+                data["series"][0]["values"][0] = 19
+                self.assertIn("does not match", checker.check_comparison(meta, data)[0][0])
+                self.assertIn("withheld", checker.check_comparison({**meta, "location": "withheld"}, data)[0][0])
+
+    def test_refuses_what_it_cannot_draw(self):
+        for table, args in [
+            ("test,found\nA,18%\n", ("--rows", "test", "--value", "found", "--label", "x")),
+            (self.CSV, (*self.ARGS, "--log")),
+            (self.CSV, (*self.ARGS, "--mark", "3")),
+            (self.CSV, ("--rows", "nope", "--value", "found", "--label", "x")),
+        ]:
+            with self.assertRaises(SystemExit):
+                self.run_compare(table, *args)
+        with self.assertRaises(SystemExit):
+            self.run_compare(self.CSV, *self.ARGS, entry=self.ENTRY.replace("id: a", "id: a\nlocation: withheld"))
+
+    def test_advice(self):
+        plot = {"viewer": "data-plot", "viewer_data": {"plot": {"x_label": "Group (1=North, 2=South)"}}}
+        self.assertIn("stand for names", checker.display_advice(plot))
+        plot["viewer_data"]["plot"]["x_label"] = "Hours since onset (0 = 6:15 AM)"
+        self.assertIsNone(checker.display_advice(plot))
+        table = lambda *c: {"viewer": "table", "viewer_data": {"table": {"rows": [["a", v] for v in c]}}}  # noqa: E731
+        self.assertIn("mostly numbers", checker.display_advice(table("58.7%", "1,024", "3")))
+        self.assertIsNone(checker.display_advice(table("1259 CE", "a monk", "3 of 4")))
 
 
 class ChartCommandTests(unittest.TestCase):

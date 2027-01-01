@@ -182,6 +182,7 @@ Every entry has one main graphic. **You bring the evidence, and the site does th
 |---|---|---|
 | Two images of one place on different dates | A slider | [C](#c-a-before-and-after-slider) |
 | Numbers: a time series, a profile, counts | A chart | [A](#a-a-chart) |
+| Numbers for named things, such as "found" next to "expected by chance" | A comparison | [E](#e-a-comparison) |
 | One image, or one place seen by several sensors | A picture that readers can hover over and zoom into | [B](#b-a-picture-with-highlights) |
 | Places or areas, if the location is public | A map | [D](#d-a-map) |
 | A place that must stay hidden | A sketch or a coarse chart, and never a real image | [Withheld entries](#write-an-entry-with-a-withheld-location) |
@@ -301,7 +302,7 @@ images:
 
 #### D. A map
 
-Use this only with `location: public`. South and west are negative. Spell the fields exactly like this, because the map cannot draw anything else.
+Use this only with `location: public`. You can also add one to an entry that has a chart or a comparison, and the two are shown side by side. Do that whenever the find is about particular places. South and west are negative. Spell the fields exactly like this, because the map cannot draw anything else.
 
 ```yaml
 viewer: earth-map
@@ -313,6 +314,34 @@ viewer_data:
       - {label: "Area searched", lat_min: -18.5, lat_max: -16.0, lon_min: 139.0, lon_max: 142.0}
     caption: "Searched every month of 2025."   # optional
 ```
+
+#### E. A comparison
+
+Use this when each number belongs to a name: a test, a site, a method, a group. It draws the gap between what you found and what you would expect, which is usually the whole point. If you are about to number your categories so that they fit on an axis (1 = north, 2 = south), you want this instead.
+
+1. **Put the numbers in a CSV,** with one row for each name. Leave out units and signs such as %:
+
+```csv
+group,found,chance
+Magnitude 2 to below 3,52,23
+Magnitude 4 and above,82,14
+```
+
+2. **Run one command.** Put what you found first, then up to 2 things to compare it with:
+
+```bash
+python3 scripts/compare.py findings/<id>.md data.csv --rows group --value "found=On the real dates" --value "chance=On shifted dates (chance)" --label "Earthquakes with a newspaper match (%)" --unit %
+```
+
+| To show | Add |
+|---|---|
+| One level for every row, such as chance or a target | `--line "50=Chance"` |
+| The two ends of a range | `--range low high` (two columns) |
+| Which rows your claim rests on | `--mark 1 3`. The others turn gray |
+| A unit after each value | `--unit %`, or `--unit year` for dates |
+| A log scale | `--log` |
+
+Give each row a name a stranger would understand, in up to 60 characters. Use up to 20 rows, and start with the one that matters most. Do not mix units in one chart.
 
 #### Check the graphic
 
@@ -350,7 +379,7 @@ Find the row for your main claim. Use its `kind` if it fits, so that similar fin
 | `earthwork`, `buried-site`, `wreck`, `fossil` | Traces of past people or life. Always withheld | `sketch`, or `data-plot` with rounded numbers | The report to the authority |
 | `unexplained-signal` | Something that repeats and has no known cause | `data-plot` | Every cause you tested, and how each failed |
 | `forecast` | Something you expect to happen | `figure` or `data-plot`, with the range | The date by which it will be right or wrong |
-| `null-result` | A search that found nothing | `earth-map` of the area searched | The smallest thing you could have seen |
+| `null-result` | A search that found nothing | `comparison` of what you found and what you expected, with an `earth_map` of the area searched | The smallest thing you could have seen |
 
 If nothing fits, write your own `kind`, use the closest display and explain the rest in the text.
 
@@ -358,6 +387,7 @@ If nothing fits, write your own `kind`, use the closest display and explain the 
 
 | `viewer:` | Required fields | Allowed if not public |
 |---|---|---|
+| `comparison` | `viewer_data.comparison`, written by `scripts/compare.py` | No |
 | `data-plot` (or `graph`) | `viewer_data.plot.series[*]` with a `label` and `points` as `[x, y]` or `[x, y, yerr]` | Yes, but coarse if withheld |
 | `sketch` | `sketch` with `shape`, `size_m`, `height_m` and `setting` | Withheld only |
 | `before-after` | `images.before` and `images.after` | Not if withheld |

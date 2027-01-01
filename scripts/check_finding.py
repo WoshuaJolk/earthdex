@@ -55,6 +55,11 @@ except ImportError:
     except ImportError:
         chart = None
 
+try:
+    import compare
+except ImportError:
+    compare = None
+
 REPO_ROOT = pathlib.Path(os.environ.get("EARTHDEX_REPO_ROOT") or pathlib.Path(__file__).resolve().parent.parent).resolve()
 FINDINGS_DIR = REPO_ROOT / "findings"
 
@@ -142,6 +147,7 @@ VIEWER_REQUIRED_FIELDS: dict[str, list[str]] = {
     "earth-map": ["earth_map"],
     "data-plot": ["plot"],
     "graph": ["plot"],
+    "comparison": ["comparison"],
     "figure": [],
     "sketch": ["sketch"],
 }
@@ -212,6 +218,68 @@ def check_chart_source(meta: dict[str, Any], plot: dict[str, Any], hidden: bool 
     if have != want:
         return [f"the chart does not match `{file}`. Run `scripts/chart.py` again, and do not edit the points by hand"], ""
     return [], f"every point matches `{file}`"
+
+
+COMPARISON_FIELDS = {"made_from", "x_label", "unit", "line", "mark", "log", "caption", "rows", "series"}
+
+
+def check_comparison(meta: dict[str, Any], data: Any) -> tuple[list[str], str]:
+    """Named rows on one scale. Everything is rebuilt from the attached CSV, like any other chart."""
+    if meta.get("location") == "withheld":
+        return ["`viewer: comparison` cannot be used for a withheld find"], ""
+    if not isinstance(data, dict) or set(data) - COMPARISON_FIELDS:
+        return ["`viewer_data.comparison` is written by `scripts/compare.py`. Run it instead of editing by hand"], ""
+    made, rows, series = data.get("made_from"), data.get("rows"), data.get("series")
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 20 or not isinstance(series, list) or not 1 <= len(series) <= 3:
+        return ["a comparison needs 1 to 20 `rows` and 1 to 3 `series`"], ""
+    if not str(data.get("x_label") or "").strip():
+        return ["`comparison.x_label` must say what the numbers are"], ""
+    mark = data.get("mark", [])
+    if not isinstance(mark, list) or not all(type(n) is int and 1 <= n <= len(rows) for n in mark):
+        return ["`comparison.mark` lists row numbers, counted from 1"], ""
+    line = data.get("line")
+    if line is not None and not (isinstance(line, dict) and finite_number(line.get("at"))):
+        return ["`comparison.line` needs a number in `at`"], ""
+    if not isinstance(data.get("caption", ""), str) or len(data.get("caption", "")) > 300:
+        return ["`comparison.caption` is text of up to 300 characters"], ""
+    home = f"findings/code/{meta.get('id')}/"
+    file = made.get("file") if isinstance(made, dict) else None
+    if not isinstance(file, str) or not file.startswith(home) or ".." in file or not file.endswith(".csv"):
+        return [f"`comparison.made_from.file` must be a CSV in `{home}`"], ""
+    files = (meta.get("reproduce") or {}).get("files") if isinstance(meta.get("reproduce"), dict) else None
+    if file not in [f.get("path") if isinstance(f, dict) else f for f in files or []]:
+        return [f"list `{file}` under `reproduce.files`, so readers can download the numbers in the chart"], ""
+    path = REPO_ROOT / file
+    if path.is_symlink() or not path.is_file():
+        return [f"the chart's file `{file}` is missing"], ""
+    if compare is None:
+        return [], "numbers not checked (compare.py is not available)"
+    try:
+        want = compare.rebuild(made, path)
+    except (SystemExit, Exception) as exc:  # noqa: BLE001 - anything wrong in the file is the author's to fix
+        return [f"the chart cannot be rebuilt from `{file}`: {exc}"], ""
+    if compare.numbers(data) != want:
+        return [f"the chart does not match `{file}`. Run `scripts/compare.py` again, and do not edit the numbers by hand"], ""
+    return [], f"every number matches `{file}`"
+
+
+CODED_AXIS_RE = re.compile(r"\b\d+ ?= ?#?[A-Za-z].*\b\d+ ?= ?#?[A-Za-z]")
+
+
+def display_advice(meta: dict[str, Any]) -> str | None:
+    """Spot a display that would say more as a comparison chart. Never blocks an entry."""
+    vdata = meta.get("viewer_data") if isinstance(meta.get("viewer_data"), dict) else {}
+    viewer = str(meta.get("viewer") or "")
+    plot = vdata.get("plot") if isinstance(vdata.get("plot"), dict) else {}
+    if viewer in ("data-plot", "graph") and CODED_AXIS_RE.search(str(plot.get("x_label") or "")):
+        return "the x axis numbers stand for names. Use `scripts/compare.py`, which writes the names out"
+    table = vdata.get("table") if isinstance(vdata.get("table"), dict) else {}
+    rows = [r for r in table.get("rows") or [] if isinstance(r, list)]
+    if viewer == "table" and len(rows) >= 2:
+        for column in list(zip(*rows))[1:]:
+            if sum(bool(re.match(r"^[~+−-]?[\d,.]+ ?%?$", str(c).strip())) for c in column) >= 0.7 * len(rows):
+                return "this table is mostly numbers. `scripts/compare.py` would show them, and the table can stay below it"
+    return None
 
 
 def check_plot_series(series: list[Any], rel: str, prefix: str) -> list[str]:
@@ -1124,6 +1192,10 @@ def main() -> int:
                     problems = check_map(vdata.get("earth_map") or meta.get("earth_map"), "lon", "lat")
                     hard_errors.extend(f"`{rel}`: earth_map: {problem}" for problem in problems)
                     viewer_check = ("Viewer schema", "FAIL" if problems else "CLEAR", problems[0] if problems else "`viewer: earth-map` validated")
+                elif viewer == "comparison":
+                    problems, note = check_comparison(meta, vdata.get("comparison"))
+                    hard_errors.extend(f"`{rel}`: {problem}" for problem in problems)
+                    viewer_check = ("Viewer schema", "FAIL" if problems else "CLEAR", problems[0] if problems else f"`viewer: comparison` validated, {note}")
                 elif viewer in ("data-plot", "graph"):
                     plot_obj = vdata.get("plot") or meta.get("plot")
                     series = plot_obj.get("series") if isinstance(plot_obj, dict) else None
@@ -1150,6 +1222,10 @@ def main() -> int:
                                 viewer_check = (*viewer_check[:2], f"{viewer_check[2]}, {note}")
                 else:
                     viewer_check = ("Viewer schema", "CLEAR", f"`viewer: {viewer}` validated")
+
+        advice = display_advice(meta)
+        if advice and viewer_check and viewer_check[1] == "CLEAR":
+            viewer_check = (viewer_check[0], "ADVISORY", f"{viewer_check[2]}. {advice[0].upper()}{advice[1:]}")
 
         bc = meta.get("batch_count")
         if bc is not None:

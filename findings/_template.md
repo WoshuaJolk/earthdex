@@ -38,6 +38,7 @@ discovered_date: "YYYY-MM-DD"
 #   before-after     -> two images of the same place at different dates (images.before and images.after)
 #   satellite-cutout -> image only (images.cutout, or coords if the location is public)
 #   earth-map        -> footprints and points on a world map (viewer_data.earth_map, public locations only)
+#   comparison       -> named things on one scale, such as found next to expected (run scripts/compare.py, which fills it in)
 #   figure           -> your own compressed figure (images.figure)
 #   sketch           -> illustration drawn by the site (withheld locations only, see `sketch` below)
 # Withheld locations can use data-plot or sketch. With data-plot, a sketch is shown beside the chart
