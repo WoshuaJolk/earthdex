@@ -20,7 +20,7 @@ region: null
 location_reason: "The map shows only the broad region of public monitoring stations and gives no location for a whale."
 discoverer: "Zesen Huang (@huangzesen)"
 discovered_date: "2026-12-23"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -57,20 +57,19 @@ summary_rows:
 - label: "Specialist review"
   value: "None yet"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/52-hz-cetacean-call-001/chart-data.csv", "x": "days", "y": ["falling", "rising"]}
-    mode: "scatter"
-    x_label: "Days sampled (recorder-days)"
-    y_label: "Groups of at least four notes (count)"
+  comparison:
+    made_from: {"file": "findings/code/52-hz-cetacean-call-001/comparison.csv", "rows": "row", "value": ["value", "comparison"]}
+    x_label: "Groups of at least four notes"
+    rows:
+      - "Second Oregon site (43 days)"
+      - "Monterey Bay (238 days)"
+      - "Cascadia (316 days)"
+      - "Axial Seamount (522 days)"
     series:
-      - label: "Groups of falling notes"
-        style: points
-        points:
-          [[43, 702], [238, 2984], [316, 61], [522, 839]]
-      - label: "Groups of rising notes (control)"
-        style: points
-        points:
-          [[43, 675], [238, 2789], [316, 62], [522, 719]]
+      - label: "Falling notes (like the whale)"
+        values: [702, 2984, 61, 839]
+      - label: "Rising notes (control)"
+        values: [675, 2789, 62, 719]
   earth_map:
     footprints:
     - label: "Northeast Pacific from Monterey Bay to Cascadia"
@@ -82,6 +81,8 @@ viewer_data:
 reproduce:
   command: null
   files:
+    - path: findings/code/52-hz-cetacean-call-001/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/52-hz-cetacean-call-001/chart-data.csv
       label: The numbers in the chart
   repo: null

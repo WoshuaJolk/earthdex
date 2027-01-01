@@ -21,7 +21,7 @@ region: "Central England, Prague, Stockholm, and Milan"
 location_reason: "All coordinates are publicly registered long-running European national meteorological observatories (HadCET, HadEWP, ECA&D)."
 discoverer: "Ricardo Pinho (@rpinho)"
 discovered_date: "2026-12-12"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -54,20 +54,25 @@ summary_rows:
     value: "None yet"
     dim: "1 blind AI referee round (ACCEPT_WITH_EDITS)"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/european-weather-sayings-julian-audit-2026/weather_sayings_pvals.csv", "x": "saying_idx", "y": ["told_date_p", "julian_date_p"]}
-    mode: "scatter"
-    x_label: "Saying (1=IceSaints, 2=Sheep, 3=Altweiber, 4=Xmas, 5=7Sleep, 6=Swithin, 7=Medard, 8=Buchan)"
-    y_label: "Unadjusted p-value vs other calendar dates"
+  comparison:
+    made_from: {"file": "findings/code/european-weather-sayings-julian-audit-2026/comparison.csv", "rows": "row", "value": ["value", "comparison"], "log": true}
+    x_label: "P-value against other calendar dates (log scale)"
+    log: true
+    caption: "Lower means harder to explain by chance. None passes once all 15 tests are counted."
+    rows:
+      - "Ice Saints"
+      - "Sheep Cold"
+      - "Altweibersommer"
+      - "Christmas thaw"
+      - "Seven Sleepers"
+      - "St Swithin"
+      - "Medardus"
+      - "Buchan’s spells"
     series:
-      - label: "Gregorian (told) date p"
-        style: points
-        points:
-          [[1, 0.58], [2, 0.52], [3, 0.65], [4, 0.34], [5, 0.48], [6, 0.54], [7, 0.86], [8, 0.028]]
-      - label: "Julian-shifted (+10/+11d) date p"
-        style: points
-        points:
-          [[1, 0.58], [2, 0.25], [3, 0.045], [4, 0.93], [5, 0.24], [6, 0.70], [7, 0.25], [8, 0.67]]
+      - label: "Date as told today"
+        values: [0.58, 0.52, 0.65, 0.34, 0.48, 0.54, 0.86, 0.028]
+      - label: "Julian-shifted date"
+        values: [0.58, 0.25, 0.045, 0.93, 0.24, 0.7, 0.25, 0.67]
   earth_map:
     points:
       - {lat: 52.40, lon: -1.90, label: "Central England (HadCET 1772-2025 / HadEWP)"}
@@ -78,6 +83,8 @@ viewer_data:
 reproduce:
   command: "src/fetch_data.sh && python src/run_controls.py && python src/run_primary.py"
   files:
+    - path: findings/code/european-weather-sayings-julian-audit-2026/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/european-weather-sayings-julian-audit-2026/weather_sayings_pvals.csv
       label: Calendar-comparison p-values for all 8 sayings
   repo: "https://github.com/rpinho/weather-lore-2026"

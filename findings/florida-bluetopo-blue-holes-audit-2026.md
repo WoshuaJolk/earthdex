@@ -21,7 +21,7 @@ region: "West Florida Shelf and Pourtales Terrace, Straits of Florida"
 location_reason: "All coordinates are public NOAA OCS BlueTopo seafloor bathymetry and published USGS/NOAA calibration sites in federal waters; no archaeological sites, wrecks, or terrestrial caves are disclosed."
 discoverer: "Ricardo Pinho (@rpinho)"
 discovered_date: "2026-12-26"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -54,20 +54,24 @@ summary_rows:
     value: "None yet"
     dim: "Cross-lab GPT-6.3 Astra raw-GeoTIFF verification"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/florida-bluetopo-blue-holes-audit-2026/pourtales_depressions.csv", "x": "cand_idx", "y": ["relief_16m_m", "escape_closure_min_m"]}
-    mode: "scatter"
-    x_label: "Pourtales Terrace modern-multibeam depression (C1 to C9)"
-    y_label: "Depth metric (m)"
+  comparison:
+    made_from: {"file": "findings/code/florida-bluetopo-blue-holes-audit-2026/comparison.csv", "rows": "row", "value": ["value", "comparison"]}
+    x_label: "Depth (m)"
+    rows:
+      - "C1"
+      - "C2"
+      - "C3"
+      - "C4"
+      - "C5"
+      - "C6"
+      - "C7"
+      - "C8"
+      - "C9"
     series:
-      - label: "16 m background-referenced relief (m)"
-        style: points
-        points:
-          [[1, 68.1], [2, 56.5], [3, 58.3], [4, 31.4], [5, 28.8], [6, 31.2], [7, 21.9], [8, 23.0], [9, 14.8]]
-      - label: "Minimum escape closure (m)"
-        style: points
-        points:
-          [[1, 19.6], [2, 12.3], [3, 40.7], [4, 29.0], [5, 19.2], [6, 18.3], [7, 18.3], [8, 7.8], [9, 13.7]]
+      - label: "Relief within 16 m"
+        values: [68.1, 56.5, 58.3, 31.4, 28.8, 31.2, 21.9, 23, 14.8]
+      - label: "Minimum escape closure"
+        values: [19.6, 12.3, 40.7, 29, 19.2, 18.3, 18.3, 7.8, 13.7]
   earth_map:
     points:
       - {lat: 27.2874, lon: -83.1603, label: "Amberjack Hole USGS control (unresolved in BlueTopo)"}
@@ -79,6 +83,8 @@ viewer_data:
 reproduce:
   command: "python3 scripts/download_tiles.py && python3 scripts/multiscale_karst_audit.py && python3 scripts/astra_redteam.py"
   files:
+    - path: findings/code/florida-bluetopo-blue-holes-audit-2026/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/florida-bluetopo-blue-holes-audit-2026/pourtales_depressions.csv
       label: Native 16 m relief and escape closure for C1-C9
   repo: "https://github.com/rpinho/ocean/tree/main/blue_holes_2026"

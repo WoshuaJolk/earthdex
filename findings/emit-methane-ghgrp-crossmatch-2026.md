@@ -21,7 +21,7 @@ region: "Contiguous United States"
 location_reason: "Aggregate CONUS plume-to-facility counts only; no individual facility names, operators, or private coordinates are disclosed."
 discoverer: "Ricardo Pinho (@rpinho)"
 discovered_date: "2026-12-15"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -54,20 +54,18 @@ summary_rows:
     value: "None yet"
     dim: "2 blind AI referee rounds (PASS round 2)"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/emit-methane-ghgrp-crossmatch-2026/emit_ghgrp_counts.csv", "x": "period_idx", "y": ["absent_or_zero", "lt_30d_worth"]}
-    mode: "scatter"
-    x_label: "Comparison group (1=2022-23 same-yr, 2=2024-26 vs 2023, 3=total)"
-    y_label: "Matched quantified US plumes within 2 km"
+  comparison:
+    made_from: {"file": "findings/code/emit-methane-ghgrp-crossmatch-2026/comparison.csv", "rows": "row", "value": ["value", "comparison"]}
+    x_label: "Quantified US plumes within 2 km"
+    rows:
+      - "2022–23, compared with the same year"
+      - "2024–26, compared with 2023"
+      - "Total"
     series:
-      - label: "Category A: absent from comparison-year GHGRP"
-        style: points
-        points:
-          [[1, 1], [2, 7], [3, 8]]
-      - label: "Category B: <30 days' worth at plume lower bound"
-        style: points
-        points:
-          [[1, 5], [2, 26], [3, 31]]
+      - label: "Under 30 days’ worth reported"
+        values: [5, 26, 31]
+      - label: "Site absent from the reports"
+        values: [1, 7, 8]
   earth_map:
     footprints:
       - {label: "Contiguous United States EMIT/GHGRP study domain", lat_min: 24.5, lat_max: 49.5, lon_min: -125.0, lon_max: -66.5}
@@ -75,6 +73,8 @@ viewer_data:
 reproduce:
   command: "./fetch_data.sh && PY=python3 ./run_all.sh"
   files:
+    - path: findings/code/emit-methane-ghgrp-crossmatch-2026/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/emit-methane-ghgrp-crossmatch-2026/emit_ghgrp_counts.csv
       label: Aggregate plume match counts by category and period
   repo: "https://github.com/rpinho/emit-methane-ghgrp-crossmatch-2026"

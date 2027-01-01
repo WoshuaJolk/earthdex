@@ -22,7 +22,7 @@ region: "North Atlantic tropical cyclone basin (GOES-16 operational view, 5-45 N
 location_reason: "Basin-wide meteorological audit of public NOAA NHC HURDAT2 tracks, GOES-16 satellite products, and NCEI OISST ocean temperatures over open Atlantic waters."
 discoverer: "Ricardo Pinho (@rpinho)"
 discovered_date: "2026-12-30"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -57,19 +57,32 @@ summary_rows:
     value: "None yet"
     dim: "3-round cross-lab Claude Opus 5.6 + GPT-6.3 Astra double ACCEPT"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/hurricane-ri-multimodality-2026/loso_ablation.csv", "x": "model_idx", "y": ["auroc"]}
-    mode: "scatter"
-    x_label: "Model index (1=B0, 2=GLM, 3=ABI, 4=OISST, 5=3Mod, 6=B0+GLM, 7=B0+ABI, 8=B0+OISST, 9=B0+ABI+OISST, 10=FULL)"
-    y_label: "5-fold Leave-One-Season-Out AUROC"
+  comparison:
+    made_from: {"file": "findings/code/hurricane-ri-multimodality-2026/comparison.csv", "rows": "row", "value": ["value"], "range": ["low", "high"]}
+    x_label: "Forecast skill, AUROC (bars: range in the data file)"
+    line: {"at": 0.5, "label": "Chance"}
+    mark: [1, 6]
+    rows:
+      - "Storm track alone"
+      - "Lightning alone (GLM)"
+      - "Cloud imagery alone (ABI)"
+      - "Sea temperature alone (OISST)"
+      - "All three sensors, no track"
+      - "Track + lightning"
+      - "Track + cloud imagery"
+      - "Track + sea temperature"
+      - "Track + imagery + sea temperature"
+      - "Everything"
     series:
-      - label: "5-Fold LOSO AUROC (L2 Logistic Regression)"
-        style: points
-        points:
-          [[1, 0.7038], [2, 0.4977], [3, 0.6364], [4, 0.5990], [5, 0.7034], [6, 0.7491], [7, 0.7266], [8, 0.6741], [9, 0.6885], [10, 0.7305]]
+      - label: "AUROC"
+        values: [0.7038, 0.4977, 0.6364, 0.599, 0.7034, 0.7491, 0.7266, 0.6741, 0.6885, 0.7305]
+        low: [0.6092, 0.4334, 0.5791, 0.5008, 0.6234, 0.667, 0.6497, 0.5775, 0.5978, 0.6477]
+        high: [0.7813, 0.5635, 0.6952, 0.6935, 0.7792, 0.8179, 0.7967, 0.7549, 0.7722, 0.8047]
 reproduce:
   command: "python3 scripts/05_analyze_multimodality.py && python3 scripts/06_rigor_checks.py"
   files:
+    - path: findings/code/hurricane-ri-multimodality-2026/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/hurricane-ri-multimodality-2026/loso_ablation.csv
       label: 5-fold LOSO AUROC, PR-AUC, Recall@10%FPR, and storm-clustered bootstrap p/q values for all 10 models
   repo: "https://github.com/rpinho/earth/tree/main/catastrophe_multimodality_2026"

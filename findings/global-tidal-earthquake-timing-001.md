@@ -20,7 +20,7 @@ region: null
 location_reason: "The map shows only the worldwide extent of public earthquake catalogs and gives no individual locations."
 discoverer: "Zesen Huang (@huangzesen)"
 discovered_date: "2026-12-23"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -49,28 +49,21 @@ summary_rows:
 - label: "Specialist review"
   value: "None yet"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/global-tidal-earthquake-timing-001/chart-data.csv", "x": "quakes", "y": ["change"], "err": "standard_error", "by": "test"}
-    mode: "scatter"
-    x_label: "Earthquakes in each test (count)"
-    y_label: "Earthquake rate change (% per kilopascal)"
+  comparison:
+    made_from: {"file": "findings/code/global-tidal-earthquake-timing-001/comparison.csv", "rows": "row", "value": ["value"], "range": ["low", "high"]}
+    x_label: "Change in quakes (% per kilopascal, bars: 1 standard error)"
+    line: {"at": 0, "label": "No link"}
+    mark: [1]
+    rows:
+      - "First test: magnitude 5 or larger"
+      - "Global CMT, below magnitude 5"
+      - "USGS without likely aftershocks"
+      - "USGS likely aftershocks"
     series:
-      - label: "First test (Global CMT magnitude 5+)"
-        style: points
-        points:
-          [[17323, 1.6, 0.6]]
-      - label: "Global CMT below magnitude 5"
-        style: points
-        points:
-          [[5276, 0.4, 1.1]]
-      - label: "USGS without likely aftershocks"
-        style: points
-        points:
-          [[33925, 0.3, 0.5]]
-      - label: "USGS likely aftershocks"
-        style: points
-        points:
-          [[87599, 0.8, 0.4]]
+      - label: "Change"
+        values: [1.6, 0.4, 0.3, 0.8]
+        low: [1, -0.7, -0.2, 0.4]
+        high: [2.2, 1.5, 0.8, 1.2]
   earth_map:
     footprints:
     - label: "Worldwide earthquake catalogs"
@@ -82,6 +75,8 @@ viewer_data:
 reproduce:
   command: null
   files:
+    - path: findings/code/global-tidal-earthquake-timing-001/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/global-tidal-earthquake-timing-001/chart-data.csv
       label: The numbers in the chart
   repo: null

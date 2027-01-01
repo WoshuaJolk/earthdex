@@ -21,7 +21,7 @@ region: "Central Apennines, Italy (L'Aquila and INGV IRON network)"
 location_reason: "All coordinates are public INGV seismic catalog bounds and published INGV IRON geophysical monitoring stations."
 discoverer: "Ricardo Pinho (@rpinho)"
 discovered_date: "2026-12-28"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -51,20 +51,22 @@ summary_rows:
     value: "None yet"
     dim: "Cross-lab AI audited (Opus 5.6 + GPT-6.3 Astra + Fable 5.2)"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/laquila-2009-radon-foreshock-forensics-2026/iron_radon_molchan.csv", "x": "station_idx", "y": ["raw_ass", "detrend_ass"]}
-    mode: "scatter"
-    x_label: "INGV IRON station (1=CTTR, 2=CMPL, 3=FRME, 4=MURB, 5=NRCA, 6=SSFR)"
-    y_label: "Molchan Area Skill Score (ASS, M>=4.0 within 100 km)"
+  comparison:
+    made_from: {"file": "findings/code/laquila-2009-radon-foreshock-forensics-2026/comparison.csv", "rows": "row", "value": ["value", "comparison"]}
+    x_label: "Forecast skill score of each radon station"
+    line: {"at": 0, "label": "No skill"}
+    rows:
+      - "CTTR"
+      - "CMPL"
+      - "FRME"
+      - "MURB"
+      - "NRCA"
+      - "SSFR"
     series:
-      - label: "Raw radon ASS"
-        style: points
-        points:
-          [[1, -0.0360], [2, 0.1064], [3, -0.0107], [4, -0.0453], [5, 0.1112], [6, 0.0109]]
-      - label: "Season+meteo detrended ASS"
-        style: points
-        points:
-          [[1, -0.0211], [2, 0.1283], [3, 0.2379], [4, 0.0794], [5, 0.0088], [6, -0.0463]]
+      - label: "Raw radon"
+        values: [-0.036, 0.1064, -0.0107, -0.0453, 0.1112, 0.0109]
+      - label: "Season and weather removed"
+        values: [-0.0211, 0.1283, 0.2379, 0.0794, 0.0088, -0.0463]
   earth_map:
     points:
       - {lat: 42.35, lon: 13.38, label: "L'Aquila 2009 Mw 6.1 (INGV 1895389)"}
@@ -75,6 +77,8 @@ viewer_data:
 reproduce:
   command: "python3 scripts/analyze_iron_radon_molchan.py && python3 scripts/analyze_laquila_2009.py && python3 scripts/analyze_apennines_21yr_ppv.py"
   files:
+    - path: findings/code/laquila-2009-radon-foreshock-forensics-2026/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/laquila-2009-radon-foreshock-forensics-2026/iron_radon_molchan.csv
       label: Station-level Molchan Area Skill Scores for INGV IRON
   repo: "https://github.com/rpinho/earth/tree/main/laquila_2009_radon_forensics_2026"

@@ -20,7 +20,7 @@ region: null
 location_reason: "NSIDC and NOAA publish these observation sites and station locations, including the stations used as city markers."
 discoverer: "Zesen Huang (@huangzesen)"
 discovered_date: "2026-12-23"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -60,32 +60,21 @@ summary_rows:
 - label: "Specialist review"
   value: "None yet"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/stockholm-spring-temperature-gap-001/chart-data.csv", "x": "long_gap", "y": ["short_gap"], "by": "site"}
-    mode: "scatter"
-    x_label: "Gap before 1860 relative to the reference years (°C)"
-    y_label: "Gap in 1822–1859 relative to 1860–1879 (°C)"
+  comparison:
+    made_from: {"file": "findings/code/stockholm-spring-temperature-gap-001/comparison.csv", "rows": "row", "value": ["value", "comparison"]}
+    x_label: "Gap in spring temperature (°C)"
+    line: {"at": 0, "label": "No gap"}
+    rows:
+      - "Torne"
+      - "Aura"
+      - "Kallavesi"
+      - "Kokemäki"
+      - "Näsijärvi"
     series:
-      - label: "Torne"
-        style: points
-        points:
-          [[1.16, -0.04]]
-      - label: "Aura"
-        style: points
-        points:
-          [[0.56, 0.11]]
-      - label: "Kallavesi"
-        style: points
-        points:
-          [[0.54, -0.08]]
-      - label: "Kokemäki"
-        style: points
-        points:
-          [[0.53, 0.17]]
-      - label: "Näsijärvi"
-        style: points
-        points:
-          [[0.47, 0.08]]
+      - label: "1822–1859 compared with 1860–1879"
+        values: [-0.04, 0.11, -0.08, 0.17, 0.08]
+      - label: "Before 1860 compared with the reference years"
+        values: [1.16, 0.56, 0.54, 0.53, 0.47]
   earth_map:
     points:
     - lat: 59.35
@@ -137,6 +126,8 @@ viewer_data:
 reproduce:
   command: null
   files:
+    - path: findings/code/stockholm-spring-temperature-gap-001/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/stockholm-spring-temperature-gap-001/chart-data.csv
       label: The numbers in the chart
   repo: null

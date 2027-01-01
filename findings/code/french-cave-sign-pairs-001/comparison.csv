@@ -1,0 +1,4 @@
+row,value,comparison
+Sign counts only,0.016,0.24
+Sign counts plus region,0.006,0.22
+Sign counts plus region and period,0.33,0.28

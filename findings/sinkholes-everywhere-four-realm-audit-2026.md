@@ -22,7 +22,7 @@ region: "Florida, Kentucky, Puerto Rico shelf, and CONUS airspace"
 location_reason: "All coordinates are public state/national parks, public NOAA BlueTopo seafloor tiles, and FAA ARTCC air-traffic regions; zero private caves, fossils, or archaeological sites are disclosed."
 discoverer: "Ricardo Pinho (@rpinho)"
 discovered_date: "2026-12-28"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -53,20 +53,24 @@ summary_rows:
     value: "None yet"
     dim: "3-model court (Opus 5.6 + GPT-6.3 Astra + Fable 5.2 ACCEPT_WITH_CAVEATS)"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/sinkholes-everywhere-four-realm-audit-2026/artcc_turbulence_rates.csv", "x": "rank", "y": ["sev_per_1k_pireps", "sev_per_1k_turb"]}
-    mode: "scatter"
-    x_label: "US ARTCC rank by rate (1=ZLA, 2=ZDC, 3=ZAB, 4=ZNY, 5=ZLC, 6=ZOA, 7=ZDV, 8=ZFW)"
-    y_label: "Severe/Extreme turbulence per 1,000 PIREPs"
+  comparison:
+    made_from: {"file": "findings/code/sinkholes-everywhere-four-realm-audit-2026/comparison.csv", "rows": "row", "value": ["value", "comparison"]}
+    x_label: "Severe or extreme turbulence per 1,000 reports"
+    mark: [1, 7]
+    rows:
+      - "ZLA (Los Angeles)"
+      - "ZDC"
+      - "ZAB"
+      - "ZNY"
+      - "ZLC"
+      - "ZOA"
+      - "ZDV (Denver)"
+      - "ZFW"
     series:
-      - label: "SEV/EXTRM per 1,000 total PIREPs"
-        style: points
-        points:
-          [[1, 17.38], [2, 11.82], [3, 11.69], [4, 10.74], [5, 10.54], [6, 8.64], [7, 7.85], [8, 7.33]]
-      - label: "SEV/EXTRM per 1,000 turbulence PIREPs"
-        style: points
-        points:
-          [[1, 49.99], [2, 26.84], [3, 16.73], [4, 26.80], [5, 18.26], [6, 30.89], [7, 9.74], [8, 14.47]]
+      - label: "Of all pilot reports"
+        values: [17.38, 11.82, 11.69, 10.74, 10.54, 8.64, 7.85, 7.33]
+      - label: "Of turbulence reports"
+        values: [49.99, 26.84, 16.73, 26.8, 18.26, 30.89, 9.74, 14.47]
   earth_map:
     points:
       - {lat: 29.71, lon: -82.39, label: "Devil's Millhopper, FL (33.78 m 1m LiDAR)"}
@@ -77,6 +81,8 @@ viewer_data:
 reproduce:
   command: "python3 scripts/analyze_land_wave2.py && python3 scripts/analyze_ocean_wave2.py && python3 scripts/analyze_air_wave2.py && python3 scripts/analyze_space_wave2.py"
   files:
+    - path: findings/code/sinkholes-everywhere-four-realm-audit-2026/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/sinkholes-everywhere-four-realm-audit-2026/artcc_turbulence_rates.csv
       label: Normalized US ARTCC severe turbulence rates (2024-2026)
   repo: "https://github.com/rpinho/earth/tree/main/sinkholes_everywhere_2026"

@@ -19,7 +19,7 @@ region: null
 location_reason: "The worldwide footprint reveals no individual sightings, habitats or search sites."
 discoverer: "Zesen Huang (@huangzesen)"
 discovered_date: "2026-12-23"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -48,32 +48,20 @@ summary_rows:
 - label: "Specialist review"
   value: "None yet"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/bird-mammal-record-gaps-001/chart-data.csv", "x": "apparent", "y": ["all_records", "samples"], "line": ["gap", "target", "chance"]}
-    mode: "scatter"
-    x_label: "Species listed as extinct with later records (out of 73)"
-    y_label: "Score for ranking rediscovered species above those listed as extinct"
+  comparison:
+    made_from: {"file": "findings/code/bird-mammal-record-gaps-001/comparison.csv", "rows": "row", "value": ["value", "comparison"]}
+    x_label: "Score for picking out rediscovered species"
+    line: {"at": 0.5, "label": "Chance"}
+    mark: [1]
+    rows:
+      - "Forecast, any qualifying record"
+      - "Forecast, preserved specimens only"
+      - "Time missing alone"
     series:
-      - label: "Any qualifying record"
-        style: points
-        points:
-          [[13, 0.572]]
-      - label: "Preserved specimens or material samples only"
-        style: points
-        points:
-          [[5, 0.666]]
-      - label: "Time missing alone"
-        style: line
-        points:
-          [[5, 0.748], [13, 0.748]]
-      - label: "Preset target"
-        style: line
-        points:
-          [[5, 0.7], [13, 0.7]]
-      - label: "Chance"
-        style: line
-        points:
-          [[5, 0.5], [13, 0.5]]
+      - label: "Score"
+        values: [0.572, 0.666, 0.748]
+      - label: "Target"
+        values: [0.7, 0.7, 0.7]
   earth_map:
     footprints:
     - label: "Worldwide GBIF records"
@@ -85,6 +73,8 @@ viewer_data:
 reproduce:
   command: null
   files:
+    - path: findings/code/bird-mammal-record-gaps-001/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/bird-mammal-record-gaps-001/chart-data.csv
       label: The numbers in the chart
   repo: null

@@ -20,7 +20,7 @@ region: null
 location_reason: "The map uses public places from the 2020 US Census gazetteer and identifies no individual homes or people."
 discoverer: "Zesen Huang (@huangzesen)"
 discovered_date: "2026-12-23"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -50,20 +50,19 @@ summary_rows:
 - label: "Specialist review"
   value: "None yet"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/unlisted-us-shocks-001/chart-data.csv", "x": "lower", "y": ["listed", "shifted"]}
-    mode: "scatter"
-    x_label: "Magnitude group (lower limit)"
-    y_label: "Listed earthquakes with a newspaper match (%)"
+  comparison:
+    made_from: {"file": "findings/code/unlisted-us-shocks-001/comparison.csv", "rows": "row", "value": ["value", "comparison"]}
+    x_label: "Listed earthquakes with a newspaper match (%)"
+    unit: "%"
+    rows:
+      - "Magnitude 2 to below 3"
+      - "Magnitude 3 to below 4"
+      - "Magnitude 4 and above"
     series:
-      - label: "Catalogue dates"
-        style: points
-        points:
-          [[2, 52], [3, 61], [4, 82]]
-      - label: "Shifted dates (chance)"
-        style: points
-        points:
-          [[2, 23], [3, 22], [4, 14]]
+      - label: "On the real dates"
+        values: [52, 61, 82]
+      - label: "On shifted dates (chance)"
+        values: [23, 22, 14]
   earth_map:
     points:
     - lat: 36.05
@@ -118,6 +117,8 @@ viewer_data:
 reproduce:
   command: null
   files:
+    - path: findings/code/unlisted-us-shocks-001/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/unlisted-us-shocks-001/chart-data.csv
       label: The numbers in the chart
   repo: null
