@@ -21,7 +21,7 @@ region: null
 location_reason: "This comparison of published measurements shows only a worldwide footprint and gives no fossil site names, coordinates or directions."
 discoverer: "Zesen Huang (@huangzesen)"
 discovered_date: "2026-12-23"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -45,20 +45,17 @@ summary_rows:
 - label: "Specialist review"
   value: "None yet"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/fast-dinosaur-trackway-clustering-001/chart-data.csv", "x": "trails", "y": ["share"], "by": "group"}
-    mode: "scatter"
-    x_label: "Trails in group (count)"
-    y_label: "Share from the Australian quarry (%)"
+  comparison:
+    made_from: {"file": "findings/code/fast-dinosaur-trackway-clustering-001/comparison.csv", "rows": "row", "value": ["value"]}
+    x_label: "Trails from the Australian quarry (%)"
+    unit: "%"
+    mark: [2]
+    rows:
+      - "All 3,134 trails"
+      - "189 trails rated fast"
     series:
-      - label: "All trails"
-        style: points
-        points:
-          [[3134, 3]]
-      - label: "Trails rated fast"
-        style: points
-        points:
-          [[189, 34]]
+      - label: "Share"
+        values: [3, 34]
   earth_map:
     footprints:
     - label: "Worldwide dinosaur trackway compilation"
@@ -70,6 +67,8 @@ viewer_data:
 reproduce:
   command: null
   files:
+    - path: findings/code/fast-dinosaur-trackway-clustering-001/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/fast-dinosaur-trackway-clustering-001/chart-data.csv
       label: The numbers in the chart
   repo: null

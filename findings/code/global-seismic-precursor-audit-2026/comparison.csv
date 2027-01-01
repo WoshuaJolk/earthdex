@@ -1,0 +1,6 @@
+row,value,low,high
+"Foreshock rate, within 150 km (48 quakes)",0.5972,0.5064,0.6914
+"Foreshock rate, 70 km deep or less (39)",0.607,0.508,0.7076
+"Foreshock rate, 300 km or more inland (26)",0.5899,0.4508,0.726
+"Migration, within 150 km (33)",0.5863,0.4682,0.7
+b-value drop (11),0.4091,0.2107,0.6157

@@ -1,0 +1,4 @@
+row,value,comparison
+"Forecast, any qualifying record",0.572,0.7
+"Forecast, preserved specimens only",0.666,0.7
+Time missing alone,0.748,0.7

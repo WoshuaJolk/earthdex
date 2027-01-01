@@ -20,7 +20,7 @@ region: "Seven USGS ComCat tectonic regions (California/Nevada, Alaska, Japan, C
 location_reason: "Only broad public tectonic study regions from the USGS ComCat earthquake catalog are mapped."
 discoverer: "Ricardo Pinho (@rpinho)"
 discovered_date: "2026-12-28"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -52,32 +52,22 @@ summary_rows:
     value: "None yet"
     dim: "Cross-lab AI audited (Opus 5.6 + GPT-6.3 Astra)"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/global-seismic-precursor-audit-2026/seismic_auroc.csv", "x": "mainshocks", "y": ["auroc"], "err": "ci95_half_width", "by": "test"}
-    mode: "scatter"
-    x_label: "Matched mainshocks in test (count)"
-    y_label: "Discrimination (AUROC, +/- 95% CI half-width)"
+  comparison:
+    made_from: {"file": "findings/code/global-seismic-precursor-audit-2026/comparison.csv", "rows": "row", "value": ["value"], "range": ["low", "high"]}
+    x_label: "How well each test tells quakes from controls (AUROC, bars: 95% range)"
+    line: {"at": 0.5, "label": "Chance"}
+    mark: [1]
+    rows:
+      - "Foreshock rate, within 150 km (48 quakes)"
+      - "Foreshock rate, 70 km deep or less (39)"
+      - "Foreshock rate, 300 km or more inland (26)"
+      - "Migration, within 150 km (33)"
+      - "b-value drop (11)"
     series:
-      - label: "Foreshock rate ratio (primary, R=150 km)"
-        style: points
-        points:
-          [[48, 0.5972, 0.0925]]
-      - label: "Foreshock rate ratio (shallow <=70 km)"
-        style: points
-        points:
-          [[39, 0.607, 0.0998]]
-      - label: "Foreshock rate ratio (interior >=300 km)"
-        style: points
-        points:
-          [[26, 0.5899, 0.1376]]
-      - label: "Epicentral migration (primary, R=150 km)"
-        style: points
-        points:
-          [[33, 0.5863, 0.1159]]
-      - label: "Gutenberg-Richter b-value drop (primary, N>=10)"
-        style: points
-        points:
-          [[11, 0.4091, 0.2025]]
+      - label: "AUROC"
+        values: [0.5972, 0.607, 0.5899, 0.5863, 0.4091]
+        low: [0.5064, 0.508, 0.4508, 0.4682, 0.2107]
+        high: [0.6914, 0.7076, 0.726, 0.7, 0.6157]
   earth_map:
     footprints:
       - {label: "California / Nevada", lat_min: 32.0, lat_max: 42.5, lon_min: -125.5, lon_max: -114.0}
@@ -91,6 +81,8 @@ viewer_data:
 reproduce:
   command: null
   files:
+    - path: findings/code/global-seismic-precursor-audit-2026/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/global-seismic-precursor-audit-2026/seismic_auroc.csv
       label: The numbers in the chart
   repo: "https://github.com/rpinho/earth/tree/main/seismic_precursor_audit_2026"

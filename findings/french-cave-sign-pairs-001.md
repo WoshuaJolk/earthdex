@@ -20,7 +20,7 @@ region: null
 location_reason: "The map gives only the country and the entry omits all site names, identifiers and coordinates."
 discoverer: "Zesen Huang (@huangzesen)"
 discovered_date: "2026-12-23"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -46,30 +46,29 @@ summary_rows:
 - label: "Specialist review"
   value: "None yet"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/french-cave-sign-pairs-001/chart-data.csv", "x": "pair_p", "y": ["overall_p"], "by": "model"}
-    mode: "scatter"
-    x_label: "Most unusual pair (adjusted p)"
-    y_label: "Overall pattern (p)"
+  comparison:
+    made_from: {"file": "findings/code/french-cave-sign-pairs-001/comparison.csv", "rows": "row", "value": ["value", "comparison"], "log": true}
+    x_label: "P-value (log scale)"
+    mark: [3]
+    log: true
+    caption: "Lower means harder to explain by chance."
+    rows:
+      - "Sign counts only"
+      - "Sign counts plus region"
+      - "Sign counts plus region and period"
     series:
-      - label: "Sign counts only"
-        style: points
-        points:
-          [[0.24, 0.016]]
-      - label: "Sign counts plus region"
-        style: points
-        points:
-          [[0.22, 0.006]]
-      - label: "Sign counts plus region and period"
-        style: points
-        points:
-          [[0.28, 0.33]]
+      - label: "Overall pattern"
+        values: [0.016, 0.006, 0.33]
+      - label: "Most unusual pair"
+        values: [0.24, 0.22, 0.28]
   earth_map:
     caption: "Only the country is shown. The study covered French caves and rock shelters."
     country: "France"
 reproduce:
   command: null
   files:
+    - path: findings/code/french-cave-sign-pairs-001/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/french-cave-sign-pairs-001/chart-data.csv
       label: The numbers in the chart
   repo: null

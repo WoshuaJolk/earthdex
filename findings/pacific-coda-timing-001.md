@@ -43,18 +43,18 @@ summary_rows:
   value: 13,520
 - label: Pairs with double gaps in S7
   value: 2,559 (15.92%)
-viewer: data-plot
+viewer: comparison
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/pacific-coda-timing-001/counts.csv", "x": "factor", "y": ["records"]}
-    mode: "scatter"
-    x_label: "S7 gap divided by Pacific gap"
-    y_label: "Comparable pairs"
+  comparison:
+    made_from: {"file": "findings/code/pacific-coda-timing-001/comparison.csv", "rows": "row", "value": ["value"]}
+    x_label: "Comparable pairs of records"
+    mark: [2]
+    rows:
+      - "Same gaps in both tables"
+      - "Double the gaps in table S7"
     series:
-      - label: "Comparable pairs"
-        style: points
-        points:
-          [[1, 13520], [2, 2559]]
+      - label: "Pairs"
+        values: [13520, 2559]
   earth_map:
     footprints:
     - label: Tropical eastern Pacific, regional context
@@ -67,6 +67,8 @@ viewer_data:
 reproduce:
   command: python3 findings/code/pacific-coda-timing-001/compare.py pacific_coda_data.csv 41598_2019_48909_MOESM3_ESM.xlsx
   files:
+  - path: findings/code/pacific-coda-timing-001/comparison.csv
+    label: The numbers in the chart
   - path: findings/code/pacific-coda-timing-001/compare.py
     label: Verify the two source files and compare every usable gap
   - path: findings/code/pacific-coda-timing-001/counts.csv

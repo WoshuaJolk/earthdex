@@ -1,0 +1,11 @@
+row,value,low,high
+Storm track alone,0.7038,0.6092,0.7813
+Lightning alone (GLM),0.4977,0.4334,0.5635
+Cloud imagery alone (ABI),0.6364,0.5791,0.6952
+Sea temperature alone (OISST),0.599,0.5008,0.6935
+"All three sensors, no track",0.7034,0.6234,0.7792
+Track + lightning,0.7491,0.667,0.8179
+Track + cloud imagery,0.7266,0.6497,0.7967
+Track + sea temperature,0.6741,0.5775,0.7549
+Track + imagery + sea temperature,0.6885,0.5978,0.7722
+Everything,0.7305,0.6477,0.8047

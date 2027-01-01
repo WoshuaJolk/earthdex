@@ -22,7 +22,7 @@ region: null
 location_reason: "The map shows only a broad study region and gives no positions for individual sites, stones or stretches of road."
 discoverer: "Zesen Huang (@huangzesen)"
 discovered_date: "2026-12-23"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -50,32 +50,19 @@ summary_rows:
 - label: "Specialist review"
   value: "None yet"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/roman-road-detours-001/chart-data.csv", "x": "pairs", "y": ["hidden", "maps", "stones", "looser"], "line": ["chance"]}
-    mode: "scatter"
-    x_label: "Pairs with a hidden road or a clue (count)"
-    y_label: "Ranking score (AUC)"
+  comparison:
+    made_from: {"file": "findings/code/roman-road-detours-001/comparison.csv", "rows": "row", "value": ["value"]}
+    x_label: "Ranking score (AUC)"
+    line: {"at": 0.5, "label": "Guessing"}
+    mark: [1]
+    rows:
+      - "Hidden roads (4,864 pairs)"
+      - "Older maps (11)"
+      - "Milestones (26)"
+      - "Looser map rule, chosen later (425)"
     series:
-      - label: "Hidden roads"
-        style: points
-        points:
-          [[4864, 0.87]]
-      - label: "Older maps"
-        style: points
-        points:
-          [[11, 0.61]]
-      - label: "Milestones"
-        style: points
-        points:
-          [[26, 0.51]]
-      - label: "Looser map rule chosen later, similar distances"
-        style: points
-        points:
-          [[425, 0.52]]
-      - label: "Guessing"
-        style: line
-        points:
-          [[11, 0.5], [4864, 0.5]]
+      - label: "Score"
+        values: [0.87, 0.61, 0.51, 0.52]
   earth_map:
     footprints:
     - label: "Roman road study area in Europe, North Africa and western Asia"
@@ -87,6 +74,8 @@ viewer_data:
 reproduce:
   command: null
   files:
+    - path: findings/code/roman-road-detours-001/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/roman-road-detours-001/chart-data.csv
       label: The numbers in the chart
   repo: null

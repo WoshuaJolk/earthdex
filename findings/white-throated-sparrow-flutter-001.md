@@ -20,7 +20,7 @@ region: null
 location_reason: "The map shows only a broad region and gives no individual recording locations, nest sites or personal details."
 discoverer: "Zesen Huang (@huangzesen)"
 discovered_date: "2026-12-23"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -45,16 +45,17 @@ summary_rows:
 - label: "Specialist review"
   value: "None yet"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/white-throated-sparrow-flutter-001/chart-data.csv", "x": "end_year", "y": ["flutter_pct"]}
-    mode: "scatter"
-    x_label: "Last year of each recording period"
-    y_label: "Three-note songs with a flutter on iNaturalist (%)"
+  comparison:
+    made_from: {"file": "findings/code/white-throated-sparrow-flutter-001/comparison.csv", "rows": "row", "value": ["value"]}
+    x_label: "Three-note songs with a flutter on iNaturalist (%)"
+    unit: "%"
+    rows:
+      - "Through 2021 (8 of 27 songs)"
+      - "2022–23 (21 of 29)"
+      - "2024–26 (53 of 64)"
     series:
-      - label: "Three-note songs with a flutter on iNaturalist (%)"
-        style: points
-        points:
-          [[2021, 29.6], [2023, 72.4], [2026, 82.8]]
+      - label: "Share"
+        values: [29.6, 72.4, 82.8]
   earth_map:
     footprints:
     - label: "Eastern Canada and the eastern United States"
@@ -66,6 +67,8 @@ viewer_data:
 reproduce:
   command: null
   files:
+    - path: findings/code/white-throated-sparrow-flutter-001/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/white-throated-sparrow-flutter-001/chart-data.csv
       label: The numbers in the chart
   repo: null

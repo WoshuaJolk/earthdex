@@ -21,7 +21,7 @@ region: null
 location_reason: "The map shows broad regions and gives no locations for individual cicadas or observers."
 discoverer: "Zesen Huang (@huangzesen)"
 discovered_date: "2026-12-23"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -49,16 +49,22 @@ summary_rows:
 - label: "Specialist review"
   value: "None yet"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/four-year-early-cicadas-001/chart-data.csv", "x": "years_early", "y": ["rate"]}
-    mode: "scatter"
-    x_label: "Years before scheduled emergence"
-    y_label: "Cicada sightings per 1,000 insect records"
+  comparison:
+    made_from: {"file": "findings/code/four-year-early-cicadas-001/comparison.csv", "rows": "row", "value": ["value"]}
+    x_label: "Periodical cicada sightings per 1,000 insect records"
+    mark: [4]
+    rows:
+      - "1 year early"
+      - "2 years early"
+      - "3 years early"
+      - "4 years early"
+      - "5 years early"
+      - "6 years early"
+      - "7 years early"
+      - "8 years early"
     series:
-      - label: "Periodical cicada sightings"
-        style: points
-        points:
-          [[1, 1.4], [2, 0.44], [3, 0.6], [4, 5.8], [5, 0.08], [6, 0.69], [7, 0.01], [8, 0.14]]
+      - label: "Sightings"
+        values: [1.4, 0.44, 0.6, 5.8, 0.08, 0.69, 0.01, 0.14]
   earth_map:
     footprints:
     - label: "US counties in the warmth test"
@@ -75,6 +81,8 @@ viewer_data:
 reproduce:
   command: null
   files:
+    - path: findings/code/four-year-early-cicadas-001/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/four-year-early-cicadas-001/chart-data.csv
       label: The numbers in the chart
   repo: null

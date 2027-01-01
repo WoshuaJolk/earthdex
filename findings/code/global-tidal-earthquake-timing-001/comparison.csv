@@ -1,0 +1,5 @@
+row,value,low,high
+First test: magnitude 5 or larger,1.6,1.0,2.2
+"Global CMT, below magnitude 5",0.4,-0.7,1.5
+USGS without likely aftershocks,0.3,-0.2,0.8
+USGS likely aftershocks,0.8,0.4,1.2

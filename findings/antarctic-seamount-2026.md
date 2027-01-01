@@ -20,7 +20,7 @@ region: "Amundsen Sea / Marie Byrd Seamounts margin, off West Antarctica"
 location_reason: "Public deep-sea bathymetric seamount (>2,500 m depth) in international waters, already present in public GEBCO and GMRT multibeam grids."
 discoverer: "Ricardo Pinho (@rpinho)"
 discovered_date: "2026-12-12"
-viewer: data-plot
+viewer: comparison
 images:
   cutout: null
   figure: null
@@ -53,20 +53,22 @@ summary_rows:
     value: "None yet"
     dim: "6 rounds independent AI referee review"
 viewer_data:
-  plot:
-    made_from: {"file": "findings/code/antarctic-seamount-2026/seamount_relief.csv", "x": "rank", "y": ["gebco_closed_m", "tid11_closed_m"]}
-    mode: "scatter"
-    x_label: "Uncataloged candidate rank (1=#2 robust, 2-6=plausible)"
-    y_label: "Closed-contour relief within 15 km (m)"
+  comparison:
+    made_from: {"file": "findings/code/antarctic-seamount-2026/comparison.csv", "rows": "row", "value": ["value", "comparison"]}
+    x_label: "Closed-contour relief within 15 km (m)"
+    mark: [1]
+    rows:
+      - "Seamount #2 (robust)"
+      - "Seamount #14 (plausible)"
+      - "Seamount #22 (plausible)"
+      - "Seamount #5 (plausible)"
+      - "Seamount #10 (plausible)"
+      - "Seamount #11 (plausible)"
     series:
-      - label: "All GEBCO 2026 cells (m)"
-        style: points
-        points:
-          [[1, 1139], [2, 1142], [3, 1022], [4, 1158], [5, 1132], [6, 1007]]
-      - label: "GEBCO TID=11 multibeam cells (m)"
-        style: points
-        points:
-          [[1, 1086], [2, 948], [3, 1022], [4, 1145], [5, 1120], [6, 376]]
+      - label: "All GEBCO 2026 cells"
+        values: [1139, 1142, 1022, 1158, 1132, 1007]
+      - label: "Multibeam cells only (TID 11)"
+        values: [1086, 948, 1022, 1145, 1120, 376]
   earth_map:
     points:
       - {lat: -71.227, lon: -130.285, label: "#2 Robust: DS26-SMT-71.2S-130.3W (1,180 m GMRT)"}
@@ -79,6 +81,8 @@ viewer_data:
 reproduce:
   command: "python verify_release.py"
   files:
+    - path: findings/code/antarctic-seamount-2026/comparison.csv
+      label: The numbers in the chart
     - path: findings/code/antarctic-seamount-2026/seamount_relief.csv
       label: Closed-contour relief for robust and plausible candidates
   repo: "https://github.com/rpinho/antarctic-seamount-2026"
