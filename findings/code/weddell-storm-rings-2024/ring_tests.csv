@@ -1,0 +1,15 @@
+way_of_scoring,map,program,chosen,result,favours_the_storm
+"distance score, half-day maps",91 GHz V-H,early_tests.py,"before looking, though the rule named H and V separately","0.14 to 0.22 before, 0.09 to 0.25 after",no
+"distance score, half-day maps",91 GHz H,early_tests.py,before looking,"0.15 to 0.27 before, 0.07 to 0.33 after",no
+"distance score, half-day maps",37 GHz V-H,early_tests.py,after looking,"0.16 to 0.32 before, 0.17 to 0.47 after",no
+"distance score, half-day maps",37 GHz H,early_tests.py,after looking,"0.15 to 0.24 before, 0.13 to 0.47 after",no
+loose arc,91 GHz V-H,early_tests.py,before looking,"120 to 210 degrees before, 195 to 360 after: passes almost anything",no
+loose arc,91 GHz H,early_tests.py,before looking,"195 to 330 before, 210 to 360 after",no
+loose arc,37 GHz V-H,early_tests.py,after looking,"210 to 345 before, 255 to 345 after",no
+loose arc,37 GHz H,early_tests.py,after looking,"300 to 360 before, 300 to 345 after",no
+"distance score, what two days changed",91 GHz V-H,other_ice.py,after looking,"0.239; 10 of 91 other days at the same place score as high, and 4 % of 4381 windows elsewhere",no
+"distance score, what two days changed",91 GHz H,other_ice.py,after looking,"0.198; 18 of 91, and 17 % elsewhere",no
+"distance score, what two days changed",37 GHz V-H,other_ice.py,after looking,"0.445; 0 of 91, and none elsewhere",yes
+"distance score, what two days changed",37 GHz H,other_ice.py,after looking,"0.377; 1 of 91, and 0.3 % elsewhere",yes
+strict circle,89 GHz V-H (AMSR2),early_tests.py,after looking,"195, 135, 120, 120 and 120 degrees on 24 to 28 July; 42 ordinary days, most 105",yes
+ring followed by direction,89 GHz V-H (AMSR2),ring_size.py,after looking,"270 to 300 degrees on 24 to 28 July; 29 ordinary days, typically 75, most 210",yes

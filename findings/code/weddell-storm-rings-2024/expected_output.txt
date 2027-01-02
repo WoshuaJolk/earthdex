@@ -1,0 +1,37 @@
+STORM PATH (ERA5)
+  2024-07-22T12:00  60.7 S 12.8 W  957 hPa
+  2024-07-23T00:00  62.7 S 14.0 W  947 hPa
+  2024-07-23T12:00  64.0 S 14.0 W  947 hPa
+  2024-07-24T00:00  65.5 S 17.0 W  955 hPa
+  2024-07-24T12:00  65.6 S 19.4 W  962 hPa
+  2024-07-25T00:00  65.9 S 18.8 W  964 hPa
+  2024-07-25T12:00  67.8 S 21.6 W  965 hPa
+  2024-07-26T00:00  69.5 S 20.8 W  965 hPa
+RING SIZE (AMSR2 89 GHz, V minus H)
+  2024-07-24: seen in 270 of 360 degrees, 661 km across, middle 63.8 S 15.1 W
+  2024-07-25: seen in 300 of 360 degrees, 711 km across, middle 64.5 S 13.1 W
+  2024-07-26: seen in 285 of 360 degrees, 861 km across, middle 64.4 S 15.9 W
+  2024-07-27: seen in 300 of 360 degrees, 856 km across, middle 64.3 S 15.8 W
+  2024-07-28: seen in 270 of 360 degrees, 830 km across, middle 64.4 S 16.2 W
+  dark patch near the middle, 2024-07-21: not there
+  dark patch near the middle, 2024-07-24: 103 km wide, 28 km from the lowest pressure at midday on 23 July
+  dark patch near the middle, 2024-07-26: 87 km wide, 49 km from the lowest pressure at midday on 23 July
+  same search on 29 ordinary days, June to September 2024: middle value 75 degrees, most 210
+MATCH WITH THE EVENING OF 24 JULY (1 = the same, near 0 = nothing alike), V minus H, F18 satellite
+  37 GHz: 20-21 July 0.19 to 0.26; 25-26 July 0.80 to 0.87; 27-28 July 0.61 to 0.79; 30 July 0.48 to 0.49
+  91 GHz: 20-21 July 0.20 to 0.30; 25-26 July 0.51 to 0.61; 27-28 July 0.35 to 0.50; 30 July 0.28 to 0.31
+DRIFT 24 to 28 July: pattern 11 km a day east, +5 north
+  ice-drift map (OSI SAF): 7 km a day east, -2 north
+BROAD RING MINUS THE ICE BESIDE IT, in kelvin (65781 km2, chosen on 24-25 July)
+  20-21 July: 19 V -0, 19 H -1, 37 V -0, 37 H -1, 91 V -0, 91 H -1
+  25-26 July: 19 V -1, 19 H -13, 37 V -2, 37 H -13, 91 V -2, 91 H -3
+  28 July: 19 V -1, 19 H -7, 37 V -1, 37 H -6, 91 V +1, 91 H +1
+  30 July: 19 V -1, 19 H -5, 37 V -0, 37 H -4, 91 V +3, 91 H +1
+WEATHER ON THE RING, 20 to 26 July (ERA5, 30 places): warmest -1.9 C, most rain in a day 0.1 mm, new snow 7 cm, strongest wind 16 m/s
+  average wind on 25 and 26 July 8 m/s, which would carry a cloud about 734 km a day
+OTHER SCORES, same place, half-day maps: 20-22 July, then 25-28 July
+  91 GHz V-H: distance score 0.14 to 0.22, then 0.09 to 0.25; loose arc 120 to 210 degrees, then 195 to 360
+  91 GHz H: distance score 0.15 to 0.27, then 0.07 to 0.33; loose arc 195 to 330 degrees, then 210 to 360
+  37 GHz V-H: distance score 0.16 to 0.32, then 0.17 to 0.47; loose arc 210 to 345 degrees, then 255 to 345
+  37 GHz H: distance score 0.15 to 0.24, then 0.13 to 0.47; loose arc 300 to 360 degrees, then 300 to 345
+  strict circle on AMSR2: 24 to 28 July 195, 135, 120, 120, 120 degrees; 42 ordinary days, most 105
