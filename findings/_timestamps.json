@@ -180,6 +180,10 @@
       "at": "2026-12-26T21:59:59Z",
       "sha": "9eeb5e9"
     },
+    "new-year-lake": {
+      "at": "2027-01-02T15:53:34Z",
+      "sha": "e4d654e"
+    },
     "nh-treering-evolv2k-orphan-shocks": {
       "at": "2026-12-30T00:35:16Z",
       "sha": "80c3dd6"
@@ -330,6 +334,7 @@
     "76": "/karakul-ice-ring",
     "77": "/karakul-ice-ring",
     "78": "/bolide-seafloor-cross-correlator-2027",
-    "79": "/weddell-storm-rings-2024"
+    "79": "/weddell-storm-rings-2024",
+    "80": "/new-year-lake"
   }
 }
