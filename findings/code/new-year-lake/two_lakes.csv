@@ -1,0 +1,16 @@
+lake,time_utc,level_m,how
+Lake Tuborg,2021-12-02 02:43,-0.3,laser
+Lake Tuborg,2021-12-12 12:35,-0.1,laser
+Lake Tuborg,2021-12-16 12:27,-0.1,laser
+Lake Tuborg,2021-12-31 01:19,2.2,laser
+Lake Tuborg,2022-01-04 01:10,8.0,laser
+Lake Tuborg,2022-01-10 11:11,0.4,laser
+Lake Tuborg,2022-01-28 23:55,-0.2,laser
+Lake Tuborg,2022-02-01 23:47,-0.1,laser
+upper,2021-12-08 12:43,313.2,laser
+upper,2021-12-27 01:27,311.4,laser
+upper,2021-12-31 12:57,295.2,radar
+upper,2022-01-02 12:41,242.2,radar
+upper,2022-01-02 20:51,234.2,radar
+upper,2022-01-06 11:19,146.4,laser
+upper,2022-01-25 00:03,148.8,laser
