@@ -1,0 +1,92 @@
+LASER, THE LAKE ABOVE: metres above sea level
+  2019-09-13 03:45 UTC   314.36 m  (92 points in 5 beams)
+  2020-09-10 10:24 UTC   313.56 m  (95 points in 4 beams)
+  2021-06-09 21:23 UTC   313.87 m  (130 points in 6 beams)
+  2021-09-27 05:47 UTC   313.11 m  (37 points in 2 beams)
+  2021-10-07 15:39 UTC   313.09 m  (82 points in 2 beams)
+  2021-11-09 14:07 UTC   313.24 m  (58 points in 2 beams)
+  2021-12-08 12:43 UTC   313.20 m  (130 points in 6 beams)
+  2021-12-27 01:27 UTC   311.44 m  (36 points in 2 beams)
+  2022-01-06 11:19 UTC   146.45 m  (43 points in 2 beams)
+  2022-01-25 00:03 UTC   148.85 m  (17 points in 2 beams)
+  2022-02-08 09:47 UTC   149.15 m  (11 points in 2 beams)
+  2022-02-26 22:31 UTC   149.76 m  (11 points in 2 beams)
+  2022-03-09 08:23 UTC   150.57 m  (15 points in 4 beams)
+  2023-09-05 06:21 UTC   237.41 m  (90 points in 6 beams)
+  2024-09-02 13:00 UTC   258.47 m  (68 points in 5 beams)
+  2026-03-01 10:57 UTC   270.01 m  (69 points in 4 beams)
+  2026-08-30 02:17 UTC   282.23 m  (90 points in 6 beams)
+LASER, LAKE TUBORG BELOW: metres above sea level
+  2021-12-02 02:43 UTC    -0.27 m  (235 points in 6 beams)
+  2021-12-12 12:35 UTC    -0.14 m  (78 points in 4 beams)
+  2021-12-16 12:27 UTC    -0.11 m  (181 points in 6 beams)
+  2021-12-31 01:19 UTC     2.22 m  (129 points in 5 beams)
+  2022-01-04 01:10 UTC     8.03 m  (171 points in 4 beams)
+  2022-01-10 11:11 UTC     0.40 m  (33 points in 2 beams)
+  2022-01-28 23:55 UTC    -0.16 m  (53 points in 2 beams)
+  2022-02-01 23:47 UTC    -0.05 m  (294 points in 6 beams)
+LASER, SEA ICE IN THE FJORD, for comparison: metres above sea level
+  2021-12-06 02:34 UTC     0.01 m  (185 points in 4 beams)
+  2021-12-20 12:18 UTC    -0.37 m  (160 points in 4 beams)
+  2022-01-04 01:10 UTC    -0.15 m  (25 points in 2 beams)
+  2022-02-05 23:38 UTC    -0.24 m  (176 points in 4 beams)
+  Lake Tuborg against its average in December: +2.4 m on 2021-12-31, +8.2 m on 2022-01-04, +0.6 m on 2022-01-10
+  Lake above against 8 December: -1.8 m on 2021-12-27, -166.8 m on 2022-01-06
+RADAR: how far the lake ice had sunk (54 squares tried on each pass)
+  2021-12-07 12:57 UTC, track 56: -1 m (-2 to -0), 54 squares matched, land steady to 2 m
+  2021-12-09 12:41 UTC, track 85: -1 m (-3 to -0), 54 squares matched, land steady to 3 m
+  2021-12-09 20:51 UTC, track 90: -0 m (-1 to 1), 54 squares matched, land steady to 6 m
+  2021-12-11 12:25 UTC, track 114: -1 m (-2 to 1), 54 squares matched, land steady to 2 m
+  2021-12-31 12:57 UTC, track 56: 18 m (17 to 19), 54 squares matched, land steady to 3 m
+  2022-01-02 12:41 UTC, track 85: 71 m (62 to 81), 36 squares matched, land steady to 2 m
+  2022-01-02 20:51 UTC, track 90: 79 m (72 to 83), 38 squares matched, land steady to 3 m
+  2022-01-04 12:25 UTC, track 114: too changed to match, 6 squares matched, land steady to 2 m
+  2022-01-12 12:57 UTC, track 56: too changed to match, 5 squares matched, land steady to 3 m
+  2022-01-14 12:41 UTC, track 85: too changed to match, 5 squares matched, land steady to 2 m
+  2022-01-14 20:51 UTC, track 90: too changed to match, 7 squares matched, land steady to 2 m
+  2022-01-16 12:25 UTC, track 114: too changed to match, 8 squares matched, land steady to 1 m
+  4 January 12:25 against 16 January, same track: 54 of 54 squares match, moved 6 m in the picture, so the ice had nearly stopped sinking
+HEIGHT MAPS, moved down 2.5 m to agree with ICESat-2 on bare rock (203 points, scatter 0.6 m)
+  2011-04-27  221.5 m  (flat to 0.7 m over 1.26 square km, rock agrees within 1.0 m)
+  2011-05-05  221.8 m  (flat to 0.8 m over 1.26 square km, rock agrees within 0.9 m)
+  2012-04-25  263.4 m  (flat to 0.7 m over 2.42 square km, rock agrees within 0.6 m)
+  2013-04-15  294.7 m  (flat to 0.6 m over 2.69 square km, rock agrees within 0.4 m)
+  2013-08-23  301.2 m  (flat to 0.6 m over 2.75 square km, rock agrees within 0.6 m)
+  2014-03-31  302.1 m  (flat to 0.6 m over 2.86 square km, rock agrees within 0.3 m)
+  2015-03-18  315.5 m  (flat to 0.5 m over 3.27 square km, rock agrees within 0.3 m)
+  2016-04-06  318.4 m  (flat to 0.6 m over 3.54 square km, rock agrees within 0.3 m)
+  2017-04-05  317.8 m  (flat to 0.4 m over 3.46 square km, rock agrees within 0.3 m)
+  2018-03-29  316.7 m  (flat to 0.3 m over 3.32 square km, rock agrees within 0.3 m)
+  2019-04-14  316.2 m  (flat to 0.4 m over 3.74 square km, rock agrees within 0.3 m)
+  2020-04-15  314.9 m  (flat to 0.4 m over 3.53 square km, rock agrees within 0.4 m)
+  2020-07-14  316.8 m  (flat to 0.3 m over 4.27 square km, rock agrees within 0.3 m)
+  2021-04-06  313.8 m  (flat to 0.3 m over 4.36 square km, rock agrees within 0.3 m)
+  2021-06-24  315.7 m  (flat to 0.3 m over 4.51 square km, the map the others are fitted to)
+  2022-04-14  151.1 m  (flat to 0.5 m over 0.80 square km, rock agrees within 0.3 m)
+  2023-05-29  201.6 m  (flat to 0.8 m over 2.19 square km, rock agrees within 0.4 m)
+  2024-05-22  239.2 m  (flat to 0.7 m over 2.96 square km, rock agrees within 0.4 m)
+  2025-06-12  260.0 m  (flat to 0.5 m over 3.17 square km, rock agrees within 0.4 m)
+THE FALL, each map before the flood against 14 April 2022
+  2020-04-15: lake 8.82 square km, 0.964 cubic km; glacier edge 2.40 square km, 0.125; together 1.09 cubic km. Middle fall 136 m, deepest 179 m (95% of the lake seen in both)
+  2020-07-14: lake 9.49 square km, 1.043 cubic km; glacier edge 2.24 square km, 0.121; together 1.16 cubic km. Middle fall 134 m, deepest 181 m (95% of the lake seen in both)
+  2021-04-06: lake 9.31 square km, 1.010 cubic km; glacier edge 2.26 square km, 0.121; together 1.13 cubic km. Middle fall 134 m, deepest 173 m (95% of the lake seen in both)
+  2021-06-24: lake 9.40 square km, 1.026 cubic km; glacier edge 2.26 square km, 0.123; together 1.15 cubic km. Middle fall 135 m, deepest 174 m (95% of the lake seen in both)
+THE EMPTY BASIN (top of the stranded ice, April 2022): 0.333 cubic km below 225 m, 0.572 cubic km below 260 m, 0.728 cubic km below 280 m, 0.896 cubic km below 300 m, 1.031 cubic km below 315 m
+THE EARLIER FALL
+  300 m on 2009-03-25, 222 m on 2011-04-27: at least 78 m lower, at least 0.6 cubic km gone
+THE REFILL
+  Nearly level from April 2016 to 8 December 2021: 313 to 318 m
+  282 m on 2026-08-30, 31 m below 8 December 2021. Back: 0.75 of 1.01 cubic km, in five summers
+  summer 2022: 146 to 202 m, +0.20 cubic km
+  summer 2023: 202 to 237 m, +0.22 cubic km
+  summer 2024: 237 to 258 m, +0.15 cubic km
+  summer 2025: 258 to 270 m, +0.09 cubic km
+  summer 2026: 270 to 282 m, +0.10 cubic km
+  Still to come: 0.27 cubic km
+  At the pace of an average summer (0.149 a summer): 1.8 more summers, so full in summer 2028
+  At the pace of the last two summers (0.092 a summer): 2.9 more summers, so full in summer 2029
+  At the pace of the slowest one (0.087 a summer): 3.1 more summers, so full in summer 2030
+  At the pace of the fastest one (0.215 a summer): 1.2 more summers, so full in summer 2028
+THE FLOW
+  If all the rest left between 31 December 12:57 and 4 January 12:25: about 2840 cubic metres a second on average
+  Lake Tuborg, 42 square km and 8.2 m higher on 4 January, held about 0.34 cubic km extra
