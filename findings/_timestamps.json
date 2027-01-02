@@ -240,6 +240,10 @@
       "at": "2026-12-29T21:07:53Z",
       "sha": "f0f173c"
     },
+    "weddell-storm-rings-2024": {
+      "at": "2027-01-02T13:18:53Z",
+      "sha": "a874e8c"
+    },
     "white-throated-sparrow-flutter-001": {
       "at": "2026-12-29T20:58:17Z",
       "sha": "198e34f"
@@ -325,6 +329,7 @@
     "75": "/greenland-winter-river-2024",
     "76": "/karakul-ice-ring",
     "77": "/karakul-ice-ring",
-    "78": "/bolide-seafloor-cross-correlator-2027"
+    "78": "/bolide-seafloor-cross-correlator-2027",
+    "79": "/weddell-storm-rings-2024"
   }
 }
